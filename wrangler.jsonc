@@ -10,7 +10,11 @@
     // The Worker decides routing itself so URLs stay identical to the GitHub Pages version (*.html).
     "html_handling": "none",
     "not_found_handling": "none",
-    "run_worker_first": true
+    // Opus, Nov 28 2026 (cf-recs item 6): the Worker still runs first for every page, /api, /data, /media, redirects
+    // and the blocked /tests, /node_modules, /downloads folders. Only plain static files in /assets, /css and /js
+    // (which index.js passes through untouched) skip it; a miss there still falls through to the Worker's 404 page.
+    // Undo: set back to `true` (backup: wrangler.jsonc.bak-20261128-opus).
+    "run_worker_first": ["/*", "!/assets/*", "!/css/*", "!/js/*"]
   },
   // Published content, photos, staff logins and form messages. Created automatically on first deploy.
   "kv_namespaces": [{ "binding": "CONTENT" }],
@@ -18,5 +22,13 @@
   "keep_vars": true,
   // Poll Toast Menus v2 every 30 minutes once TOAST_* secrets are configured.
   "triggers": { "crons": ["*/30 * * * *"] },
-  "observability": { "enabled": true }
+  // Opus, Nov 28 2026 (cf-recs item 7): logs on, traces off, 25% sampling ahead of Dec 1 log/trace pricing.
+  // Undo: set head_sampling_rate back to 1 (or restore the .bak-20261128-opus file).
+  // workers_dev is deliberately left on: whistle-stop.knightlogics.workers.dev is the live site, staff admin and health-check URL.
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.25,
+    "logs": { "enabled": true, "invocation_logs": true },
+    "traces": { "enabled": false }
+  }
 }
