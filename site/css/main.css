@@ -152,6 +152,7 @@ h3,
   position: fixed;
   inset: 0 0 auto;
   z-index: 1000;
+  min-height: var(--header-bar-h, 74px);
   background: rgba(20, 20, 20, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(184, 224, 74, 0.15);
@@ -2881,6 +2882,15 @@ html.ws-hero-preview-embed [data-hero] .page-hero-content {
   font-size: 0.85rem;
   color: var(--text-muted);
   text-align: center;
+}
+
+.footer-bottom p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.event-calendar-root {
+  min-height: 460px;
 }
 
 /* Mobile sticky CTA */

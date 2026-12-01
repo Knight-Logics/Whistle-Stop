@@ -9,7 +9,11 @@
   <link rel="icon" href="assets/logo.webp" type="image/webp" />
   <link rel="icon" href="assets/logo.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/logo-160.webp" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="assets/gallery/WSGirls.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" /></noscript>
   <link rel="stylesheet" href="css/main.css?v=44" />
   <script type="application/ld+json">
 {
@@ -254,11 +258,15 @@
     gtag('config', 'G-YPKSY8F4WJ');
   </script>
   <script>
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ziegyrnm0m");
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "ziegyrnm0m");
+      }, 1500);
+    });
   </script>
   <!-- analytics:whistle-stop:end -->
 </head>
@@ -269,16 +277,16 @@
     <div class="page-hero page-hero--gallery" data-hero="events" data-admin-section="hero-photos">
       <div class="hero-bg hero-bg--grid page-hero-bg--desktop" aria-hidden="true">
         <div class="hero-panel hero-panel--left" data-hero-panel="0">
-          <img src="assets/gallery/WSGirls.webp" alt="" width="1200" height="1600" decoding="async" fetchpriority="high" />
+          <img loading="lazy" src="assets/gallery/WSGirls.webp" alt="" width="1200" height="1600" decoding="async" fetchpriority="high" />
         </div>
         <div class="hero-panel hero-panel--bottom" data-hero-panel="1">
-          <img src="assets/gallery/WSCornHole.webp" alt="" width="1200" height="1200" decoding="async" />
+          <img loading="lazy" src="assets/gallery/WSCornHole.webp" alt="" width="1200" height="1200" decoding="async" />
         </div>
         <div class="hero-panel hero-panel--top" data-hero-panel="2">
-          <img src="assets/gallery/WSRocker2.webp" alt="" width="1200" height="1200" decoding="async" />
+          <img loading="lazy" src="assets/gallery/WSRocker2.webp" alt="" width="1200" height="1200" decoding="async" />
         </div>
         <div class="hero-panel hero-panel--right" data-hero-panel="3">
-          <img src="assets/gallery/WSRocker.webp" alt="" width="1200" height="1200" decoding="async" />
+          <img loading="lazy" src="assets/gallery/WSRocker.webp" alt="" width="1200" height="1200" decoding="async" />
         </div>
       </div>
       <div class="hero-bg hero-bg--grid page-hero-bg--mobile" aria-hidden="true">
@@ -286,7 +294,7 @@
           <img src="assets/gallery/WSGirls.webp" alt="" width="1200" height="1600" decoding="async" fetchpriority="high" />
         </div>
         <div class="hero-panel hero-panel--bottom" data-hero-panel="1">
-          <img src="assets/gallery/WSCornHole.webp" alt="" width="1200" height="1200" decoding="async" />
+          <img loading="lazy" src="assets/gallery/WSCornHole.webp" alt="" width="1200" height="1200" decoding="async" />
         </div>
       </div>
       <div class="hero-overlay page-hero-overlay" aria-hidden="true"></div>
@@ -311,7 +319,7 @@
             <div class="divider"></div>
           </div>
 
-          <div class="card-grid cols-2 reveal" id="promo-cards-events" style="margin-bottom:2rem"></div>
+          <div class="card-grid cols-2 reveal" id="promo-cards-events" style="margin-bottom:2rem;min-height:320px"></div>
         </div>
 
         <div class="events-one-off-block reveal" id="events-one-off-section" data-admin-section="one-off">

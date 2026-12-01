@@ -8,7 +8,7 @@
   <meta name="description" content="Safety Harbor's landmark grill & bar since 1995. Live music, happy hour, dog-friendly patio, fried green tomatoes, and open-air dining on Main Street." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" href="assets/gallery/ws-home-page-scene-dawn.webp?v=5" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="assets/gallery/ws-home-page-scene-dawn.webp?v=6" imagesrcset="assets/gallery/ws-home-page-scene-dawn-mobile.webp?v=6 780w, assets/gallery/ws-home-page-scene-dawn.webp?v=6 1400w" imagesizes="100vw" as="image" type="image/webp" fetchpriority="high" />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Calistoga&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="stylesheet" href="css/main.css?v=44" />
   <link rel="preload" href="css/reviews.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -177,7 +177,7 @@
       border: 1px solid rgba(44, 32, 25, .15); background: transparent; color: #5b493e;
       padding: 6px 12px; border-radius: 999px; font: 700 13px/1 "Source Sans 3", sans-serif; cursor: pointer;
     }
-    .home-menu-cats button[aria-pressed="true"] { background: #c4553a; color: #fffaf3; border-color: #c4553a; }
+    .home-menu-cats button[aria-pressed="true"] { background: #b0442a; color: #fffaf3; border-color: #b0442a; }
     .home-menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .home-menu-group {
       background: #fffaf3; border-radius: 18px; padding: 20px 22px;
@@ -444,11 +444,15 @@
     gtag('config', 'G-YPKSY8F4WJ');
   </script>
   <script>
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ziegyrnm0m");
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "ziegyrnm0m");
+      }, 1500);
+    });
   </script>
   <!-- analytics:whistle-stop:end -->
 </head>
@@ -460,9 +464,9 @@
   <main>
     <section class="hero hero-scenes" data-hero="index" data-scenes data-on="0" tabindex="0" aria-roledescription="carousel" aria-label="Food, live music, and the bar">
       <div class="slides-bg" aria-hidden="true">
-        <img src="assets/gallery/ws-home-page-scene-dawn.webp?v=5" alt="" width="1852" height="849" fetchpriority="high" />
-        <img src="assets/gallery/WSRocker.webp" alt="" width="1080" height="1080" loading="lazy" />
-        <img src="assets/gallery/WSBar.webp?v=2" alt="" width="1200" height="1200" loading="lazy" />
+        <img src="assets/gallery/ws-home-page-scene-dawn.webp?v=6" srcset="assets/gallery/ws-home-page-scene-dawn-mobile.webp?v=6 780w, assets/gallery/ws-home-page-scene-dawn.webp?v=6 1400w" sizes="100vw" alt="" width="1400" height="642" decoding="async" fetchpriority="high" />
+        <img src="assets/gallery/WSRocker.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async" />
+        <img src="assets/gallery/WSBar.webp?v=2" alt="" width="1000" height="1000" loading="lazy" decoding="async" />
       </div>
       <div class="scene-veil" aria-hidden="true"></div>
       <div class="container hero-aside">
@@ -497,15 +501,15 @@
               <div class="spin" data-spin-kind="plates" aria-label="Featured dishes from the kitchen">
                 <div class="spin-ring">
                   <figure class="sc-card" data-slot="center" data-dish="Ahi Tuna" data-price="$18">
-                    <img src="assets/gallery/from-facebook/food/seared-tuna-plate.jpg" alt="Seared ahi tuna plate with greens and house sauce" width="768" height="960" />
+                    <img src="assets/gallery/from-facebook/food/seared-tuna-plate.webp" alt="Seared ahi tuna plate with greens and house sauce" width="520" height="520" decoding="async" />
                     <figcaption><span>Ahi Tuna</span><span class="sc-price">$18</span></figcaption>
                   </figure>
                   <figure class="sc-card" data-slot="right" data-dish="Florida Club Wrap" data-price="$16">
-                    <img src="assets/gallery/WSFood4.webp" alt="Grilled chicken wrap served with seasoned fries at Whistle Stop" width="768" height="960" />
+                    <img src="assets/gallery/WSFood4.webp" alt="Grilled chicken wrap served with seasoned fries at Whistle Stop" width="1000" height="1000" loading="lazy" decoding="async" />
                     <figcaption><span>Florida Club Wrap</span><span class="sc-price">$16</span></figcaption>
                   </figure>
                   <figure class="sc-card" data-slot="left" data-dish="Taco Monday (Chicken, Beef, Fish or Shrimp)" data-price="$6">
-                    <img src="assets/gallery/from-facebook/food/two-tacos-in-metal-trays.jpg" alt="Two soft tacos with lime in metal trays" width="768" height="960" />
+                    <img src="assets/gallery/from-facebook/food/two-tacos-in-metal-trays.webp" alt="Two soft tacos with lime in metal trays" width="520" height="520" loading="lazy" decoding="async" />
                     <figcaption><span>Taco Monday</span><span class="sc-price">$6</span></figcaption>
                   </figure>
                 </div>
@@ -535,15 +539,15 @@
               <div class="spin" data-spin-kind="pours" aria-label="Featured drinks and bar specials">
                 <div class="spin-ring">
                   <figure class="sc-card" data-slot="center" data-dish="Martini Monday (12 House Martinis)" data-price="$5 Mon">
-                    <img src="assets/gallery/from-facebook/drinks/cucumber-martini.jpg" alt="Chilled cucumber martini at Whistle Stop bar" width="768" height="960" />
+                    <img src="assets/gallery/from-facebook/drinks/cucumber-martini.webp" alt="Chilled cucumber martini at Whistle Stop bar" width="520" height="520" loading="lazy" decoding="async" />
                     <figcaption><span>Martini Monday</span><span class="sc-price">$5</span></figcaption>
                   </figure>
                   <figure class="sc-card" data-slot="right" data-dish="Craft Patio Cocktails" data-price="$9&ndash;$12">
-                    <img src="assets/gallery/from-facebook/drinks/orange-martini.jpg" alt="Chilled handcrafted citrus cocktail at the Whistle Stop bar" width="768" height="960" />
+                    <img src="assets/gallery/from-facebook/drinks/orange-martini.webp" alt="Chilled handcrafted citrus cocktail at the Whistle Stop bar" width="520" height="520" loading="lazy" decoding="async" />
                     <figcaption><span>Patio Cocktails</span><span class="sc-price">$9&ndash;$12</span></figcaption>
                   </figure>
                   <figure class="sc-card" data-slot="left" data-dish="Happy Hour Daily 4-7 PM (18 Taps)" data-price="$3 Wells / $5+ Drafts">
-                    <img src="assets/gallery/from-facebook/drinks/yellow-martini-on-the-bar.jpg" alt="Chilled golden cocktail on the Whistle Stop bar in Safety Harbor" width="768" height="960" />
+                    <img src="assets/gallery/from-facebook/drinks/yellow-martini-on-the-bar.webp" alt="Chilled golden cocktail on the Whistle Stop bar in Safety Harbor" width="520" height="520" loading="lazy" decoding="async" />
                     <figcaption><span>Happy Hour 4&ndash;7</span><span class="sc-price">$3&ndash;$5</span></figcaption>
                   </figure>
                 </div>

@@ -184,6 +184,94 @@
     maps.forEach((map) => io.observe(map));
   }
 
+  function trackGA4Event(name, params) {
+    if (typeof window.gtag !== "function") return;
+    try {
+      window.gtag("event", name, params || {});
+    } catch (_) {}
+  }
+
+  function initAnalyticsTracking() {
+    if (document.documentElement.dataset.wsGaBound === "1") return;
+    document.documentElement.dataset.wsGaBound = "1";
+
+    document.addEventListener("click", (e) => {
+      const target = e.target && e.target.closest ? e.target.closest("a, button") : null;
+      if (!target) return;
+
+      const pagePath = location.pathname || "/";
+      const label = (target.getAttribute("aria-label") || target.textContent || "").trim().slice(0, 80);
+
+      if (target.tagName === "BUTTON") {
+        if (
+          target.id === "pickup-order-checkout" ||
+          target.hasAttribute("data-header-order-checkout") ||
+          target.hasAttribute("data-fulfillment-checkout")
+        ) {
+          trackGA4Event("toast_checkout_click", {
+            event_category: "conversion",
+            event_label: label || "Pickup checkout",
+            page_path: pagePath,
+          });
+          return;
+        }
+        const hmCat = target.getAttribute("data-hm-cat");
+        if (hmCat) {
+          trackGA4Event("menu_click", {
+            event_category: "engagement",
+            event_label: hmCat,
+            page_path: pagePath,
+          });
+        }
+        return;
+      }
+
+      const rawHref = (target.getAttribute("href") || "").trim();
+      const href = rawHref.toLowerCase();
+      if (!href) return;
+
+      if (href.startsWith("tel:")) {
+        trackGA4Event("phone_click", {
+          event_category: "conversion",
+          event_label: rawHref.replace(/^tel:/i, ""),
+          link_text: label,
+          page_path: pagePath,
+        });
+      } else if (href.includes("toasttab.com")) {
+        trackGA4Event("toast_checkout_click", {
+          event_category: "conversion",
+          event_label: label || "Toast online order",
+          link_url: rawHref,
+          page_path: pagePath,
+        });
+      } else if (
+        href.includes("order.html") ||
+        target.classList.contains("ws-header-order") ||
+        target.getAttribute("data-site") === "links.orderMenu"
+      ) {
+        trackGA4Event("order_online_click", {
+          event_category: "conversion",
+          event_label: label || "Order Online",
+          link_url: rawHref,
+          page_path: pagePath,
+        });
+      } else if (/(^|\/)menu(-[a-z0-9-]+)?\.html([#?].*)?$/.test(href)) {
+        trackGA4Event("menu_click", {
+          event_category: "engagement",
+          event_label: label || rawHref,
+          link_url: rawHref,
+          page_path: pagePath,
+        });
+      } else if (href.includes("maps.google.com")) {
+        trackGA4Event("directions_click", {
+          event_category: "engagement",
+          event_label: label || "Google Maps",
+          page_path: pagePath,
+        });
+      }
+    }, { passive: true });
+  }
+
   function initSiteUI() {
     initHeaderScroll();
     initMobileNav();
@@ -191,6 +279,7 @@
     initScrollReveal();
     initHeroPanels();
     initLazyMaps();
+    initAnalyticsTracking();
   }
 
   document.addEventListener("partials-loaded", initSiteUI);

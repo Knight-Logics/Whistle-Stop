@@ -678,7 +678,7 @@ function renderHomeEvents(container, events, today) {
 
       <div class="home-events-mobile" aria-label="Upcoming events list">${listHtml}</div>
 
-      <div class="home-events-desktop calendar-grid home-calendar-grid" role="grid" aria-label="Two-week event calendar">${calendarHtml}</div>`;
+      <div class="home-events-desktop calendar-grid home-calendar-grid" role="region" aria-label="Two-week event calendar">${calendarHtml}</div>`;
 
 
 
@@ -836,7 +836,7 @@ function renderHomeEvents(container, events, today) {
         <button type="button" id="cal-next" aria-label="Next month">›</button>
       </div>
       <div class="events-cal-mobile" aria-label="Month events list">${listHtml}</div>
-      <div class="events-cal-desktop calendar-grid" role="grid" aria-label="Month calendar">${gridHtml}</div>`;
+      <div class="events-cal-desktop calendar-grid" role="region" aria-label="Month calendar">${gridHtml}</div>`;
 
     bindAdminCalendarClicks();
     applyAdminHighlightDate(adminHighlightDate);
