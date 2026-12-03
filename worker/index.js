@@ -33,6 +33,7 @@ const PAGES = [
   "menu",
   "events",
   "order",
+  "gift-cards",
   "happy-hour",
   "private-events",
   "about",

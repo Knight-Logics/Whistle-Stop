@@ -7,9 +7,19 @@
   <title>Gift Cards | Whistle Stop Grill &amp; Bar in Safety Harbor</title>
   <link rel="canonical" href="https://www.whistlestopgrill.com/gift-cards.html" />
   <meta name="description" content="Whistle Stop Grill & Bar gift cards for dinner on Main Street in Safety Harbor. Buy one at the host stand, call (727) 726-1956, or email a card the restaurant can redeem." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gift Cards | Whistle Stop Grill &amp; Bar in Safety Harbor" />
+  <meta property="og:description" content="Give a patio dinner, a round at happy hour, or live music on Main Street. Send an instant Toast eGift card or request a physical gift card mailed via USPS." />
+  <meta property="og:url" content="https://www.whistlestopgrill.com/gift-cards.html" />
+  <meta property="og:image" content="https://www.whistlestopgrill.com/assets/giftcards/ws-holiday-gift-card-promo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/logo.webp" type="image/webp" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=44" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="assets/giftcards/ws-gift-card.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/main.css?v=45" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,7 +39,15 @@
             "name": "Where can I buy a Whistle Stop gift card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Buy one at the host stand at 915 Main Street in Safety Harbor, or call (727) 726-1956. To email a card, use the send-by-email step on this page. That emailed card is issued through Toast so the balance is the one the restaurant can redeem."
+              "text": "Send an instant eGift card online through Toast, request a physical gift card mailed by Whistle Stop via USPS on this page, stop by the host stand at 915 Main Street in Safety Harbor, or call (727) 726-1956."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Whistle Stop mail a physical plastic gift card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Submit the physical gift card request form on this page with the amount and mailing address. Whistle Stop staff will call you during open hours to process payment on our Toast POS register, activate your physical card, and mail it via USPS."
             }
           },
           {
@@ -55,11 +73,15 @@
     gtag('config', 'G-YPKSY8F4WJ');
   </script>
   <script>
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ziegyrnm0m");
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "ziegyrnm0m");
+      }, 1500);
+    });
   </script>
   <!-- analytics:whistle-stop:end -->
 </head>
@@ -68,15 +90,23 @@
     <div class="container header-inner" data-include="partials/header.html"></div>
   </header>
   <main>
-    <section class="page-hero" style="background-image:linear-gradient(rgba(14,18,14,.72),rgba(14,18,14,.86)),url('assets/gallery/ws-home-page-scene-dawn.webp?v=5');background-size:cover;background-position:center;">
-      <div class="container">
-        <p class="hero-eyebrow">915 Main Street &middot; Safety Harbor, FL</p>
-        <h1>Gift Cards for Whistle Stop Grill &amp; Bar</h1>
-        <p class="lead">Give a patio dinner, a round at happy hour, or a Tuesday open mic. The card is for this restaurant.</p>
-        <div class="btn-group">
-          <a href="tel:+17277261956" class="btn btn-primary">Call (727) 726-1956</a>
-          <a href="contact.html" class="btn btn-outline">Visit 915 Main Street</a>
-          <a href="#email-a-card" class="btn btn-outline">Email a card</a>
+    <section class="page-hero gc-hero" style="background-image:linear-gradient(rgba(14,18,14,.78),rgba(14,18,14,.92)),url('assets/gallery/ws-home-page-scene-dawn.webp?v=6');background-size:cover;background-position:center;">
+      <div class="container gc-hero-grid">
+        <div>
+          <p class="hero-eyebrow">915 Main Street &middot; Safety Harbor, FL</p>
+          <h1>Gift Cards for Whistle Stop Grill &amp; Bar</h1>
+          <p class="lead">Give a patio dinner, a round at happy hour, or live music under the oaks. Send an instant Toast eGift card right now, or have us mail a real physical gift card straight to their door.</p>
+          <div class="btn-group">
+            <a href="https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send Instant eGift Card</a>
+            <a href="#mail-a-card" class="btn btn-outline">Order a Physical Card</a>
+            <a href="tel:+17277261956" class="btn btn-outline">Call (727) 726-1956</a>
+          </div>
+        </div>
+        <div class="gc-card-stage">
+          <a href="https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street" target="_blank" rel="noopener noreferrer" aria-label="Buy a Whistle Stop Grill and Bar gift card online via Toast">
+            <img src="assets/giftcards/ws-gift-card.webp" alt="Whistle Stop Grill and Bar black physical gift card — Old Florida New Vibe" width="760" height="501" class="gc-card-art" fetchpriority="high" decoding="async" />
+          </a>
+          <p class="gc-card-caption">Instant digital eGift via Toast &middot; Physical cards mailed by us or ready at the host stand</p>
         </div>
       </div>
     </section>
@@ -84,29 +114,173 @@
     <section class="section-cream">
       <div class="container">
         <div class="section-head">
-          <h2>Buy it here</h2>
-          <p>Two ways stay at the restaurant. The email option is only for a card that has to be sent.</p>
+          <h2>Three easy ways to give Whistle Stop</h2>
+          <p>Instant online delivery through Toast, or a real physical plastic card handled directly by our team on Main Street.</p>
           <div class="divider"></div>
         </div>
         <div class="card-grid cols-3">
-          <article class="card">
-            <h3>At the host stand</h3>
-            <p>Ask for a gift card when you are in. Hours are Sun–Thu 11 AM–9 PM and Fri–Sat 11 AM–10 PM.</p>
+          <article class="card gc-lane-card is-featured" id="email-a-card">
+            <div>
+              <span class="gc-lane-badge">Fastest &middot; Instant Delivery</span>
+              <a href="https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street" target="_blank" rel="noopener noreferrer" aria-label="Send an instant eGift card via Toast">
+                <img src="assets/giftcards/ws-gift-card.webp" alt="Whistle Stop Grill and Bar gift card" width="760" height="501" class="gc-lane-thumb" loading="lazy" decoding="async" />
+              </a>
+              <h3>Instant eGift Card (Toast)</h3>
+              <p>Issued directly through our Toast POS and delivered by email or text immediately — ready for any server to redeem at 915 Main Street.</p>
+            </div>
+            <div class="gc-lane-actions">
+              <a class="btn btn-primary" href="https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street" target="_blank" rel="noopener noreferrer">Buy eGift Card Online</a>
+            </div>
           </article>
-          <article class="card">
-            <h3>By phone</h3>
-            <p>Call <a href="tel:+17277261956">(727) 726-1956</a> and the restaurant can set one up for you.</p>
+
+          <article class="card gc-lane-card">
+            <div>
+              <span class="gc-lane-badge">Real Plastic Card</span>
+              <h3>Mail a Physical Card</h3>
+              <p>Want a hard-copy card to wrap or send in the mail? Submit the quick request form below — we&rsquo;ll call you to run it on our Toast register and mail it out ourselves via USPS.</p>
+            </div>
+            <div class="gc-lane-actions">
+              <a class="btn btn-primary" href="#mail-a-card">Request Physical Card</a>
+            </div>
           </article>
-          <article class="card" id="email-a-card">
-            <h3>Email a card</h3>
-            <p>An emailed card has to be issued through Toast. That is the same balance a server can redeem at the register. This site does not charge the card itself.</p>
-            <p><a class="btn btn-primary" href="https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street" target="_blank" rel="noopener noreferrer">Send by email</a></p>
+
+          <article class="card gc-lane-card">
+            <div>
+              <span class="gc-lane-badge">In Person or Phone</span>
+              <h3>Host Stand or Call Us</h3>
+              <p>Stop by 915 Main Street (Sun&ndash;Thu 11 AM&ndash;9 PM, Fri&ndash;Sat 11 AM&ndash;10 PM) or call <a href="tel:+17277261956">(727) 726-1956</a> and we&rsquo;ll get a card ready for you right at the bar.</p>
+            </div>
+            <div class="gc-lane-actions">
+              <a class="btn btn-outline" style="color:#141414;border-color:#141414;" href="contact.html">Hours &amp; Directions</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="gc-order-section" id="mail-a-card">
+      <div class="container gc-order-grid">
+        <div class="gc-holiday-card">
+          <div data-holiday-until="2026-12-26">
+            <img src="assets/giftcards/ws-holiday-gift-card-promo.webp" alt="We heard they want a Whistle Stop Gift Card for Christmas! Easy Peasy Shopping — Buy online at whistlestopgrill.com or stop in. Happy Holidays!" width="880" height="1100" class="gc-holiday-poster" loading="lazy" decoding="async" />
+            <p class="gc-holiday-note"><strong>Holiday mail-out tip:</strong> Allow 2&ndash;4 days for USPS First-Class delivery, or pick <a href="https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street" target="_blank" rel="noopener noreferrer" style="color:var(--lime);text-decoration:underline;">Instant eGift Card via Toast</a> for last-minute gifts.</p>
+          </div>
+          <noscript>
+            <img src="assets/giftcards/ws-gift-card.webp" alt="Whistle Stop Grill and Bar physical gift card" width="760" height="501" class="gc-holiday-poster" />
+          </noscript>
+        </div>
+
+        <div class="gc-form-card">
+          <p class="hero-eyebrow" style="margin-bottom:0.35rem;">Handled In-House by Whistle Stop</p>
+          <h2>Order a Physical Gift Card</h2>
+          <p class="gc-form-lead">Tell us the amount and where to mail it (or choose host-stand pickup). Our team will call you to take payment right on our Toast POS register and mail your card via USPS.</p>
+
+          <form id="gift-card-form" class="gc-form" novalidate>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true" />
+
+            <fieldset class="gc-fieldset">
+              <legend>Card amount</legend>
+              <div class="gc-amount-pills" role="group" aria-label="Preset gift card amounts">
+                <button type="button" data-gc-amount="25" aria-pressed="false">$25</button>
+                <button type="button" data-gc-amount="50" aria-pressed="true" class="is-active">$50</button>
+                <button type="button" data-gc-amount="75" aria-pressed="false">$75</button>
+                <button type="button" data-gc-amount="100" aria-pressed="false">$100</button>
+                <button type="button" data-gc-amount="custom" aria-pressed="false">Custom</button>
+              </div>
+            </fieldset>
+
+            <div class="gc-form-row">
+              <label class="contact-form-field">
+                <span>Amount ($10&ndash;$1,000)</span>
+                <input type="number" name="amount" min="10" max="1000" step="1" value="50" required />
+              </label>
+              <label class="contact-form-field">
+                <span>Quantity</span>
+                <select name="quantity">
+                  <option value="1" selected>1 card</option>
+                  <option value="2">2 cards</option>
+                  <option value="3">3 cards</option>
+                  <option value="4">4 cards</option>
+                  <option value="5">5 cards</option>
+                  <option value="10">10 cards</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="gc-fieldset">
+              <legend>How should we deliver it?</legend>
+              <div class="gc-radio-group">
+                <label class="gc-radio-opt">
+                  <input type="radio" name="fulfillment" value="mail" checked />
+                  <span><strong>Mail via USPS</strong><small>We stamp &amp; mail it directly from Main St.</small></span>
+                </label>
+                <label class="gc-radio-opt">
+                  <input type="radio" name="fulfillment" value="pickup" />
+                  <span><strong>Hold at Host Stand</strong><small>Pick up at 915 Main Street.</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="gc-form-row">
+              <label class="contact-form-field">
+                <span>Your Name</span>
+                <input type="text" name="name" autocomplete="name" required />
+              </label>
+              <label class="contact-form-field">
+                <span>Phone (for Toast payment call)</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="(727) 555-0199" required />
+              </label>
+            </div>
+
+            <label class="contact-form-field">
+              <span>Your Email <span class="contact-form-optional">(for confirmation)</span></span>
+              <input type="email" name="email" autocomplete="email" />
+            </label>
+
+            <div class="gc-mail-box" data-gc-mail-fields>
+              <label class="contact-form-field">
+                <span>Recipient Name (who we&rsquo;re mailing it to)</span>
+                <input type="text" name="recipientName" data-mail-req required />
+              </label>
+              <label class="contact-form-field">
+                <span>Street Address</span>
+                <input type="text" name="street" autocomplete="street-address" data-mail-req required />
+              </label>
+              <div class="gc-form-row gc-form-row--addr">
+                <label class="contact-form-field">
+                  <span>City</span>
+                  <input type="text" name="city" autocomplete="address-level2" data-mail-req required />
+                </label>
+                <label class="contact-form-field">
+                  <span>State</span>
+                  <input type="text" name="state" autocomplete="address-level1" value="FL" maxlength="20" data-mail-req required />
+                </label>
+                <label class="contact-form-field">
+                  <span>ZIP</span>
+                  <input type="text" name="zip" autocomplete="postal-code" maxlength="12" data-mail-req required />
+                </label>
+              </div>
+            </div>
+
+            <label class="contact-form-field">
+              <span>Optional Gift Note <span class="contact-form-optional">(To / From message)</span></span>
+              <textarea name="giftNote" rows="2" maxlength="300" placeholder="Happy Holidays! Enjoy dinner on Main Street. — From ..."></textarea>
+            </label>
+
+            <div class="gc-summary-bar">
+              <span data-gc-summary>1 physical card &middot; $50 total &middot; Mailed via USPS</span>
+              <span>Paid by phone via Toast POS</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Request Physical Gift Card</button>
+            <p class="contact-form-status" data-form-status role="status" aria-live="polite" hidden></p>
+            <p class="gc-pci-note"><strong>Safe &amp; simple:</strong> Please do not enter a credit card number on this page. Whistle Stop staff will call you during open hours to process payment directly on our Toast register, activate your physical card, and mail it out.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-cream">
       <div class="container">
         <div class="section-head">
           <h2>Good for a night on Main Street</h2>
@@ -134,6 +308,7 @@
   <script src="js/config-store.js?v=32"></script>
   <script src="js/site-apply.js?v=11"></script>
   <script src="js/includes.js" defer></script>
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=12" defer></script>
+  <script src="js/gift-card-form.js?v=1" defer></script>
 </body>
 </html>

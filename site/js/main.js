@@ -237,6 +237,19 @@
           link_text: label,
           page_path: pagePath,
         });
+      } else if (href.includes("toasttab.com/egift")) {
+        trackGA4Event("gift_card_click", {
+          event_category: "conversion",
+          event_label: label || "Toast eGift Card",
+          link_url: rawHref,
+          page_path: pagePath,
+        });
+        trackGA4Event("toast_checkout_click", {
+          event_category: "conversion",
+          event_label: label || "Toast eGift Card",
+          link_url: rawHref,
+          page_path: pagePath,
+        });
       } else if (href.includes("toasttab.com")) {
         trackGA4Event("toast_checkout_click", {
           event_category: "conversion",
@@ -272,6 +285,17 @@
     }, { passive: true });
   }
 
+  function initSeasonalPromos() {
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    document.querySelectorAll("[data-holiday-until]").forEach((el) => {
+      const until = (el.getAttribute("data-holiday-until") || "").trim();
+      if (until && todayIso > until) {
+        el.hidden = true;
+      }
+    });
+  }
+
   function initSiteUI() {
     initHeaderScroll();
     initMobileNav();
@@ -279,6 +303,7 @@
     initScrollReveal();
     initHeroPanels();
     initLazyMaps();
+    initSeasonalPromos();
     initAnalyticsTracking();
   }
 

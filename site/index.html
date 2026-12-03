@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="assets/gallery/ws-home-page-scene-dawn.webp?v=6" imagesrcset="assets/gallery/ws-home-page-scene-dawn-mobile.webp?v=6 780w, assets/gallery/ws-home-page-scene-dawn.webp?v=6 1400w" imagesizes="100vw" as="image" type="image/webp" fetchpriority="high" />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Calistoga&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="stylesheet" href="css/main.css?v=44" />
+  <link rel="stylesheet" href="css/main.css?v=45" />
   <link rel="preload" href="css/reviews.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <style>
     .hero .reveal,
@@ -564,7 +564,10 @@
         </div>
       </div>
       <div class="hero-gift">
-        <p><strong>Gift cards</strong> Give dinner on Main Street.</p>
+        <div class="hero-gift-brand">
+          <img src="assets/giftcards/ws-gift-card-thumb.webp" alt="Whistle Stop Grill and Bar gift card" width="240" height="158" class="hero-gift-thumb" decoding="async" />
+          <p><strong>Gift cards</strong> Give dinner on Main Street.</p>
+        </div>
         <a class="btn btn-primary" href="gift-cards.html">Buy a gift card</a>
       </div>
       <div class="scene-dots">
@@ -625,6 +628,29 @@
         <p style="text-align:center;margin-top:2rem" class="reveal">
           <a href="events.html" class="btn btn-primary">Full events calendar</a>
         </p>
+      </div>
+    </section>
+
+    <section class="gc-home-holiday" id="holiday-gift-cards" data-holiday-until="2026-12-26" aria-label="Holiday Gift Cards">
+      <div class="container gc-home-holiday-grid">
+        <div class="gc-home-holiday-media">
+          <a href="gift-cards.html" aria-label="Shop Whistle Stop Holiday Gift Cards">
+            <img src="assets/giftcards/ws-holiday-gift-card-promo.webp" alt="We heard they want a Whistle Stop Gift Card for Christmas! Buy online at whistlestopgrill.com or stop in." width="880" height="1100" loading="lazy" decoding="async" />
+          </a>
+        </div>
+        <div class="gc-home-holiday-copy">
+          <p class="hero-eyebrow">Easy Peasy Holiday Shopping</p>
+          <h2>Give a Night on Main Street</h2>
+          <p>Send a digital eGift card immediately through Toast, or request a real physical Whistle Stop gift card and we&rsquo;ll mail it out ourselves via USPS.</p>
+          <div class="gc-home-holiday-cardrow">
+            <img src="assets/giftcards/ws-gift-card-thumb.webp" alt="Whistle Stop Grill and Bar physical gift card" width="240" height="158" loading="lazy" decoding="async" />
+            <p><strong>Digital or Physical:</strong> Redeemable for food, cocktails, 18 taps, and live music nights at 915 Main Street.</p>
+          </div>
+          <div class="btn-group">
+            <a href="https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send Instant eGift Card</a>
+            <a href="gift-cards.html#mail-a-card" class="btn btn-outline">Order a Physical Card by Mail</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -902,7 +928,7 @@
   <script src="js/config-store.js?v=32"></script>
   <script src="js/site-apply.js?v=11"></script>
   <script src="js/includes.js" defer></script>
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=12" defer></script>
   <script src="js/promos.js?v=12" defer></script>
   <script src="js/home-content.js?v=11" defer></script>
   <script src="js/today-strip.js?v=1" defer></script>

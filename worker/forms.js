@@ -97,9 +97,95 @@ export async function handleCampaignCount(url, env) {
   return json({ ok: true, campaign: id, count });
 }
 
+/** POST /api/forms/gift-card — physical gift card mail-out or host-stand pickup request. */
+async function handleGiftCardOrder(request, env) {
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return errorJson("Could not read the gift card request.");
+  }
+  if (field(form, "_gotcha")) return json({ ok: true });
+
+  const ip = request.headers.get("cf-connecting-ip") || "local";
+  if (await overLimit(env, ip)) return errorJson("Too many requests from this connection. Please call (727) 726-1956.", 429);
+  if (env.TURNSTILE_SECRET) {
+    const ok = await verifyTurnstile(env, field(form, "cf-turnstile-response", 4096), ip);
+    if (!ok) return errorJson("Please complete the verification and try again.", 400);
+  }
+
+  const name = field(form, "name", 120);
+  const phone = field(form, "phone", 40);
+  const email = field(form, "email", 160).toLowerCase();
+  const rawAmount = field(form, "amount", 20).replace(/[^0-9.]/g, "");
+  const amountNum = Number(rawAmount);
+  const quantityNum = Math.max(1, Math.min(20, parseInt(field(form, "quantity", 6) || "1", 10) || 1));
+  const fulfillment = field(form, "fulfillment", 20) === "pickup" ? "pickup" : "mail";
+  const recipientName = field(form, "recipientName", 120);
+  const street = field(form, "street", 160);
+  const city = field(form, "city", 80);
+  const state = field(form, "state", 40);
+  const zip = field(form, "zip", 20);
+  const giftNote = field(form, "giftNote", 300);
+
+  if (!name) return errorJson("Please enter your name.");
+  if (phone.replace(/\D/g, "").length < 7) return errorJson("Please enter a phone number so Whistle Stop staff can confirm payment.");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return errorJson("That email address doesn't look right.");
+  if (!Number.isFinite(amountNum) || amountNum < 10 || amountNum > 1000) {
+    return errorJson("Please choose a gift card amount between $10 and $1,000.");
+  }
+  if (fulfillment === "mail" && (!recipientName || !street || !city || !state || !zip)) {
+    return errorJson("Please enter the recipient name and complete mailing address for USPS mail delivery.");
+  }
+
+  // PCI safety guard: refuse submissions containing a credit card-like digit run
+  const combined = [giftNote, street, recipientName, name].join(" ");
+  if (/(?:\d[\s-]?){13,19}/.test(combined)) {
+    return errorJson("Please do not enter a payment card number here — staff will call you to complete payment on our Toast register.");
+  }
+
+  const unitFmt = Number.isInteger(amountNum) ? `$${amountNum}` : `$${amountNum.toFixed(2)}`;
+  const totalNum = amountNum * quantityNum;
+  const totalFmt = Number.isInteger(totalNum) ? `$${totalNum}` : `$${totalNum.toFixed(2)}`;
+  const methodLabel = fulfillment === "mail" ? "USPS Mail" : "Host Stand Pickup";
+  const topic = `Physical Gift Card · ${unitFmt} × ${quantityNum} (${methodLabel})`;
+
+  const lines = [
+    `Order: ${quantityNum} × ${unitFmt} physical gift card${quantityNum > 1 ? "s" : ""} (Total: ${totalFmt})`,
+    `Fulfillment: ${methodLabel}`,
+    `Buyer: ${name} · Phone: ${phone}${email ? ` · Email: ${email}` : ""}`,
+  ];
+  if (fulfillment === "mail") {
+    lines.push(`Mail to: ${recipientName}`);
+    lines.push(`Address: ${street}, ${city}, ${state} ${zip}`);
+  } else if (recipientName) {
+    lines.push(`For / Pickup under: ${recipientName}`);
+  }
+  if (giftNote) lines.push(`Gift note: ${giftNote}`);
+  lines.push("Next step: Call buyer to process payment on Toast POS, activate physical card, and fulfill.");
+
+  await saveLead(env, "gift-card", {
+    kind: "gift-card",
+    name,
+    email,
+    phone,
+    topic,
+    amount: amountNum,
+    quantity: quantityNum,
+    fulfillment,
+    recipientName,
+    message: lines.join("\n"),
+    receivedAt: new Date().toISOString(),
+    country: request.cf?.country || "",
+    page: (request.headers.get("referer") || "").slice(0, 200),
+  });
+  return json({ ok: true, topic });
+}
+
 /** POST /api/forms/:kind (multipart or urlencoded form) */
 export async function handleFormSubmit(request, env, kind) {
   if (kind === "campaign-signup") return handleCampaignSignup(request, env);
+  if (kind === "gift-card") return handleGiftCardOrder(request, env);
   if (!["contact", "private-event"].includes(kind)) return errorJson("Unknown form.", 404);
   let form;
   try {

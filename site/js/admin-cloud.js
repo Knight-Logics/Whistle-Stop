@@ -25,7 +25,7 @@
 
   async function renderMessages(panel) {
     panel.innerHTML = `
-      <p class="admin-note">Messages sent from the website's contact form arrive here instantly. Reply by email or phone, then clear them.</p>
+      <p class="admin-note">Website contact messages, campaign signups, and physical gift card mail-out requests arrive here instantly. Call or email the guest, then clear completed items.</p>
       <div class="admin-card" id="ws-messages"><p class="admin-note">Loading messages…</p></div>`;
     const box = panel.querySelector("#ws-messages");
     try {
@@ -41,7 +41,7 @@
           <article class="ws-message" data-id="${esc(l.id)}">
             <header>
               <strong>${esc(l.name)}</strong>
-              <span>${esc(l.topic || (l.kind === "private-event" ? "Private event" : "General question"))} · ${esc(when(l.receivedAt))}</span>
+              <span>${esc(l.topic || (l.kind === "gift-card" ? "Physical gift card order" : l.kind === "private-event" ? "Private event" : "General question"))} · ${esc(when(l.receivedAt))}</span>
             </header>
             <p>${esc(l.message).replace(/\n/g, "<br>")}</p>
             <footer>

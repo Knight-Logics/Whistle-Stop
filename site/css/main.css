@@ -5074,3 +5074,422 @@ html.ws-js [data-ws-enter].is-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Gift Cards showcase, Holiday promo & Physical card mail-out form
+   ========================================================================== */
+.hero-gift-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-gift-thumb {
+  width: 72px;
+  height: auto;
+  border-radius: 7px;
+  flex-shrink: 0;
+  transform: rotate(-3deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(184, 224, 74, 0.35);
+  display: block;
+}
+
+.gc-hero {
+  text-align: left;
+  padding: calc(var(--header-h) + 3.25rem) 0 3.5rem;
+}
+
+.gc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.gc-hero p {
+  margin-left: 0;
+  margin-right: 0;
+  color: var(--cream-dim);
+}
+
+.gc-hero .btn-group {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gc-card-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gc-card-art {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(184, 224, 74, 0.32);
+  transform: rotate(-1.5deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.gc-card-art:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.gc-card-caption {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cream-dim);
+  text-align: center;
+}
+
+.gc-lane-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.65rem;
+}
+
+.gc-lane-card.is-featured {
+  border: 2px solid var(--lime-dark);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.gc-lane-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #141414;
+  color: var(--lime);
+  margin-bottom: 0.35rem;
+}
+
+.gc-lane-thumb {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.gc-lane-card h3 {
+  margin: 0 0 0.4rem;
+}
+
+.gc-lane-card p {
+  margin: 0 0 0.75rem;
+}
+
+.gc-lane-actions {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+/* Holiday spotlight + Physical card mail-out form */
+.gc-order-section {
+  background: var(--chalk);
+  padding: 4rem 0;
+}
+
+.gc-order-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.gc-holiday-card {
+  background: var(--chalk-mid);
+  border: 1px solid rgba(184, 224, 74, 0.22);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.gc-holiday-poster {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.gc-holiday-note {
+  margin: 1rem 0 0;
+  font-size: 0.94rem;
+  color: var(--cream-dim);
+  line-height: 1.5;
+}
+
+.gc-form-card {
+  background: var(--chalk-mid);
+  border: 1px solid rgba(184, 224, 74, 0.28);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.gc-form-card h2 {
+  margin: 0 0 0.4rem;
+}
+
+.gc-form-lead {
+  margin: 0 0 1.25rem;
+  color: var(--cream-dim);
+  font-size: 0.98rem;
+}
+
+.gc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gc-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.gc-fieldset legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.gc-amount-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.gc-amount-pills button {
+  background: var(--chalk);
+  color: var(--cream);
+  border: 1px solid rgba(244, 239, 228, 0.25);
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  font: 700 0.92rem/1 var(--font-body);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.gc-amount-pills button:hover {
+  border-color: var(--lime);
+}
+
+.gc-amount-pills button.is-active,
+.gc-amount-pills button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #141414;
+  border-color: var(--lime);
+}
+
+.gc-radio-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.gc-radio-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  background: var(--chalk);
+  border: 1px solid rgba(244, 239, 228, 0.22);
+  cursor: pointer;
+  color: var(--cream);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.gc-radio-opt input[type="radio"] {
+  margin-top: 0.2rem;
+  accent-color: var(--lime);
+}
+
+.gc-radio-opt strong {
+  display: block;
+  color: var(--cream);
+}
+
+.gc-radio-opt small {
+  display: block;
+  color: var(--cream-dim);
+  font-size: 0.82rem;
+}
+
+.gc-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.gc-form-row--addr {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr) minmax(0, 0.8fr);
+}
+
+.gc-mail-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(20, 20, 20, 0.65);
+  border: 1px solid rgba(184, 224, 74, 0.18);
+}
+
+.gc-mail-box[hidden],
+[data-holiday-until][hidden] {
+  display: none !important;
+}
+
+.gc-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(184, 224, 74, 0.1);
+  border: 1px solid rgba(184, 224, 74, 0.35);
+  color: var(--cream);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.gc-pci-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+  line-height: 1.45;
+}
+
+/* Homepage seasonal holiday gift card band */
+.gc-home-holiday {
+  background: linear-gradient(135deg, #171c15 0%, #141414 100%);
+  border-top: 1px solid rgba(184, 224, 74, 0.2);
+  border-bottom: 1px solid rgba(184, 224, 74, 0.2);
+  padding: 3.5rem 0;
+}
+
+.gc-home-holiday-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.gc-home-holiday-media {
+  position: relative;
+}
+
+.gc-home-holiday-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(184, 224, 74, 0.28);
+}
+
+.gc-home-holiday-copy .hero-eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.gc-home-holiday-copy h2 {
+  margin: 0 0 0.75rem;
+}
+
+.gc-home-holiday-copy p {
+  color: var(--cream-dim);
+  max-width: 58ch;
+  margin: 0 0 1.25rem;
+}
+
+.gc-home-holiday-cardrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(244, 239, 228, 0.12);
+}
+
+.gc-home-holiday-cardrow img {
+  width: 112px;
+  height: auto;
+  border-radius: 9px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.gc-home-holiday-cardrow p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.gc-order-card-img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(184, 224, 74, 0.28);
+  margin: 0 auto;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .gc-hero {
+    text-align: center;
+    padding: calc(var(--header-h) + 2.25rem) 0 2.75rem;
+  }
+  .gc-hero-grid,
+  .gc-order-grid,
+  .gc-home-holiday-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .gc-hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gc-hero .btn-group {
+    justify-content: center;
+  }
+  .gc-card-art {
+    max-width: 320px;
+  }
+  .gc-home-holiday-media {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .gc-radio-group,
+  .gc-form-row,
+  .gc-form-row--addr {
+    grid-template-columns: 1fr;
+  }
+  .hero-gift-thumb {
+    width: 58px;
+  }
+}

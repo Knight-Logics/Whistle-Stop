@@ -46,6 +46,12 @@ assert.equal(r.status, 301);
 assert.equal(new URL(r.headers.get("location")).pathname, "/menu.html");
 r = await call("/events");
 assert.equal(r.status, 301);
+r = await call("/gift-cards");
+assert.equal(r.status, 301);
+assert.equal(new URL(r.headers.get("location")).pathname, "/gift-cards.html");
+r = await call("/gift-cards.html");
+assert.equal(r.status, 200);
+assert.match(r.data, /id="gift-card-form"/);
 r = await call("/menu.html");
 assert.equal(r.status, 200);
 assert.match(r.data, /menu-layout--prerendered/, "menu is written into the HTML");
@@ -177,6 +183,41 @@ assert.equal(r.status, 200);
 assert.equal(r.data.count, countAfter, "public campaign count matches");
 r = await call("/api/forms/campaign-signup", { method: "POST", body: { signup: { name: "No Email" } } });
 assert.equal(r.status, 400, "campaign signup needs an email");
+
+// Physical gift card request -> inbox + validation + PCI guard
+const gcForm = new FormData();
+gcForm.append("name", "Gift Card Buyer");
+gcForm.append("phone", "(727) 555-0142");
+gcForm.append("email", "gcbuyer@example.com");
+gcForm.append("amount", "50");
+gcForm.append("quantity", "2");
+gcForm.append("fulfillment", "mail");
+gcForm.append("recipientName", "Jane Doe");
+gcForm.append("street", "915 Main St");
+gcForm.append("city", "Safety Harbor");
+gcForm.append("state", "FL");
+gcForm.append("zip", "34695");
+gcForm.append("giftNote", "Happy Holidays!");
+r = await call("/api/forms/gift-card", { method: "POST", form: gcForm });
+assert.equal(r.status, 200, "gift card mail-out request accepted: " + JSON.stringify(r.data));
+
+const gcBadPci = new FormData();
+gcBadPci.append("name", "Bad PCI");
+gcBadPci.append("phone", "7275550199");
+gcBadPci.append("amount", "50");
+gcBadPci.append("fulfillment", "pickup");
+gcBadPci.append("giftNote", "Charge 4111 1111 1111 1111");
+r = await call("/api/forms/gift-card", { method: "POST", form: gcBadPci });
+assert.equal(r.status, 400, "PCI guard rejects card numbers in notes");
+
+const gcBadAddr = new FormData();
+gcBadAddr.append("name", "Missing Addr");
+gcBadAddr.append("phone", "7275550199");
+gcBadAddr.append("amount", "50");
+gcBadAddr.append("fulfillment", "mail");
+r = await call("/api/forms/gift-card", { method: "POST", form: gcBadAddr });
+assert.equal(r.status, 400, "mail fulfillment requires mailing address");
+
 if (firstRun) {
   r = await call("/api/admin/leads");
   const lead = r.data.leads.find((l) => l.email === "smoke@example.com");
@@ -184,9 +225,13 @@ if (firstRun) {
   assert.equal(r.data.leads.some((l) => l.name === "Bot"), false, "honeypot message was dropped");
   const signupLead = r.data.leads.find((l) => l.email === "player@example.com");
   assert.ok(signupLead && signupLead.kind === "campaign-signup" && /D&D Night/.test(signupLead.topic), "campaign signup reached the inbox");
+  const gcLead = r.data.leads.find((l) => l.email === "gcbuyer@example.com");
+  assert.ok(gcLead && gcLead.kind === "gift-card" && /\$50/.test(gcLead.topic) && /Jane Doe/.test(gcLead.message), "gift card order reached Staff Admin inbox");
   r = await call(`/api/admin/leads/${lead.id}`, { method: "DELETE", headers: { origin: BASE } });
   assert.equal(r.status, 200);
   r = await call(`/api/admin/leads/${signupLead.id}`, { method: "DELETE", headers: { origin: BASE } });
+  assert.equal(r.status, 200);
+  r = await call(`/api/admin/leads/${gcLead.id}`, { method: "DELETE", headers: { origin: BASE } });
   assert.equal(r.status, 200);
 
   r = await call("/api/admin/logout", { method: "POST", headers: { origin: BASE } });
