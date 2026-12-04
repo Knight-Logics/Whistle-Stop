@@ -17,7 +17,7 @@ Items:
 - Sour Apple Schnapps | $6 |
 - Peppermint Schnapps | $6 |
 - Butterscotch Schnapps | $6 |
-- Crème De Cocoa | $6 |
+- Crème de Cacao | $6 |
 - Razzmatazz | $6 |
 - Blue Curaçao | $6 |
 - Drambuie | $8 |
@@ -28,11 +28,11 @@ Items:
 - Disaronno | $10 |
 - St. Germain | $10 |
 - Solerno | $10 |
-- Villa Masa | $10 |
+- Villa Massa | $10 |
 - Bailey's | $8 |
 - Sambuca | $8 |
 - Sambuca Black | $8 |
-- Hennessyyy | $12 |
+- Hennessy | $12 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

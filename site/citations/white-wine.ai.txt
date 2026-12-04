@@ -12,15 +12,17 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- House Chard | $8 |
+- House Chardonnay | $8 |
 - Prosecco Split | $8 |
 - Mezzacorona | $8 |
 - Matua | $9 |
-- Bieler Rose | $8 |
-- La Crema BOTTLE | $46 |
-- Diatom Chard BOTTLE | $45 |
-- Bieler Rose BOTTLE | $34 |
-- J.LOHR | $8 |
+- La Crema Chardonnay | $12 |
+- Bieler Rosé | $8 |
+- La Crema Chardonnay (Bottle) | $46 |
+- Diatom Chardonnay (Bottle) | $45 |
+- Bieler Rosé (Bottle) | $34 |
+- J. Lohr | $8 |
+- Riesling | $9 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

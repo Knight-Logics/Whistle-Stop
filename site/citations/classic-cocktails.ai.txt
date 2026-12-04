@@ -22,7 +22,6 @@ Items:
 - Black Russian | $10 |
 - Fuzzy Navel | $8 |
 - Mudslide | $10 |
-- shake me a coffee girllll | $10 |
 - Godmother | $10 |
 - Rum Runner | $12 |
 - Tequila Sunrise | $10 |
@@ -31,8 +30,8 @@ Items:
 - Mimosa | $10 |
 - Mai Tai | $10 |
 - Tom Collins | $8 |
-- $5 Bloody | $5 |
-- $5 Mimosa | $5 |
+- Sunday Bloody Mary | $5 | $5 Sunday special starting at 11 AM.
+- Sunday Mimosa | $5 | $5 Sunday special starting at 11 AM.
 - Irish Coffee | $10 |
 - Cosmo Martini | $10 |
 Related-Pages:

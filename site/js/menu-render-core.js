@@ -11,9 +11,14 @@ window.WSMenuRender = (function () {
   function renderItem(item, index, options = {}) {
     const { showOrderButton = false, initialVisible = false, orderable = true } = options;
     const canOrder = showOrderButton && orderable !== false && item.orderable !== false;
-    const price = item.price
-      ? `<span class="price">${escapeHtml(item.price)}</span>`
+    const priceNote = item.priceNote
+      ? `<span class="price-note">${escapeHtml(item.priceNote)}</span>`
       : "";
+    const price = item.price
+      ? `<div class="menu-item-price-wrap"><span class="price">${escapeHtml(item.price)}</span>${priceNote}</div>`
+      : priceNote
+        ? `<div class="menu-item-price-wrap">${priceNote}</div>`
+        : "";
     let orderBtn = "";
     if (canOrder) {
       if (item.toastOrderUrl) {

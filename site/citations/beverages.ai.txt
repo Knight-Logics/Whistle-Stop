@@ -20,7 +20,7 @@ Items:
 - Fanta | $2.95 |
 - Lemonade | $2.95 |
 - Raspberry Tea | $2.95 |
-- Gingerale | $2.95 |
+- Ginger Ale | $2.95 |
 - Pineapple Juice | $2.95 |
 - Grapefruit Juice | $2.95 |
 - Cranberry Juice | $2.95 |

@@ -12,12 +12,12 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Whistle Stop Burger | $15 |
-- Bacon Cheeseburger | $16 | Lettuce, tomato, onion, mayo.
-- Black & Blue Burger | $15 | Blackened angus beef, onion, tomato, and blue cheese crumbles.
-- BBQ Burger | $17 | Bacon, frizzled onions, cheddar, and Harbor Q BBQ sauce.
-- Hemp Burger | $15 |
-- Cheeseburger | $15 |
+- Original Whistle Stop Burger | $17 | Fried green tomato, provolone cheese, onion, and house-made garlic aioli.
+- Bacon & Cheese Please Burger | $17 | Crispy bacon, cheddar cheese, onion, lettuce, and tomato.
+- Black & Blue Burger | $17 | Blackened angus beef, onion, tomato, and blue cheese crumbles.
+- BBQ Burger | $17 | Bacon, frizzled onions, cheddar cheese, and Harbor Q BBQ sauce.
+- Black Bean Hemp Burger | $16 | Made in house, served on a brioche bun with avocado, cucumber, tomato, and cusabi dressing.
+- Classic Cheeseburger | $17 | Angus beef burger cooked to order with your choice of cheese and toppings.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

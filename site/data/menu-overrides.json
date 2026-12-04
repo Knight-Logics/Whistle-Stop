@@ -1,0 +1,522 @@
+{
+  "_comment": "Display-only overlay applied on top of live Toast Menus v2 sync. NEVER stores or overrides prices or stock availability — prices and 86'd status always come straight from Toast POS. Sources: Whistle Stop Menu Side 1 & Side 2 printed PDFs + verified Toast modifiers.",
+  "hideGuids": [
+    "52f7f4c1-67d5-4d9f-b673-889646a969d1"
+  ],
+  "hideNames": [
+    "shakemeacoffeegirllll"
+  ],
+  "categoryNotes": {
+    "burgers": "All burgers are served with your choice of one side.",
+    "sandwiches": "All sandwiches are served with your choice of one side.",
+    "wraps": "All wraps are served with your choice of one side."
+  },
+  "itemsByGuid": {
+    "7f127462-2ed0-4bb9-9133-2508d721de16": {
+      "name": "WS Fried Green Tomatoes",
+      "desc": "Bacon crumbles, diced red tomato, feta cheese, cilantro, and house-made ranch dressing."
+    },
+    "b80f03e8-66ef-423c-a662-670ba195f8b9": {
+      "name": "Florida Real Corn Fritters",
+      "desc": "Guest favorite — served with house-made sriracha mayo."
+    },
+    "60c4d63c-5171-4478-8bd4-f9880adb61e6": {
+      "name": "Buffalo Cauliflower Bites",
+      "desc": "Served with celery, carrots, and house-made blue cheese dressing."
+    },
+    "24af511f-326f-400a-84e9-fc8bf7a5c3dc": {
+      "name": "Frizzled Onions",
+      "desc": "Thinly sliced onions fried golden, served with sriracha aioli."
+    },
+    "3290c733-7478-4a56-963e-1728cb528a5b": {
+      "name": "WS Brussels Sprouts",
+      "desc": "Tossed with bacon, parmesan, and lemon."
+    },
+    "743925b9-c156-46a7-a332-c8b9736c840d": {
+      "name": "Ahi Tuna Plate",
+      "desc": "Sesame-encrusted, seared rare, with sliced cukes and cusabi sauce."
+    },
+    "203b069a-7f99-42db-846d-410cef280f26": {
+      "name": "Whistle Stop Wings",
+      "desc": "Made to order with celery sticks and house-made blue cheese dressing. Choice of Buffalo, Honey Sriracha, or Harbor Q Hot BBQ."
+    },
+    "28b92eb2-13c9-4680-b8b9-1d01dfdb195a": {
+      "name": "Love Pickles? (Fried Pickle Chips)",
+      "desc": "Lightly floured and flash-fried pickle chips with house-made ranch dressing."
+    },
+    "012de4ef-0d80-445c-80f9-c388db2d8b0b": {
+      "name": "Buffalo Style Shrimp",
+      "desc": "Served with celery sticks and house-made blue cheese dressing."
+    },
+    "4c0e46cf-5ac1-46ca-bc88-e0d0252870b7": {
+      "name": "WS Potato Chips",
+      "desc": "Topped with feta, tomato, scallions, tzatziki, and balsamic drizzle."
+    },
+    "005c3187-889a-43b8-8b85-9de377a8d5b2": {
+      "name": "Naked WS Potato Chips",
+      "desc": "Fresh-fried house potato chips seasoned with salt and pepper."
+    },
+    "47f627b6-d4f7-4e06-9402-f73098e7e325": {
+      "name": "Smoked Fish Spread",
+      "desc": "Smoked mahi mahi, made locally — tastes like Key West."
+    },
+
+    "d2cdec6b-07e6-4e5a-82c3-7dac0c164697": {
+      "name": "Chopped Mediterranean Salad",
+      "desc": "Grilled chicken, beets, feta, cucumber, tomatoes, red onion, garbanzo beans, kalamata olives, pepperoncini, pita chips, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available."
+    },
+    "be40b5be-48fd-44ff-ba2b-b40a6498cecb": {
+      "name": "915 Main St Cobb Salad",
+      "desc": "Fresh greens, chicken, tomato, egg, avocado, bacon, blue cheese crumbles, and house-made blue cheese dressing."
+    },
+    "a32ca6f4-5dee-4b01-b740-7f3c37fdcf6e": {
+      "name": "Seared Ahi Tuna Salad",
+      "desc": "Sesame-encrusted ahi tuna seared rare over fresh mixed greens with cucumber, avocado, frizzled onions, wasabi, pickled ginger, and cusabi dressing."
+    },
+    "49c490f3-1c54-4fff-8ca4-9fc7066eb955": {
+      "name": "Black & Blue Steak Salad",
+      "desc": "Blackened strip steak, mixed greens and arugula, tomato, red onion, blue cheese crumbles, and balsamic vinaigrette."
+    },
+    "770909f6-7b00-43a3-a027-b505928c3e5d": {
+      "name": "Kale Caesar Salad with Grilled Chicken",
+      "desc": "Kale mix, romaine, Caesar dressing, freshly grated parmesan cheese, and croutons. Upgrade to grilled shrimp or grilled salmon available."
+    },
+
+    "15b42269-b05b-406c-85cb-d22e81703905": {
+      "name": "Original Whistle Stop Burger",
+      "desc": "Fried green tomato, provolone cheese, onion, and house-made garlic aioli."
+    },
+    "acfb0373-5811-4794-8aba-2e7d5d9f4f82": {
+      "name": "Bacon & Cheese Please Burger",
+      "desc": "Crispy bacon, cheddar cheese, onion, lettuce, and tomato."
+    },
+    "32f93cc1-d59e-4bdf-b459-f6a4998a7389": {
+      "name": "Black & Blue Burger",
+      "desc": "Blackened angus beef, onion, tomato, and blue cheese crumbles."
+    },
+    "44c6cf2b-5c4c-49d0-bee0-a02f5cbebf70": {
+      "name": "BBQ Burger",
+      "desc": "Bacon, frizzled onions, cheddar cheese, and Harbor Q BBQ sauce."
+    },
+    "5fe33198-8193-4487-b13e-b45a11c76602": {
+      "name": "Black Bean Hemp Burger",
+      "desc": "Made in house, served on a brioche bun with avocado, cucumber, tomato, and cusabi dressing."
+    },
+    "7e44241e-0702-41b4-8b32-0a2a7bb58a42": {
+      "name": "Classic Cheeseburger",
+      "desc": "Angus beef burger cooked to order with your choice of cheese and toppings."
+    },
+
+    "a20a6830-310e-465a-bf16-2bae9deba60f": {
+      "name": "Fresh Gulf Grouper Sandwich",
+      "desc": "Blackened, grilled, or fried Gulf grouper with lettuce, tomato, red onion, and house-made tartar sauce.",
+      "priceNote": "Market Price — subject to catch"
+    },
+    "bae83fe8-fc74-462a-9b5e-2604bd0d21cd": {
+      "name": "NY Strip Steak Sandwich",
+      "desc": "NY strip served on a hoagie roll with grilled onions, portobello mushrooms, and provolone cheese. Make it Black & Blue available."
+    },
+    "ba6e7fcd-b7eb-467a-9fbe-84a2085a768c": {
+      "name": "Salmon BLT",
+      "desc": "Grilled or blackened salmon, bacon, lettuce, tomato, and house-made garlic aioli."
+    },
+    "cd67618c-22f9-4170-8771-918367c15bb4": {
+      "name": "Pulled Pork Sandwich",
+      "desc": "House-roasted pork, pickles, and Harbor Q BBQ sauce."
+    },
+    "5ad72343-71a4-40f7-80ac-b6e9ae8802bb": {
+      "name": "Shrimp Po Boy",
+      "desc": "Blackened or grilled shrimp, kale, feta, Greek dressing, and remoulade."
+    },
+    "bfe8f349-b3c7-4365-98f7-5f04ce9b9cb2": {
+      "name": "BLFGT",
+      "desc": "Elevated BLT on ciabatta bread with fried green tomato and house-made garlic aioli."
+    },
+    "9f32e17c-f7d4-42e6-ab1a-984c7eb37c64": {
+      "name": "WS Cilantro Ranch Chicken Sandwich",
+      "desc": "Grilled chicken, bacon, cheddar, tomato, and house-made cilantro ranch. Add avocado available."
+    },
+
+    "19889929-ea45-4123-bec9-1660e4326da0": {
+      "name": "Florida Club Wrap",
+      "desc": "Angus beef, bacon, avocado, tomato, and house-made blue cheese dressing."
+    },
+    "c90e388a-a592-4a4a-894b-0af9a04a70fc": {
+      "name": "WS Spicy Chicken Wrap",
+      "desc": "Grilled chicken, goat cheese, cucumber, red onion, garbanzo beans, roasted red peppers, and buffalo sauce."
+    },
+    "69a417e2-cc60-445f-bf61-57f14cce5bfc": {
+      "name": "Buffalo Style Chicken Wrap",
+      "desc": "Breaded chicken tenders, cabbage, tomato, buffalo sauce, and shredded cheese."
+    },
+
+    "cb5d6c28-0cb9-43a9-8de8-ef79a9599599": {
+      "name": "Sliced Steak & Arugula Flatbread",
+      "desc": "Strip steak, arugula, house-made horseradish sauce, and freshly grated parmesan cheese."
+    },
+    "ffec7e9a-7207-4a00-905b-e39c2368fa21": {
+      "name": "Uptown Chicken Flatbread",
+      "desc": "Grilled chicken, roasted red pepper, onions, blue cheese crumbles, and balsamic glaze."
+    },
+    "678d232c-24fc-4296-85c3-41686d18c4f3": {
+      "name": "Veggie Garden Flatbread",
+      "desc": "Grilled zucchini and yellow squash, red pepper, mushrooms, feta cheese, arugula, and balsamic glaze."
+    },
+    "6c124cf7-bcc2-44a5-b561-ecbbc465e759": {
+      "name": "Faroe Island Grilled Salmon Flatbread",
+      "desc": "Blackened salmon, kale slaw, feta, chopped cucumber, tomato, pepperoncini, and tzatziki sauce."
+    },
+
+    "68a91783-b4a3-4147-9e28-c3bd2256baa8": {
+      "name": "Fresh Gulf Grouper Dinner",
+      "desc": "Blackened, grilled, or fried Gulf grouper with grilled vegetables, black beans and rice, and house-made tartar sauce.",
+      "priceNote": "Market Price — subject to catch"
+    },
+    "242cd3d7-cadd-4d19-8423-aff0ee847eaf": {
+      "name": "Faroe Island Salmon",
+      "desc": "Blackened salmon fillet with fresh grilled vegetables and basmati rice."
+    },
+    "f2dde7d6-ef2a-419a-adc7-48ef6b5c7903": {
+      "name": "Mojo Pork Tacos",
+      "desc": "Roasted pork, spring mix, avocado, cotija cheese, and cilantro lime vinaigrette, served with black beans and rice."
+    },
+    "7675e8f3-1232-4d6d-995f-4294462d22ae": {
+      "name": "Steak Frites",
+      "desc": "Strip steak seared to your liking with our real good fries."
+    },
+    "ac57ec42-9d96-494e-99ea-a8cdfda9e453": {
+      "name": "Harbor Fish Taco Bowl",
+      "desc": "North Atlantic cod over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips."
+    },
+    "47209e10-a800-4131-bbb1-3e66ccf8114e": {
+      "name": "Harbor Shrimp Taco Bowl",
+      "desc": "Shrimp over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips."
+    },
+    "5d532592-d047-44cc-a642-72d92c4df8e0": {
+      "name": "Fish & Chips",
+      "desc": "North Atlantic cod battered with a locally brewed lager, fried to perfection, and served with our real good french fries."
+    },
+    "6770ba36-c488-4036-9e0d-21b7698e4b1b": {
+      "name": "Smoked Gouda Mac",
+      "desc": "Cavatappi, smoked gouda, provolone, bacon, and scallions with grilled chicken. Upgrade to grilled shrimp or grilled salmon available."
+    },
+    "6fa93ff7-bc5d-4f9c-b3ed-30ec0d88a66b": {
+      "name": "Harbor Fish Tacos",
+      "desc": "North Atlantic cod with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice."
+    },
+    "d91d5228-4bfe-4c35-9a36-556359889dfe": {
+      "name": "Harbor Shrimp Tacos",
+      "desc": "Shrimp with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice."
+    },
+    "2244fec9-dca4-4890-80c1-0ce5fe68444f": {
+      "name": "PBR Bowl",
+      "desc": "Roasted pork, black beans and rice, cotija cheese, and cilantro lime vinaigrette."
+    },
+    "ecb348e4-5d4d-4e47-addd-360673f97777": {
+      "name": "Steak Tacos",
+      "desc": "Strip steak, cotija cheese, pickled onion, and house-made cilantro ranch, served with black beans and rice."
+    },
+    "aa8c496e-fa28-47ed-bdbf-68c84a2dd1da": {
+      "name": "Bowl of Goodness",
+      "desc": "Tasty quinoa, fresh kale, feta, chopped cucumber, kalamata olives, pepperoncini, grilled chicken, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available."
+    },
+    "187bd265-e9c7-464f-93ed-316a36c597d6": {
+      "name": "Paleo Bowl with Chicken"
+    },
+    "43ded714-5988-4535-8ec1-a3feb442253a": {
+      "name": "Chicken Tenders & Fries"
+    },
+
+    "910fa776-afa9-4795-94b1-0d2545752aa9": { "name": "Real Good French Fries" },
+    "e00986ca-ac1d-4dc8-9a0f-3d1e8810d7f4": { "name": "Grilled Vegetables" },
+    "1b23c11f-4f1f-473c-ad8a-cce29191e42a": { "name": "Side Smoked Gouda Mac" },
+    "ed7ae76f-ecc5-4d3d-b70c-6f75486de752": { "name": "Side Naked Potato Chips" },
+    "cb36bb83-c190-43d6-b71f-ae7802047174": { "name": "Ginger Ale" },
+    "4f2c8707-70b8-40cb-9804-796c3faf70ad": { "desc": "Sweet & tart — Key West style." },
+
+    "3f6a4ffa-f1d5-4b57-922f-8dffa32777c5": { "desc": "Melted cheese, bacon, scallions, and sour cream." },
+    "1d1817d7-726e-4bbd-956c-92205c2b9864": { "name": "Fried Mozzarella" },
+    "2884ba17-f1e2-4950-9e19-779fb97f6ee8": { "name": "Boneless Wings" },
+    "8a633ed7-e54b-4fad-96ed-3c9ad6d7386a": { "name": "Chicken Quesadilla" },
+    "b14fc0ea-47ff-4345-b9d7-e5ac7028c70e": { "desc": "House favorite — $5 every Monday starting at 4 PM." },
+    "076db049-4907-4ee7-b482-534d786239df": { "desc": "House favorite — $5 on Martini Mondays." },
+    "a9626465-a6ad-4b53-bbb4-d97fcf1deb91": { "name": "Manhattan" },
+
+    "3ab38499-a81d-49ae-8d8e-f29316d1a3c4": { "name": "Raven's Hot Peach Margarita" },
+    "8ff05780-4698-40d2-b66e-5216d800b9c3": { "name": "Bulleit Old Fashioned" },
+    "32a4b8e0-c409-49d4-8606-a8dfd77c5879": { "name": "Skrewball Old Fashioned" },
+    "b82f1694-3a5e-47e4-8ee5-3f0d0be102d2": { "name": "Lemon Drop Martini" },
+    "6330804f-3159-4326-9408-e4b6782b5a56": {
+      "name": "Sunday Bloody Mary",
+      "desc": "$5 Sunday special starting at 11 AM."
+    },
+    "e3c40f50-8e4e-4ac6-9d0a-34b2a50cec8a": {
+      "name": "Sunday Mimosa",
+      "desc": "$5 Sunday special starting at 11 AM."
+    },
+
+    "b2e42262-6d95-4a67-8bef-6f33722e4d8a": { "name": "Michelob Ultra Draft" },
+    "1d1794f9-4259-436b-aed7-3bd9d232be63": { "name": "Bud Light Pitcher" },
+    "1f6f9730-d062-4d0d-bc72-fb2df7de65c2": { "name": "Miller Lite Pitcher" },
+    "cb64b9f9-a773-4722-971a-c43b09ff4dd7": { "name": "Angry Orchard" },
+    "c4e88441-0900-40ab-b7f8-f644007f0825": { "name": "Corona Extra" },
+    "8f8acb51-ee23-4c2a-88ed-c29dc104d2c0": { "name": "Miller Lite" },
+    "57a3b7b9-5cee-404d-9fc8-69c3d4585128": { "name": "Blue Moon" },
+    "3c42592a-3eea-47b3-bc45-50cb9c565bb7": { "name": "Michelob Ultra" },
+    "43425abc-0819-4ccb-8ea9-4fc893877360": { "name": "Budweiser" },
+    "fd149a07-bbe9-4d18-a433-1d3cf6ea1639": { "name": "Corona Premier" },
+    "192640ca-ebbd-4ac3-8710-a690ebc650b6": { "name": "O'Doul's" },
+    "4402dad8-8944-4ade-8f6f-eab99d21571e": { "name": "Bud Light" },
+    "c4a728ed-7197-411f-80a7-4cd73f17cb8e": { "name": "Coors Light" },
+    "2b4dda17-f634-4aaa-a448-b918c26a405a": { "name": "Heineken" },
+    "394adab0-6afe-46cd-a7bc-3a226c30471f": { "name": "Heineken 0.0" },
+    "ab481866-959c-4ea9-8358-fcc400d14de9": { "name": "THC Seltzer (5 mg)" },
+    "702ee089-e591-4ee2-a544-edc50777c78b": { "name": "THC Seltzer (10 mg)" },
+
+    "97800377-9d9c-403d-9876-515fc39b5f86": { "name": "House Cabernet" },
+    "8d47b663-dcaa-45af-9766-0736aafaaff5": { "name": "House Chardonnay" },
+    "99e18d3f-cbdf-4256-9ff0-d0cc502c543e": { "name": "House White Zinfandel" },
+    "a90acc20-5493-4d39-8c7f-028dd503cf20": { "name": "Firestone Red Blend" },
+    "584d0a80-fe3e-40b8-ab26-2d08ce4401d1": { "name": "Carmel Road Cabernet" },
+    "d1872979-92db-4f58-8a24-88ea9e064e71": { "name": "Quest Cabernet" },
+    "fa48ea0a-4da2-4af5-8f8b-6210035bb7d6": { "name": "Siduri Pinot Noir (Bottle)" },
+    "887b3180-044f-47a9-a61f-b5caaa136052": { "name": "Finca Nuevo Rioja (Bottle)" },
+    "3a4124a5-bf02-48ef-9f23-0c09df769a99": { "name": "Firestone Red Blend (Bottle)" },
+    "256061f4-b57e-44d1-a595-7ac9c9018a21": { "name": "La Crema Chardonnay" },
+    "1ea91379-ca1f-40a5-85c2-de175e68d4f1": { "name": "Bieler Rosé" },
+    "422808f2-2947-41ec-b015-d493c223247c": { "name": "La Crema Chardonnay (Bottle)" },
+    "f26197f7-5bec-4b61-a4e0-c99744a7b849": { "name": "Diatom Chardonnay (Bottle)" },
+    "29eae9b3-5041-44de-99f8-65fe41d95677": { "name": "Bieler Rosé (Bottle)" },
+    "d3d7acba-983e-42b0-b880-0857c03ac516": { "name": "J. Lohr" },
+
+    "9208c93f-dbca-4224-9c7e-6a9774c15656": { "name": "Pear Vodka" },
+    "18e0721e-d5c7-4cf9-b911-396f3faca85f": { "name": "Musica Tequila" },
+    "065b88d3-3e51-474b-a5de-ace2204a6376": { "name": "Myers's" },
+    "5c878edc-0899-4708-bcb7-ba49309ded2f": { "name": "Skrewball" },
+    "cd662d65-1faa-4a1b-b363-4beeb8e43e31": { "name": "Angel's Envy" },
+    "4caf2731-7b3f-45e3-bf00-bf1335290180": { "name": "Johnnie Walker Red Label" },
+    "1611637e-a4b6-43f0-a8b1-99c6e2e56cae": { "name": "Johnnie Walker Black Label" },
+    "d7b3f015-ad9f-44db-a50f-80fef5e2716a": { "name": "Dewar's" },
+    "a962f934-0b9a-479a-a4ca-eb3585402138": { "name": "Crème de Cacao" },
+    "cc945f62-7078-41d8-97f1-d2cea76cb0f9": { "name": "Villa Massa" },
+    "9dc55e53-fae7-48da-8140-413ccd3b818d": { "name": "Hennessy" }
+  },
+  "mainMenuByName": {
+    "friedgreentomatoes": {
+      "name": "WS Fried Green Tomatoes",
+      "desc": "Bacon crumbles, diced red tomato, feta cheese, cilantro, and house-made ranch dressing."
+    },
+    "cornfritters": {
+      "name": "Florida Real Corn Fritters",
+      "desc": "Guest favorite — served with house-made sriracha mayo."
+    },
+    "buffalocauliflower": {
+      "name": "Buffalo Cauliflower Bites",
+      "desc": "Served with celery, carrots, and house-made blue cheese dressing."
+    },
+    "frizzledonions": {
+      "name": "Frizzled Onions",
+      "desc": "Thinly sliced onions fried golden, served with sriracha aioli."
+    },
+    "roastedbrusselsprouts": {
+      "name": "WS Brussels Sprouts",
+      "desc": "Tossed with bacon, parmesan, and lemon."
+    },
+    "ahituna": {
+      "name": "Ahi Tuna Plate",
+      "desc": "Sesame-encrusted, seared rare, with sliced cukes and cusabi sauce."
+    },
+    "whistlestopwings": {
+      "name": "Whistle Stop Wings",
+      "desc": "Made to order with celery sticks and house-made blue cheese dressing. Choice of Buffalo, Honey Sriracha, or Harbor Q Hot BBQ."
+    },
+    "friedpicklechips": {
+      "name": "Love Pickles? (Fried Pickle Chips)",
+      "desc": "Lightly floured and flash-fried pickle chips with house-made ranch dressing."
+    },
+    "buffaloshrimp": {
+      "name": "Buffalo Style Shrimp",
+      "desc": "Served with celery sticks and house-made blue cheese dressing."
+    },
+    "wsgchips": {
+      "name": "WS Potato Chips",
+      "desc": "Topped with feta, tomato, scallions, tzatziki, and balsamic drizzle."
+    },
+    "nakedwschips": {
+      "name": "Naked WS Potato Chips",
+      "desc": "Fresh-fried house potato chips seasoned with salt and pepper."
+    },
+    "smokedfishspread": {
+      "name": "Smoked Fish Spread",
+      "desc": "Smoked mahi mahi, made locally — tastes like Key West."
+    },
+    "mediterraneansalad": {
+      "name": "Chopped Mediterranean Salad",
+      "desc": "Grilled chicken, beets, feta, cucumber, tomatoes, red onion, garbanzo beans, kalamata olives, pepperoncini, pita chips, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available."
+    },
+    "mainstreetcobbsalad": {
+      "name": "915 Main St Cobb Salad",
+      "desc": "Fresh greens, chicken, tomato, egg, avocado, bacon, blue cheese crumbles, and house-made blue cheese dressing."
+    },
+    "ahitunasalad": {
+      "name": "Seared Ahi Tuna Salad",
+      "desc": "Sesame-encrusted ahi tuna seared rare over fresh mixed greens with cucumber, avocado, frizzled onions, wasabi, pickled ginger, and cusabi dressing."
+    },
+    "blackbluenystripsalad": {
+      "name": "Black & Blue Steak Salad",
+      "desc": "Blackened strip steak, mixed greens and arugula, tomato, red onion, blue cheese crumbles, and balsamic vinaigrette."
+    },
+    "kalecaesarsaladwithchix": {
+      "name": "Kale Caesar Salad with Grilled Chicken",
+      "desc": "Kale mix, romaine, Caesar dressing, freshly grated parmesan cheese, and croutons. Upgrade to grilled shrimp or grilled salmon available."
+    },
+    "whistlestopburger": {
+      "name": "Original Whistle Stop Burger",
+      "desc": "Fried green tomato, provolone cheese, onion, and house-made garlic aioli."
+    },
+    "baconcheeseburger": {
+      "name": "Bacon & Cheese Please Burger",
+      "desc": "Crispy bacon, cheddar cheese, onion, lettuce, and tomato."
+    },
+    "blackblueburger": {
+      "name": "Black & Blue Burger",
+      "desc": "Blackened angus beef, onion, tomato, and blue cheese crumbles."
+    },
+    "bbqburger": {
+      "name": "BBQ Burger",
+      "desc": "Bacon, frizzled onions, cheddar cheese, and Harbor Q BBQ sauce."
+    },
+    "hempburger": {
+      "name": "Black Bean Hemp Burger",
+      "desc": "Made in house, served on a brioche bun with avocado, cucumber, tomato, and cusabi dressing."
+    },
+    "cheeseburger": {
+      "name": "Classic Cheeseburger",
+      "desc": "Angus beef burger cooked to order with your choice of cheese and toppings."
+    },
+    "groupersandwich": {
+      "name": "Fresh Gulf Grouper Sandwich",
+      "desc": "Blackened, grilled, or fried Gulf grouper with lettuce, tomato, red onion, and house-made tartar sauce.",
+      "priceNote": "Market Price — subject to catch"
+    },
+    "nystripsteaksandwich": {
+      "name": "NY Strip Steak Sandwich",
+      "desc": "NY strip served on a hoagie roll with grilled onions, portobello mushrooms, and provolone cheese. Make it Black & Blue available."
+    },
+    "salmonblt": {
+      "name": "Salmon BLT",
+      "desc": "Grilled or blackened salmon, bacon, lettuce, tomato, and house-made garlic aioli."
+    },
+    "harborqpork": {
+      "name": "Pulled Pork Sandwich",
+      "desc": "House-roasted pork, pickles, and Harbor Q BBQ sauce."
+    },
+    "shrimppoboy": {
+      "name": "Shrimp Po Boy",
+      "desc": "Blackened or grilled shrimp, kale, feta, Greek dressing, and remoulade."
+    },
+    "blfgt": {
+      "name": "BLFGT",
+      "desc": "Elevated BLT on ciabatta bread with fried green tomato and house-made garlic aioli."
+    },
+    "cilantroranchsandwich": {
+      "name": "WS Cilantro Ranch Chicken Sandwich",
+      "desc": "Grilled chicken, bacon, cheddar, tomato, and house-made cilantro ranch. Add avocado available."
+    },
+    "floridaclubwrap": {
+      "name": "Florida Club Wrap",
+      "desc": "Angus beef, bacon, avocado, tomato, and house-made blue cheese dressing."
+    },
+    "wsspicychickenwrap": {
+      "name": "WS Spicy Chicken Wrap",
+      "desc": "Grilled chicken, goat cheese, cucumber, red onion, garbanzo beans, roasted red peppers, and buffalo sauce."
+    },
+    "buffalochickenwrap": {
+      "name": "Buffalo Style Chicken Wrap",
+      "desc": "Breaded chicken tenders, cabbage, tomato, buffalo sauce, and shredded cheese."
+    },
+    "steakandarugulaflatbread": {
+      "name": "Sliced Steak & Arugula Flatbread",
+      "desc": "Strip steak, arugula, house-made horseradish sauce, and freshly grated parmesan cheese."
+    },
+    "uptownchickenflatbread": {
+      "name": "Uptown Chicken Flatbread",
+      "desc": "Grilled chicken, roasted red pepper, onions, blue cheese crumbles, and balsamic glaze."
+    },
+    "gardenveggieflatbread": {
+      "name": "Veggie Garden Flatbread",
+      "desc": "Grilled zucchini and yellow squash, red pepper, mushrooms, feta cheese, arugula, and balsamic glaze."
+    },
+    "faroeislandgrilledsalmonflatbread": {
+      "name": "Faroe Island Grilled Salmon Flatbread",
+      "desc": "Blackened salmon, kale slaw, feta, chopped cucumber, tomato, pepperoncini, and tzatziki sauce."
+    },
+    "grouperdinner": {
+      "name": "Fresh Gulf Grouper Dinner",
+      "desc": "Blackened, grilled, or fried Gulf grouper with grilled vegetables, black beans and rice, and house-made tartar sauce.",
+      "priceNote": "Market Price — subject to catch"
+    },
+    "faroeislandsalmon": {
+      "name": "Faroe Island Salmon",
+      "desc": "Blackened salmon fillet with fresh grilled vegetables and basmati rice."
+    },
+    "mojoporktacos": {
+      "name": "Mojo Pork Tacos",
+      "desc": "Roasted pork, spring mix, avocado, cotija cheese, and cilantro lime vinaigrette, served with black beans and rice."
+    },
+    "steakfrites": {
+      "name": "Steak Frites",
+      "desc": "Strip steak seared to your liking with our real good fries."
+    },
+    "fishtacobowl": {
+      "name": "Harbor Fish Taco Bowl",
+      "desc": "North Atlantic cod over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips."
+    },
+    "shrimptacobowl": {
+      "name": "Harbor Shrimp Taco Bowl",
+      "desc": "Shrimp over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips."
+    },
+    "fishchips": {
+      "name": "Fish & Chips",
+      "desc": "North Atlantic cod battered with a locally brewed lager, fried to perfection, and served with our real good french fries."
+    },
+    "smokedgoudamac": {
+      "name": "Smoked Gouda Mac",
+      "desc": "Cavatappi, smoked gouda, provolone, bacon, and scallions with grilled chicken. Upgrade to grilled shrimp or grilled salmon available."
+    },
+    "fishtacos": {
+      "name": "Harbor Fish Tacos",
+      "desc": "North Atlantic cod with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice."
+    },
+    "shrimptacos": {
+      "name": "Harbor Shrimp Tacos",
+      "desc": "Shrimp with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice."
+    },
+    "pbrbowl": {
+      "name": "PBR Bowl",
+      "desc": "Roasted pork, black beans and rice, cotija cheese, and cilantro lime vinaigrette."
+    },
+    "steaktacos": {
+      "name": "Steak Tacos",
+      "desc": "Strip steak, cotija cheese, pickled onion, and house-made cilantro ranch, served with black beans and rice."
+    },
+    "bowlofgoodness": {
+      "name": "Bowl of Goodness",
+      "desc": "Tasty quinoa, fresh kale, feta, chopped cucumber, kalamata olives, pepperoncini, grilled chicken, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available."
+    },
+    "paleobowlwchicken": { "name": "Paleo Bowl with Chicken" },
+    "adulttendersfries": { "name": "Chicken Tenders & Fries" }
+  },
+  "globalByName": {
+    "hhfriedmozz": { "name": "Fried Mozzarella" },
+    "hhbonelesswings": { "name": "Boneless Wings" },
+    "hhchickenquesadilla": { "name": "Chicken Quesadilla" },
+    "ravenshotpeachmarg": { "name": "Raven's Hot Peach Margarita" },
+    "bulleitoldfashion": { "name": "Bulleit Old Fashioned" },
+    "skrewballoldfashion": { "name": "Skrewball Old Fashioned" },
+    "lemondropmartini": { "name": "Lemon Drop Martini" },
+    "hennessyyy": { "name": "Hennessy" },
+    "dewares": { "name": "Dewar's" },
+    "screwball": { "name": "Skrewball" }
+  }
+}

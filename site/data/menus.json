@@ -1,63 +1,75 @@
 {
-  "syncedFromToast": "2026-12-04T00:26:50.514+0000",
+  "syncedFromToast": "2026-12-04T19:08:50.691+0000",
+  "overlayVersion": "ov-250cb26d",
   "menus": [
     {
       "id": "main-menu",
       "label": "Main Menu",
-      "intro": "Live prices synced from our Whistle Stop kitchen POS. Burgers & sandwiches include a side; dine on the patio or order online.",
+      "intro": "Live prices synced from our Whistle Stop kitchen POS. Burgers, sandwiches, and wraps include your choice of one side.",
       "categories": [
         {
           "id": "small-plates",
           "name": "Small Plates",
           "items": [
             {
-              "name": "Corn Fritters",
+              "name": "Florida Real Corn Fritters",
               "price": "$12",
-              "desc": "Southwest sauce — plenty to share."
+              "desc": "Guest favorite — served with house-made sriracha mayo."
             },
             {
-              "name": "Buffalo Cauliflower",
-              "price": "$12"
+              "name": "Buffalo Cauliflower Bites",
+              "price": "$12",
+              "desc": "Served with celery, carrots, and house-made blue cheese dressing."
             },
             {
               "name": "Whistle Stop Wings",
               "price": "$16",
-              "desc": "Made to order, with celery and house made blue cheese. Buffalo, honey sriracha, or Harbor Q hot BBQ."
+              "desc": "Made to order with celery sticks and house-made blue cheese dressing. Choice of Buffalo, Honey Sriracha, or Harbor Q Hot BBQ."
             },
             {
-              "name": "Buffalo Shrimp",
-              "price": "$14"
+              "name": "Buffalo Style Shrimp",
+              "price": "$14",
+              "desc": "Served with celery sticks and house-made blue cheese dressing."
             },
             {
-              "name": "Fried Green Tomatoes",
-              "price": "$12"
+              "name": "WS Fried Green Tomatoes",
+              "price": "$12",
+              "desc": "Bacon crumbles, diced red tomato, feta cheese, cilantro, and house-made ranch dressing."
             },
             {
-              "name": "Fried Pickle Chips",
-              "price": "$11"
+              "name": "Love Pickles? (Fried Pickle Chips)",
+              "price": "$11",
+              "desc": "Lightly floured and flash-fried pickle chips with house-made ranch dressing."
             },
             {
               "name": "Smoked Fish Spread",
               "price": "$15",
-              "desc": "Smoked mahi mahi, made locally."
+              "desc": "Smoked mahi mahi, made locally — tastes like Key West."
             },
             {
-              "name": "Roasted Brussel Sprouts",
-              "price": "$11"
+              "name": "WS Brussels Sprouts",
+              "price": "$11",
+              "desc": "Tossed with bacon, parmesan, and lemon."
             },
             {
-              "name": "Ahi Tuna",
+              "name": "Ahi Tuna Plate",
               "price": "$18",
-              "desc": "Sesame encrusted, seared, wasabi drizzle."
+              "desc": "Sesame-encrusted, seared rare, with sliced cukes and cusabi sauce."
             },
             {
               "name": "Frizzled Onions",
               "price": "$10",
-              "desc": "Thinly sliced, fried golden, with sriracha aioli."
+              "desc": "Thinly sliced onions fried golden, served with sriracha aioli."
             },
             {
-              "name": "WSG Chips",
-              "price": "$14"
+              "name": "WS Potato Chips",
+              "price": "$14",
+              "desc": "Topped with feta, tomato, scallions, tzatziki, and balsamic drizzle."
+            },
+            {
+              "name": "Naked WS Potato Chips",
+              "price": "$8",
+              "desc": "Fresh-fried house potato chips seasoned with salt and pepper."
             }
           ]
         },
@@ -66,25 +78,29 @@
           "name": "Salads",
           "items": [
             {
-              "name": "Black & Blue NY Strip Salad",
-              "price": "$18.90"
+              "name": "Black & Blue Steak Salad",
+              "price": "$18.90",
+              "desc": "Blackened strip steak, mixed greens and arugula, tomato, red onion, blue cheese crumbles, and balsamic vinaigrette."
             },
             {
-              "name": "Main Street Cobb Salad",
-              "price": "$16"
+              "name": "915 Main St Cobb Salad",
+              "price": "$16",
+              "desc": "Fresh greens, chicken, tomato, egg, avocado, bacon, blue cheese crumbles, and house-made blue cheese dressing."
             },
             {
-              "name": "Mediterranean Salad",
-              "price": "$16"
+              "name": "Chopped Mediterranean Salad",
+              "price": "$16",
+              "desc": "Grilled chicken, beets, feta, cucumber, tomatoes, red onion, garbanzo beans, kalamata olives, pepperoncini, pita chips, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available."
             },
             {
-              "name": "Ahi Tuna Salad",
+              "name": "Seared Ahi Tuna Salad",
               "price": "$18",
-              "desc": "Sesame seared ahi, cucumber, avocado, wasabi dressing."
+              "desc": "Sesame-encrusted ahi tuna seared rare over fresh mixed greens with cucumber, avocado, frizzled onions, wasabi, pickled ginger, and cusabi dressing."
             },
             {
-              "name": "Kale Caesar salad with Chix",
-              "price": "$16"
+              "name": "Kale Caesar Salad with Grilled Chicken",
+              "price": "$16",
+              "desc": "Kale mix, romaine, Caesar dressing, freshly grated parmesan cheese, and croutons. Upgrade to grilled shrimp or grilled salmon available."
             }
           ]
         },
@@ -93,70 +109,80 @@
           "name": "Burgers",
           "items": [
             {
-              "name": "Whistle Stop Burger",
-              "price": "$15"
+              "name": "Original Whistle Stop Burger",
+              "price": "$17",
+              "desc": "Fried green tomato, provolone cheese, onion, and house-made garlic aioli."
             },
             {
-              "name": "Bacon Cheeseburger",
-              "price": "$16",
-              "desc": "Lettuce, tomato, onion, mayo."
+              "name": "Bacon & Cheese Please Burger",
+              "price": "$17",
+              "desc": "Crispy bacon, cheddar cheese, onion, lettuce, and tomato."
             },
             {
               "name": "Black & Blue Burger",
-              "price": "$15",
+              "price": "$17",
               "desc": "Blackened angus beef, onion, tomato, and blue cheese crumbles."
             },
             {
               "name": "BBQ Burger",
               "price": "$17",
-              "desc": "Bacon, frizzled onions, cheddar, and Harbor Q BBQ sauce."
+              "desc": "Bacon, frizzled onions, cheddar cheese, and Harbor Q BBQ sauce."
             },
             {
-              "name": "Hemp Burger",
-              "price": "$15"
+              "name": "Black Bean Hemp Burger",
+              "price": "$16",
+              "desc": "Made in house, served on a brioche bun with avocado, cucumber, tomato, and cusabi dressing."
             },
             {
-              "name": "Cheeseburger",
-              "price": "$15"
+              "name": "Classic Cheeseburger",
+              "price": "$17",
+              "desc": "Angus beef burger cooked to order with your choice of cheese and toppings."
             }
-          ]
+          ],
+          "note": "All burgers are served with your choice of one side."
         },
         {
           "id": "sandwiches",
           "name": "Sandwiches",
           "items": [
             {
-              "name": "Grouper Sandwich",
-              "price": "$26"
+              "name": "Fresh Gulf Grouper Sandwich",
+              "price": "$26",
+              "desc": "Blackened, grilled, or fried Gulf grouper with lettuce, tomato, red onion, and house-made tartar sauce.",
+              "priceNote": "Market Price — subject to catch"
             },
             {
               "name": "NY Strip Steak Sandwich",
-              "price": "$19.90"
+              "price": "$19.90",
+              "desc": "NY strip served on a hoagie roll with grilled onions, portobello mushrooms, and provolone cheese. Make it Black & Blue available."
             },
             {
               "name": "Salmon BLT",
-              "price": "$18",
-              "desc": "Grilled or blackened salmon, bacon, lettuce, tomato, and house made garlic aioli."
+              "price": "$20",
+              "desc": "Grilled or blackened salmon, bacon, lettuce, tomato, and house-made garlic aioli."
             },
             {
-              "name": "Harbor-Q Pork",
-              "price": "$16"
+              "name": "Pulled Pork Sandwich",
+              "price": "$16",
+              "desc": "House-roasted pork, pickles, and Harbor Q BBQ sauce."
             },
             {
               "name": "Shrimp Po Boy",
               "price": "$17",
-              "desc": "Blackened or grilled shrimp, kale, feta, greek dressing, and remoulade."
+              "desc": "Blackened or grilled shrimp, kale, feta, Greek dressing, and remoulade."
             },
             {
               "name": "BLFGT",
               "price": "$14",
-              "desc": "BLT on ciabatta with fried green tomato and house made garlic aioli."
+              "desc": "Elevated BLT on ciabatta bread with fried green tomato and house-made garlic aioli."
             },
             {
-              "name": "Cilantro Ranch Sandwich",
-              "price": "$16"
+              "name": "WS Cilantro Ranch Chicken Sandwich",
+              "price": "$16",
+              "desc": "Grilled chicken, bacon, cheddar, tomato, and house-made cilantro ranch. Add avocado available."
             }
-          ]
+          ],
+          "note": "All sandwiches are served with your choice of one side."
         },
         {
           "id": "wraps",
@@ -164,8 +190,8 @@
           "items": [
             {
               "name": "Florida Club Wrap",
-              "price": "$16",
-              "desc": "Angus beef, bacon, avocado, tomato, and house made blue cheese dressing."
+              "price": "$17",
+              "desc": "Angus beef, bacon, avocado, tomato, and house-made blue cheese dressing."
             },
             {
               "name": "WS Spicy Chicken Wrap",
@@ -173,31 +199,36 @@
               "desc": "Grilled chicken, goat cheese, cucumber, red onion, garbanzo beans, roasted red peppers, and buffalo sauce."
             },
             {
-              "name": "Buffalo Chicken Wrap",
-              "price": "$15"
+              "name": "Buffalo Style Chicken Wrap",
+              "price": "$16",
+              "desc": "Breaded chicken tenders, cabbage, tomato, buffalo sauce, and shredded cheese."
             }
-          ]
+          ],
+          "note": "All wraps are served with your choice of one side."
         },
         {
           "id": "flatbreads",
           "name": "Flatbreads",
           "items": [
             {
-              "name": "Steak and Arugula Flatbread",
-              "price": "$18.90"
+              "name": "Sliced Steak & Arugula Flatbread",
+              "price": "$18.90",
+              "desc": "Strip steak, arugula, house-made horseradish sauce, and freshly grated parmesan cheese."
             },
             {
               "name": "Uptown Chicken Flatbread",
-              "price": "$15",
-              "desc": "Roasted red pepper, caramelized onion, blue cheese."
+              "price": "$16",
+              "desc": "Grilled chicken, roasted red pepper, onions, blue cheese crumbles, and balsamic glaze."
             },
             {
-              "name": "Garden Veggie Flatbread",
-              "price": "$14"
+              "name": "Veggie Garden Flatbread",
+              "price": "$15",
+              "desc": "Grilled zucchini and yellow squash, red pepper, mushrooms, feta cheese, arugula, and balsamic glaze."
             },
             {
               "name": "Faroe Island Grilled Salmon Flatbread",
-              "price": "$18"
+              "price": "$20",
+              "desc": "Blackened salmon, kale slaw, feta, chopped cucumber, tomato, pepperoncini, and tzatziki sauce."
             }
           ]
         },
@@ -206,63 +237,78 @@
           "name": "Large Plates",
           "items": [
             {
-              "name": "Grouper Dinner",
-              "price": "$26"
+              "name": "Fresh Gulf Grouper Dinner",
+              "price": "$26",
+              "desc": "Blackened, grilled, or fried Gulf grouper with grilled vegetables, black beans and rice, and house-made tartar sauce.",
+              "priceNote": "Market Price — subject to catch"
             },
             {
               "name": "Faroe Island Salmon",
-              "price": "$19",
-              "desc": "Blackened salmon fillet, grilled vegetables, and basmati rice."
+              "price": "$20",
+              "desc": "Blackened salmon fillet with fresh grilled vegetables and basmati rice."
             },
             {
               "name": "Mojo Pork Tacos",
               "price": "$16",
-              "desc": "Roasted pork, spring mix, avocado, cojita cheese, cilantro lime vinaigrette, black beans and rice."
+              "desc": "Roasted pork, spring mix, avocado, cotija cheese, and cilantro lime vinaigrette, served with black beans and rice."
             },
             {
               "name": "Steak Frites",
               "price": "$23",
-              "desc": "Strip steak, seared to order, with real good fries."
+              "desc": "Strip steak seared to your liking with our real good fries."
             },
             {
-              "name": "Baja Taco Bowl",
-              "price": "$16"
+              "name": "Harbor Fish Taco Bowl",
+              "price": "$18",
+              "desc": "North Atlantic cod over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips."
             },
             {
               "name": "Fish & Chips",
-              "price": "$16",
-              "desc": "North Atlantic cod in a locally brewed lager batter, with real good french fries."
+              "price": "$18",
+              "desc": "North Atlantic cod battered with a locally brewed lager, fried to perfection, and served with our real good french fries."
             },
             {
               "name": "Smoked Gouda Mac",
-              "price": "$16"
+              "price": "$16",
+              "desc": "Cavatappi, smoked gouda, provolone, bacon, and scallions with grilled chicken. Upgrade to grilled shrimp or grilled salmon available."
             },
             {
-              "name": "Baja Tacos",
-              "price": "$15"
+              "name": "Harbor Fish Tacos",
+              "price": "$18",
+              "desc": "North Atlantic cod with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice."
             },
             {
               "name": "PBR Bowl",
               "price": "$16",
-              "desc": "Roasted pork, black beans and rice, cojita cheese, and cilantro lime vinaigrette."
+              "desc": "Roasted pork, black beans and rice, cotija cheese, and cilantro lime vinaigrette."
             },
             {
               "name": "Steak Tacos",
               "price": "$19.90",
-              "desc": "Strip steak, cojita cheese, pickled onion, cilantro ranch, black beans and rice."
+              "desc": "Strip steak, cotija cheese, pickled onion, and house-made cilantro ranch, served with black beans and rice."
             },
             {
               "name": "Bowl of Goodness",
               "price": "$16",
-              "desc": "Quinoa, kale, feta, cucumber, kalamata olives, pepperoncini, grilled chicken, and greek dressing."
+              "desc": "Tasty quinoa, fresh kale, feta, chopped cucumber, kalamata olives, pepperoncini, grilled chicken, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available."
             },
             {
-              "name": "Paleo Bowl w Chicken",
+              "name": "Paleo Bowl with Chicken",
               "price": "$16"
             },
             {
-              "name": "Adult Tenders & Fries",
+              "name": "Chicken Tenders & Fries",
               "price": "$14"
+            },
+            {
+              "name": "Harbor Shrimp Taco Bowl",
+              "price": "$17",
+              "desc": "Shrimp over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips."
+            },
+            {
+              "name": "Harbor Shrimp Tacos",
+              "price": "$17",
+              "desc": "Shrimp with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice."
             }
           ]
         },
@@ -271,7 +317,7 @@
           "name": "Sides",
           "items": [
             {
-              "name": "Fries",
+              "name": "Real Good French Fries",
               "price": "$4.90"
             },
             {
@@ -283,7 +329,7 @@
               "price": "$4.90"
             },
             {
-              "name": "Grilled Veggies",
+              "name": "Grilled Vegetables",
               "price": "$4.90"
             },
             {
@@ -295,8 +341,12 @@
               "price": "$4.90"
             },
             {
-              "name": "Side Gouda Mac",
+              "name": "Side Smoked Gouda Mac",
               "price": "$6"
+            },
+            {
+              "name": "Side Naked Potato Chips",
+              "price": "$4.90"
             }
           ]
         },
@@ -390,7 +440,7 @@
               "price": "$2.95"
             },
             {
-              "name": "Gingerale",
+              "name": "Ginger Ale",
               "price": "$2.95"
             },
             {
@@ -449,7 +499,7 @@
             {
               "name": "Potato Skins",
               "price": "$10.99",
-              "desc": "Melted cheese, bacon, scallions, sour cream."
+              "desc": "Melted cheese, bacon, scallions, and sour cream."
             },
             {
               "name": "Harbor Q Sandwich",
@@ -466,15 +516,15 @@
           "name": "Happy Hour Food",
           "items": [
             {
-              "name": "HH Fried Mozz",
+              "name": "Fried Mozzarella",
               "price": "$8"
             },
             {
-              "name": "HH Boneless Wings",
+              "name": "Boneless Wings",
               "price": "$8"
             },
             {
-              "name": "HH Chicken Quesadilla",
+              "name": "Chicken Quesadilla",
               "price": "$8"
             }
           ]
@@ -546,7 +596,7 @@
             {
               "name": "Key Lime Martini",
               "price": "$5",
-              "desc": "House favorite — Martini Monday half-off."
+              "desc": "House favorite — $5 every Monday starting at 4 PM."
             },
             {
               "name": "Lemon Drop",
@@ -616,7 +666,7 @@
               "price": "$4"
             },
             {
-              "name": "Mich Ultra Draft",
+              "name": "Michelob Ultra Draft",
               "price": "$4"
             },
             {
@@ -692,7 +742,7 @@
           "name": "Happy Hour Wine",
           "items": [
             {
-              "name": "House Cab",
+              "name": "House Cabernet",
               "price": "$4"
             },
             {
@@ -700,8 +750,12 @@
               "price": "$4"
             },
             {
-              "name": "House Chard",
+              "name": "House Chardonnay",
               "price": "$4"
+            },
+            {
+              "name": "House White Zinfandel",
+              "price": "$3"
             }
           ]
         },
@@ -763,11 +817,11 @@
               "price": "$13"
             },
             {
-              "name": "Ravens Hot Peach Marg",
+              "name": "Raven's Hot Peach Margarita",
               "price": "$13"
             },
             {
-              "name": "Bulleit Old Fashion",
+              "name": "Bulleit Old Fashioned",
               "price": "$12"
             },
             {
@@ -779,7 +833,7 @@
               "price": "$12"
             },
             {
-              "name": "Skrewball Old Fashion",
+              "name": "Skrewball Old Fashioned",
               "price": "$12"
             }
           ]
@@ -799,14 +853,14 @@
             {
               "name": "Key Lime Martini",
               "price": "$10",
-              "desc": "House favorite — Martini Monday half-off."
+              "desc": "House favorite — $5 on Martini Mondays."
             },
             {
               "name": "Espresso Martini",
               "price": "$13"
             },
             {
-              "name": "Lemondrop Martini",
+              "name": "Lemon Drop Martini",
               "price": "$10"
             },
             {
@@ -860,10 +914,6 @@
               "price": "$10"
             },
             {
-              "name": "shake me a coffee girllll",
-              "price": "$10"
-            },
-            {
               "name": "Godmother",
               "price": "$10"
             },
@@ -896,12 +946,14 @@
               "price": "$8"
             },
             {
-              "name": "$5 Bloody",
-              "price": "$5"
+              "name": "Sunday Bloody Mary",
+              "price": "$5",
+              "desc": "$5 Sunday special starting at 11 AM."
             },
             {
-              "name": "$5 Mimosa",
-              "price": "$5"
+              "name": "Sunday Mimosa",
+              "price": "$5",
+              "desc": "$5 Sunday special starting at 11 AM."
             },
             {
               "name": "Irish Coffee",
@@ -980,7 +1032,7 @@
               "price": "$5"
             },
             {
-              "name": "Mich Ultra Draft",
+              "name": "Michelob Ultra Draft",
               "price": "$5"
             },
             {
@@ -1024,11 +1076,11 @@
               "price": "$7"
             },
             {
-              "name": "Bud light Pitcher",
+              "name": "Bud Light Pitcher",
               "price": "$14"
             },
             {
-              "name": "Miller lite Pitcher",
+              "name": "Miller Lite Pitcher",
               "price": "$14"
             },
             {
@@ -1042,39 +1094,39 @@
           "name": "Bottle Beer",
           "items": [
             {
-              "name": "Angry Orchard Btl",
+              "name": "Angry Orchard",
               "price": "$5.50"
             },
             {
-              "name": "Corona Extra Btl",
+              "name": "Corona Extra",
               "price": "$5"
             },
             {
-              "name": "Miller Lite Btl",
+              "name": "Miller Lite",
               "price": "$5"
             },
             {
-              "name": "Blue Moon Btl",
+              "name": "Blue Moon",
               "price": "$5.50"
             },
             {
-              "name": "Mich Ultra Btl",
+              "name": "Michelob Ultra",
               "price": "$5"
             },
             {
-              "name": "Budweiser Btl",
+              "name": "Budweiser",
               "price": "$4"
             },
             {
-              "name": "Corona Premier Btl",
+              "name": "Corona Premier",
               "price": "$5"
             },
             {
-              "name": "O'Doul's Btl",
+              "name": "O'Doul's",
               "price": "$4"
             },
             {
-              "name": "Bud Lite Btl",
+              "name": "Bud Light",
               "price": "$4"
             },
             {
@@ -1086,15 +1138,15 @@
               "price": "$7"
             },
             {
-              "name": "Coors Light Btl",
+              "name": "Coors Light",
               "price": "$4"
             },
             {
-              "name": "Heineken Btl",
+              "name": "Heineken",
               "price": "$5"
             },
             {
-              "name": "Heineken Zero Btl",
+              "name": "Heineken 0.0",
               "price": "$5"
             },
             {
@@ -1110,6 +1162,14 @@
               "price": "$8"
             },
             {
+              "name": "THC Seltzer (5 mg)",
+              "price": "$9"
+            },
+            {
+              "name": "THC Seltzer (10 mg)",
+              "price": "$12"
+            },
+            {
               "name": "SpikedAid",
               "price": "$6"
             }
@@ -1120,7 +1180,7 @@
           "name": "Red Wine",
           "items": [
             {
-              "name": "House Cab",
+              "name": "House Cabernet",
               "price": "$8"
             },
             {
@@ -1140,15 +1200,27 @@
               "price": "$12"
             },
             {
-              "name": "Carmel Road Cab",
+              "name": "Firestone Red Blend",
               "price": "$10"
             },
             {
-              "name": "Siduri Pinot Noir BOTTLE",
+              "name": "Carmel Road Cabernet",
+              "price": "$10"
+            },
+            {
+              "name": "Siduri Pinot Noir (Bottle)",
               "price": "$46"
             },
             {
-              "name": "Quest Cab",
+              "name": "Finca Nuevo Rioja (Bottle)",
+              "price": "$32"
+            },
+            {
+              "name": "Firestone Red Blend (Bottle)",
+              "price": "$34"
+            },
+            {
+              "name": "Quest Cabernet",
               "price": "$9"
             }
           ]
@@ -1158,7 +1230,7 @@
           "name": "White Wine",
           "items": [
             {
-              "name": "House Chard",
+              "name": "House Chardonnay",
               "price": "$8"
             },
             {
@@ -1174,24 +1246,32 @@
               "price": "$9"
             },
             {
-              "name": "Bieler Rose",
+              "name": "La Crema Chardonnay",
+              "price": "$12"
+            },
+            {
+              "name": "Bieler Rosé",
               "price": "$8"
             },
             {
-              "name": "La Crema BOTTLE",
+              "name": "La Crema Chardonnay (Bottle)",
               "price": "$46"
             },
             {
-              "name": "Diatom Chard BOTTLE",
+              "name": "Diatom Chardonnay (Bottle)",
               "price": "$45"
             },
             {
-              "name": "Bieler Rose BOTTLE",
+              "name": "Bieler Rosé (Bottle)",
               "price": "$34"
             },
             {
-              "name": "J.LOHR",
+              "name": "J. Lohr",
               "price": "$8"
+            },
+            {
+              "name": "Riesling",
+              "price": "$9"
             }
           ]
         },
@@ -1252,7 +1332,7 @@
               "price": "$12"
             },
             {
-              "name": "Pear vodka",
+              "name": "Pear Vodka",
               "price": "$8"
             }
           ]
@@ -1298,7 +1378,7 @@
               "price": "$14"
             },
             {
-              "name": "Musica tequila",
+              "name": "Musica Tequila",
               "price": "$10"
             },
             {
@@ -1350,7 +1430,7 @@
               "price": "$6"
             },
             {
-              "name": "Mayer's",
+              "name": "Myers's",
               "price": "$6"
             },
             {
@@ -1400,7 +1480,7 @@
               "price": "$8"
             },
             {
-              "name": "Screwball",
+              "name": "Skrewball",
               "price": "$8"
             },
             {
@@ -1456,7 +1536,7 @@
               "price": "$12"
             },
             {
-              "name": "Angel Envy",
+              "name": "Angel's Envy",
               "price": "$13"
             },
             {
@@ -1474,11 +1554,11 @@
           "name": "Scotch",
           "items": [
             {
-              "name": "Johnny Walker Red Label",
+              "name": "Johnnie Walker Red Label",
               "price": "$9"
             },
             {
-              "name": "Johnny Walker Black Label",
+              "name": "Johnnie Walker Black Label",
               "price": "$10"
             },
             {
@@ -1498,7 +1578,7 @@
               "price": "$22"
             },
             {
-              "name": "Dewares",
+              "name": "Dewar's",
               "price": "$7"
             }
           ]
@@ -1528,7 +1608,7 @@
               "price": "$6"
             },
             {
-              "name": "Crème De Cocoa",
+              "name": "Crème de Cacao",
               "price": "$6"
             },
             {
@@ -1572,7 +1652,7 @@
               "price": "$10"
             },
             {
-              "name": "Villa Masa",
+              "name": "Villa Massa",
               "price": "$10"
             },
             {
@@ -1588,7 +1668,7 @@
               "price": "$8"
             },
             {
-              "name": "Hennessyyy",
+              "name": "Hennessy",
               "price": "$12"
             }
           ]

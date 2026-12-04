@@ -12,9 +12,9 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Florida Club Wrap | $16 | Angus beef, bacon, avocado, tomato, and house made blue cheese dressing.
+- Florida Club Wrap | $17 | Angus beef, bacon, avocado, tomato, and house-made blue cheese dressing.
 - WS Spicy Chicken Wrap | $16 | Grilled chicken, goat cheese, cucumber, red onion, garbanzo beans, roasted red peppers, and buffalo sauce.
-- Buffalo Chicken Wrap | $15 |
+- Buffalo Style Chicken Wrap | $16 | Breaded chicken tenders, cabbage, tomato, buffalo sauce, and shredded cheese.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

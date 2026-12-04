@@ -12,23 +12,25 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Angry Orchard Btl | $5.50 |
-- Corona Extra Btl | $5 |
-- Miller Lite Btl | $5 |
-- Blue Moon Btl | $5.50 |
-- Mich Ultra Btl | $5 |
-- Budweiser Btl | $4 |
-- Corona Premier Btl | $5 |
-- O'Doul's Btl | $4 |
-- Bud Lite Btl | $4 |
+- Angry Orchard | $5.50 |
+- Corona Extra | $5 |
+- Miller Lite | $5 |
+- Blue Moon | $5.50 |
+- Michelob Ultra | $5 |
+- Budweiser | $4 |
+- Corona Premier | $5 |
+- O'Doul's | $4 |
+- Bud Light | $4 |
 - Guinness | $6 |
 - Jai Alai | $7 |
-- Coors Light Btl | $4 |
-- Heineken Btl | $5 |
-- Heineken Zero Btl | $5 |
+- Coors Light | $4 |
+- Heineken | $5 |
+- Heineken 0.0 | $5 |
 - NÜTRL | $6 |
 - Surf Side | $6 |
 - Athletic | $8 |
+- THC Seltzer (5 mg) | $9 |
+- THC Seltzer (10 mg) | $12 |
 - SpikedAid | $6 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html

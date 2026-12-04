@@ -12,13 +12,14 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Fries | $4.90 |
+- Real Good French Fries | $4.90 |
 - Black Beans & Rice | $4.90 |
 - Coleslaw | $4.90 |
-- Grilled Veggies | $4.90 |
+- Grilled Vegetables | $4.90 |
 - Sweet Potato Fries | $4.90 |
 - Side Salad | $4.90 |
-- Side Gouda Mac | $6 |
+- Side Smoked Gouda Mac | $6 |
+- Side Naked Potato Chips | $4.90 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

@@ -15,7 +15,7 @@ Items:
 - Whiskey | $6 |
 - Seagram's VO | $7 |
 - Jim Beam | $8 |
-- Screwball | $8 |
+- Skrewball | $8 |
 - Jack Daniel's | $8 |
 - Jack Daniel's Honey | $8 |
 - Jack Daniel's Fire | $8 |
@@ -29,7 +29,7 @@ Items:
 - Basil Hayden | $13 |
 - Fireball | $8 |
 - Bulleit | $12 |
-- Angel Envy | $13 |
+- Angel's Envy | $13 |
 - Ammunition | $13 |
 - Jameson Orange | $9 |
 Related-Pages:

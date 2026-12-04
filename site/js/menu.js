@@ -41,9 +41,14 @@
         initialVisible: false,
       });
     }
-    const price = item.price
-      ? `<span class="price">${escapeHtml(item.price)}</span>`
+    const priceNote = item.priceNote
+      ? `<span class="price-note">${escapeHtml(item.priceNote)}</span>`
       : "";
+    const price = item.price
+      ? `<div class="menu-item-price-wrap"><span class="price">${escapeHtml(item.price)}</span>${priceNote}</div>`
+      : priceNote
+        ? `<div class="menu-item-price-wrap">${priceNote}</div>`
+        : "";
     const orderBtn = canOrder
       ? item.toastOrderUrl
         ? `<a href="${escapeHtml(item.toastOrderUrl)}" class="btn btn-outline menu-item-order-btn menu-item-order-link" target="_blank" rel="noopener noreferrer">Order on Toast</a>`
@@ -262,9 +267,10 @@
     const items = panel.querySelectorAll(".menu-item--animate");
     items.forEach((el, i) => {
       el.classList.remove("visible");
-      el.style.setProperty("--item-i", i);
+      const capped = Math.min(i, 12);
+      el.style.setProperty("--item-i", capped);
       requestAnimationFrame(() => {
-        setTimeout(() => el.classList.add("visible"), 40 + i * 35);
+        setTimeout(() => el.classList.add("visible"), 40 + capped * 35);
       });
     });
   }

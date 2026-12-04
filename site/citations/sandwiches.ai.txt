@@ -12,13 +12,13 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Grouper Sandwich | $26 |
-- NY Strip Steak Sandwich | $19.90 |
-- Salmon BLT | $18 | Grilled or blackened salmon, bacon, lettuce, tomato, and house made garlic aioli.
-- Harbor-Q Pork | $16 |
-- Shrimp Po Boy | $17 | Blackened or grilled shrimp, kale, feta, greek dressing, and remoulade.
-- BLFGT | $14 | BLT on ciabatta with fried green tomato and house made garlic aioli.
-- Cilantro Ranch Sandwich | $16 |
+- Fresh Gulf Grouper Sandwich | $26 (Market Price — subject to catch) | Blackened, grilled, or fried Gulf grouper with lettuce, tomato, red onion, and house-made tartar sauce.
+- NY Strip Steak Sandwich | $19.90 | NY strip served on a hoagie roll with grilled onions, portobello mushrooms, and provolone cheese. Make it Black & Blue available.
+- Salmon BLT | $20 | Grilled or blackened salmon, bacon, lettuce, tomato, and house-made garlic aioli.
+- Pulled Pork Sandwich | $16 | House-roasted pork, pickles, and Harbor Q BBQ sauce.
+- Shrimp Po Boy | $17 | Blackened or grilled shrimp, kale, feta, Greek dressing, and remoulade.
+- BLFGT | $14 | Elevated BLT on ciabatta bread with fried green tomato and house-made garlic aioli.
+- WS Cilantro Ranch Chicken Sandwich | $16 | Grilled chicken, bacon, cheddar, tomato, and house-made cilantro ranch. Add avocado available.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

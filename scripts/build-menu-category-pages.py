@@ -241,15 +241,18 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
     rows = []
     for item in items:
         detail = f"<p>{esc(item.get('desc'))}</p>" if item.get("desc") else ""
-        price = f"<span class=\"price\">{esc(item.get('price'))}</span>" if item.get("price") else ""
+        price_val = f"<span class=\"price\">{esc(item.get('price'))}</span>" if item.get("price") else ""
+        price_note = f"<span class=\"price-note\">{esc(item.get('priceNote'))}</span>" if item.get("priceNote") else ""
+        price_html = f"<div class=\"menu-item-price-wrap\">{price_val}{price_note}</div>" if (price_val or price_note) else ""
         rows.append(
             "<article class=\"menu-item visible\">"
             "<div class=\"menu-item-body\">"
             f"<h3>{esc(item.get('name'))}</h3>{detail}"
             "</div>"
-            f"<div class=\"menu-item-actions\">{price}</div>"
+            f"<div class=\"menu-item-actions\">{price_html}</div>"
             "</article>"
         )
+    cat_note_html = f"\n        <p class=\"menu-cat-note\">{esc(cat.get('note'))}</p>" if cat.get("note") else ""
     link_html = "\n".join(
         f"            <li><a href=\"{esc(href)}\">{esc(label)}</a></li>"
         for label, href in related_links(cat["id"], siblings)
@@ -292,7 +295,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
   <meta name="twitter:description" content="{esc(desc)}" />
   <link rel="icon" href="assets/logo.webp" type="image/webp" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=44" />
+  <link rel="stylesheet" href="css/main.css?v=45" />
   <script type="application/ld+json">
   {ld}
   </script>
@@ -317,7 +320,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
     </section>
     <section class="section-cream">
       <div class="container">
-        <h2>Current {esc(name)}</h2>
+        <h2>Current {esc(name)}</h2>{cat_note_html}
         <div class="menu-items">
           {''.join(rows)}
         </div>
@@ -372,7 +375,10 @@ def citation_ai(menu: dict, cat: dict, items: list) -> str:
     ]
     for item in items:
         detail = item.get("desc") or ""
-        lines.append(f"- {item.get('name')} | {item.get('price') or 'no listed price'} | {detail}".rstrip())
+        price_str = item.get("price") or "no listed price"
+        if item.get("priceNote"):
+            price_str = f"{price_str} ({item['priceNote']})"
+        lines.append(f"- {item.get('name')} | {price_str} | {detail}".rstrip())
     lines.append("Related-Pages:")
     for label, href in related_links(cat["id"], menu["categories"]):
         lines.append(f"- {label}: {BASE}/{href}")

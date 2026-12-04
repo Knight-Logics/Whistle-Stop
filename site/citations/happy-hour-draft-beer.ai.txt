@@ -20,7 +20,7 @@ Items:
 - Kona Big Wave | $5 |
 - Shade Tree | $7 |
 - Bud Light | $4 |
-- Mich Ultra Draft | $4 |
+- Michelob Ultra Draft | $4 |
 - Harbor Lager | $5 |
 - Lou's Gold | $5 |
 - BCBC | $6 |

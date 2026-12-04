@@ -12,17 +12,18 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Corn Fritters | $12 | Southwest sauce — plenty to share.
-- Buffalo Cauliflower | $12 |
-- Whistle Stop Wings | $16 | Made to order, with celery and house made blue cheese. Buffalo, honey sriracha, or Harbor Q hot BBQ.
-- Buffalo Shrimp | $14 |
-- Fried Green Tomatoes | $12 |
-- Fried Pickle Chips | $11 |
-- Smoked Fish Spread | $15 | Smoked mahi mahi, made locally.
-- Roasted Brussel Sprouts | $11 |
-- Ahi Tuna | $18 | Sesame encrusted, seared, wasabi drizzle.
-- Frizzled Onions | $10 | Thinly sliced, fried golden, with sriracha aioli.
-- WSG Chips | $14 |
+- Florida Real Corn Fritters | $12 | Guest favorite — served with house-made sriracha mayo.
+- Buffalo Cauliflower Bites | $12 | Served with celery, carrots, and house-made blue cheese dressing.
+- Whistle Stop Wings | $16 | Made to order with celery sticks and house-made blue cheese dressing. Choice of Buffalo, Honey Sriracha, or Harbor Q Hot BBQ.
+- Buffalo Style Shrimp | $14 | Served with celery sticks and house-made blue cheese dressing.
+- WS Fried Green Tomatoes | $12 | Bacon crumbles, diced red tomato, feta cheese, cilantro, and house-made ranch dressing.
+- Love Pickles? (Fried Pickle Chips) | $11 | Lightly floured and flash-fried pickle chips with house-made ranch dressing.
+- Smoked Fish Spread | $15 | Smoked mahi mahi, made locally — tastes like Key West.
+- WS Brussels Sprouts | $11 | Tossed with bacon, parmesan, and lemon.
+- Ahi Tuna Plate | $18 | Sesame-encrusted, seared rare, with sliced cukes and cusabi sauce.
+- Frizzled Onions | $10 | Thinly sliced onions fried golden, served with sriracha aioli.
+- WS Potato Chips | $14 | Topped with feta, tomato, scallions, tzatziki, and balsamic drizzle.
+- Naked WS Potato Chips | $8 | Fresh-fried house potato chips seasoned with salt and pepper.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

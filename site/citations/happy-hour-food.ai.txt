@@ -12,9 +12,9 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- HH Fried Mozz | $8 |
-- HH Boneless Wings | $8 |
-- HH Chicken Quesadilla | $8 |
+- Fried Mozzarella | $8 |
+- Boneless Wings | $8 |
+- Chicken Quesadilla | $8 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

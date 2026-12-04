@@ -13,7 +13,7 @@ Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
 - Rum | $6 |
-- Mayer's | $6 |
+- Myers's | $6 |
 - Captain Morgan | $8 |
 - Bacardi | $8 |
 - Sailor Jerry | $8 |

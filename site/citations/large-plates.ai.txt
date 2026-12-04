@@ -12,19 +12,21 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Grouper Dinner | $26 |
-- Faroe Island Salmon | $19 | Blackened salmon fillet, grilled vegetables, and basmati rice.
-- Mojo Pork Tacos | $16 | Roasted pork, spring mix, avocado, cojita cheese, cilantro lime vinaigrette, black beans and rice.
-- Steak Frites | $23 | Strip steak, seared to order, with real good fries.
-- Baja Taco Bowl | $16 |
-- Fish & Chips | $16 | North Atlantic cod in a locally brewed lager batter, with real good french fries.
-- Smoked Gouda Mac | $16 |
-- Baja Tacos | $15 |
-- PBR Bowl | $16 | Roasted pork, black beans and rice, cojita cheese, and cilantro lime vinaigrette.
-- Steak Tacos | $19.90 | Strip steak, cojita cheese, pickled onion, cilantro ranch, black beans and rice.
-- Bowl of Goodness | $16 | Quinoa, kale, feta, cucumber, kalamata olives, pepperoncini, grilled chicken, and greek dressing.
-- Paleo Bowl w Chicken | $16 |
-- Adult Tenders & Fries | $14 |
+- Fresh Gulf Grouper Dinner | $26 (Market Price — subject to catch) | Blackened, grilled, or fried Gulf grouper with grilled vegetables, black beans and rice, and house-made tartar sauce.
+- Faroe Island Salmon | $20 | Blackened salmon fillet with fresh grilled vegetables and basmati rice.
+- Mojo Pork Tacos | $16 | Roasted pork, spring mix, avocado, cotija cheese, and cilantro lime vinaigrette, served with black beans and rice.
+- Steak Frites | $23 | Strip steak seared to your liking with our real good fries.
+- Harbor Fish Taco Bowl | $18 | North Atlantic cod over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips.
+- Fish & Chips | $18 | North Atlantic cod battered with a locally brewed lager, fried to perfection, and served with our real good french fries.
+- Smoked Gouda Mac | $16 | Cavatappi, smoked gouda, provolone, bacon, and scallions with grilled chicken. Upgrade to grilled shrimp or grilled salmon available.
+- Harbor Fish Tacos | $18 | North Atlantic cod with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice.
+- PBR Bowl | $16 | Roasted pork, black beans and rice, cotija cheese, and cilantro lime vinaigrette.
+- Steak Tacos | $19.90 | Strip steak, cotija cheese, pickled onion, and house-made cilantro ranch, served with black beans and rice.
+- Bowl of Goodness | $16 | Tasty quinoa, fresh kale, feta, chopped cucumber, kalamata olives, pepperoncini, grilled chicken, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available.
+- Paleo Bowl with Chicken | $16 |
+- Chicken Tenders & Fries | $14 |
+- Harbor Shrimp Taco Bowl | $17 | Shrimp over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips.
+- Harbor Shrimp Tacos | $17 | Shrimp with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

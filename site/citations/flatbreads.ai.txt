@@ -12,10 +12,10 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Steak and Arugula Flatbread | $18.90 |
-- Uptown Chicken Flatbread | $15 | Roasted red pepper, caramelized onion, blue cheese.
-- Garden Veggie Flatbread | $14 |
-- Faroe Island Grilled Salmon Flatbread | $18 |
+- Sliced Steak & Arugula Flatbread | $18.90 | Strip steak, arugula, house-made horseradish sauce, and freshly grated parmesan cheese.
+- Uptown Chicken Flatbread | $16 | Grilled chicken, roasted red pepper, onions, blue cheese crumbles, and balsamic glaze.
+- Veggie Garden Flatbread | $15 | Grilled zucchini and yellow squash, red pepper, mushrooms, feta cheese, arugula, and balsamic glaze.
+- Faroe Island Grilled Salmon Flatbread | $20 | Blackened salmon, kale slaw, feta, chopped cucumber, tomato, pepperoncini, and tzatziki sauce.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

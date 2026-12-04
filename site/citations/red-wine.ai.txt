@@ -12,14 +12,17 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- House Cab | $8 |
+- House Cabernet | $8 |
 - House Merlot | $8 |
 - Uppercut | $9 |
 - Sangria | $8 |
 - Siduri Pinot Noir | $12 |
-- Carmel Road Cab | $10 |
-- Siduri Pinot Noir BOTTLE | $46 |
-- Quest Cab | $9 |
+- Firestone Red Blend | $10 |
+- Carmel Road Cabernet | $10 |
+- Siduri Pinot Noir (Bottle) | $46 |
+- Finca Nuevo Rioja (Bottle) | $32 |
+- Firestone Red Blend (Bottle) | $34 |
+- Quest Cabernet | $9 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

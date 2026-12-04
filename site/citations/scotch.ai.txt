@@ -12,13 +12,13 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Johnny Walker Red Label | $9 |
-- Johnny Walker Black Label | $10 |
+- Johnnie Walker Red Label | $9 |
+- Johnnie Walker Black Label | $10 |
 - Glenfiddich 12 Year | $12 |
 - Glenfiddich 14 Year | $18 |
 - The Balvenie | $12 |
 - Glenlivet 18 Year | $22 |
-- Dewares | $7 |
+- Dewar's | $7 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

@@ -20,8 +20,9 @@
   "kv_namespaces": [{ "binding": "CONTENT" }],
   // Keep variables set in the Cloudflare dashboard (e.g. TURNSTILE_SITE_KEY, Access settings, TOAST_* secrets).
   "keep_vars": true,
-  // Poll Toast Menus v2 every 30 minutes once TOAST_* secrets are configured.
-  "triggers": { "crons": ["*/30 * * * *"] },
+  // Poll Toast Menus v2 every 30 minutes off-peak (:17/:47) once TOAST_* secrets are configured,
+  // avoiding top-of-hour shared-IP bursts against Toast auth/rate limits.
+  "triggers": { "crons": ["17,47 * * * *"] },
   // Opus, Nov 28 2026 (cf-recs item 7): logs on, traces off, 25% sampling ahead of Dec 1 log/trace pricing.
   // Undo: set head_sampling_rate back to 1 (or restore the .bak-20261128-opus file).
   // workers_dev is deliberately left on: whistle-stop.knightlogics.workers.dev is the live site, staff admin and health-check URL.

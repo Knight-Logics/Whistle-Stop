@@ -9,6 +9,13 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+function renderPriceAction(item) {
+  if (!item.price && !item.priceNote) return "";
+  const price = item.price ? `<span class="price">${esc(item.price)}</span>` : "";
+  const note = item.priceNote ? `<span class="price-note">${esc(item.priceNote)}</span>` : "";
+  return `<div class="menu-item-actions"><div class="menu-item-price-wrap">${price}${note}</div></div>`;
+}
+
 export function menuHtml(data) {
   const menus = Array.isArray(data?.menus) ? data.menus : [];
   if (!menus.length) return "";
@@ -25,7 +32,7 @@ export function menuHtml(data) {
               (item) => `
             <article class="menu-item visible">
               <div class="menu-item-body"><h3>${esc(item.name)}</h3>${item.desc ? `<p>${esc(item.desc)}</p>` : ""}</div>
-              ${item.price ? `<div class="menu-item-actions"><span class="price">${esc(item.price)}</span></div>` : ""}
+              ${renderPriceAction(item)}
             </article>`
             )
             .join("")}</div>
@@ -53,7 +60,7 @@ export function categoryItemsHtml(data, catId) {
         return cat.items
           .map(
             (item) =>
-              `<article class="menu-item visible"><div class="menu-item-body"><h3>${esc(item.name)}</h3>${item.desc ? `<p>${esc(item.desc)}</p>` : ""}</div>${item.price ? `<div class="menu-item-actions"><span class="price">${esc(item.price)}</span></div>` : ""}</article>`
+              `<article class="menu-item visible"><div class="menu-item-body"><h3>${esc(item.name)}</h3>${item.desc ? `<p>${esc(item.desc)}</p>` : ""}</div>${renderPriceAction(item)}</article>`
           )
           .join("");
       }

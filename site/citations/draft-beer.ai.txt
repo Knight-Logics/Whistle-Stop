@@ -20,7 +20,7 @@ Items:
 - Kona Big Wave | $6 |
 - Shade Tree | $8 |
 - Bud Light | $5 |
-- Mich Ultra Draft | $5 |
+- Michelob Ultra Draft | $5 |
 - Harbor Lager | $6 |
 - Lou's Gold | $6 |
 - BCBC | $7 |
@@ -31,8 +31,8 @@ Items:
 - Beer Flight | $12 |
 - Mango Cart | $7 |
 - My Boy Blue | $7 |
-- Bud light Pitcher | $14 |
-- Miller lite Pitcher | $14 |
+- Bud Light Pitcher | $14 |
+- Miller Lite Pitcher | $14 |
 - Yuengling Pitcher | $14 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html

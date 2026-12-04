@@ -12,9 +12,10 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- House Cab | $4 |
+- House Cabernet | $4 |
 - House Merlot | $4 |
-- House Chard | $4 |
+- House Chardonnay | $4 |
+- House White Zinfandel | $3 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

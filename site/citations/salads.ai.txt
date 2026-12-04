@@ -12,11 +12,11 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Black & Blue NY Strip Salad | $18.90 |
-- Main Street Cobb Salad | $16 |
-- Mediterranean Salad | $16 |
-- Ahi Tuna Salad | $18 | Sesame seared ahi, cucumber, avocado, wasabi dressing.
-- Kale Caesar salad with Chix | $16 |
+- Black & Blue Steak Salad | $18.90 | Blackened strip steak, mixed greens and arugula, tomato, red onion, blue cheese crumbles, and balsamic vinaigrette.
+- 915 Main St Cobb Salad | $16 | Fresh greens, chicken, tomato, egg, avocado, bacon, blue cheese crumbles, and house-made blue cheese dressing.
+- Chopped Mediterranean Salad | $16 | Grilled chicken, beets, feta, cucumber, tomatoes, red onion, garbanzo beans, kalamata olives, pepperoncini, pita chips, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available.
+- Seared Ahi Tuna Salad | $18 | Sesame-encrusted ahi tuna seared rare over fresh mixed greens with cucumber, avocado, frizzled onions, wasabi, pickled ginger, and cusabi dressing.
+- Kale Caesar Salad with Grilled Chicken | $16 | Kale mix, romaine, Caesar dressing, freshly grated parmesan cheese, and croutons. Upgrade to grilled shrimp or grilled salmon available.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
