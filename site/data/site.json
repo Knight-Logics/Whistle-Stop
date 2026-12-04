@@ -166,7 +166,7 @@
       "panels": [
         "assets/gallery/WSSunset.webp",
         "assets/gallery/WSBar.webp",
-        "assets/gallery/WSRocker.webp",
+        "assets/gallery/WSRocker.webp?v=3",
         "assets/gallery/WSFood3.webp"
       ]
     },
@@ -177,8 +177,8 @@
       "panels": [
         "assets/gallery/WSGirls.webp",
         "assets/gallery/WSCornHole.webp",
-        "assets/gallery/WSRocker2.webp",
-        "assets/gallery/WSRocker.webp"
+        "assets/gallery/WSGoodTimes.webp",
+        "assets/gallery/WSRocker.webp?v=3"
       ]
     },
     "menu": {
@@ -225,9 +225,9 @@
         "alt": "Craft cocktails"
       },
       {
-        "image": "assets/gallery/WSRocker.webp",
+        "image": "assets/gallery/WSRocker.webp?v=3",
         "caption": "Live music",
-        "alt": "Live music on the patio"
+        "alt": "Greg West playing live music on the patio"
       },
       {
         "image": "assets/gallery/WSCornHole.webp",
@@ -307,8 +307,8 @@
         "lead": "Special dates, featured acts, and one-time happenings."
       },
       "liveMusicSidebar": {
-        "image": "assets/gallery/WSRocker.webp",
-        "imageAlt": "Live music on the patio",
+        "image": "assets/gallery/WSRocker.webp?v=3",
+        "imageAlt": "Greg West playing live music on the patio",
         "title": "On stage this week",
         "body": "Open mic Tuesdays, featured artists Friday & Saturday, and acoustic Sundays — all pulled from the same schedule below. Staff updates one file; no monthly poster redesign.",
         "bullets": [

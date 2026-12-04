@@ -42,7 +42,10 @@
     .hero-scenes[data-on="0"] .slides-bg img:nth-child(1),
     .hero-scenes[data-on="1"] .slides-bg img:nth-child(2),
     .hero-scenes[data-on="2"] .slides-bg img:nth-child(3) { opacity: 1; }
-    .hero-scenes .slides-bg img:nth-child(2) { object-fit: cover; object-position: center 6%; }
+    .hero-scenes .slides-bg img:nth-child(2) { object-fit: cover; object-position: center top; }
+    @media (max-width: 767px) {
+      .hero-scenes .slides-bg img:nth-child(2) { object-position: 72% top; }
+    }
     .hero-scenes .slides-bg img:nth-child(3) { object-fit: cover; object-position: center 22%; }
     .hero-scenes .scene-veil {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -465,7 +468,7 @@
     <section class="hero hero-scenes" data-hero="index" data-scenes data-on="0" tabindex="0" aria-roledescription="carousel" aria-label="Food, live music, and the bar">
       <div class="slides-bg" aria-hidden="true">
         <img src="assets/gallery/ws-home-page-scene-dawn.webp?v=6" srcset="assets/gallery/ws-home-page-scene-dawn-mobile.webp?v=6 780w, assets/gallery/ws-home-page-scene-dawn.webp?v=6 1400w" sizes="100vw" alt="" width="1400" height="642" decoding="async" fetchpriority="high" />
-        <img src="assets/gallery/WSRocker-hero.webp?v=2" alt="" width="1376" height="768" loading="lazy" decoding="async" />
+        <img src="assets/gallery/WSRocker-hero.webp?v=3" alt="" width="1376" height="768" loading="lazy" decoding="async" />
         <img src="assets/gallery/WSBar.webp?v=2" alt="" width="1000" height="1000" loading="lazy" decoding="async" />
       </div>
       <div class="scene-veil" aria-hidden="true"></div>

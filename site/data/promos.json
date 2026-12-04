@@ -26,8 +26,8 @@
       "summary": "Open mic Tuesdays. Featured artists Fri & Sat.",
       "tag": "Live Music",
       "tagClass": "music",
-      "image": "assets/gallery/WSRocker.webp",
-      "alt": "Live music",
+      "image": "assets/gallery/WSRocker.webp?v=3",
+      "alt": "Greg West playing live music",
       "recurringId": "live-music-weekend"
     }
   ],
