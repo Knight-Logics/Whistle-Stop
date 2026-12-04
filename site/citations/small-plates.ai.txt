@@ -12,19 +12,17 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Corn Fritters | $10 | Southwest sauce — plenty to share.
+- Corn Fritters | $12 | Southwest sauce — plenty to share.
 - Buffalo Cauliflower | $12 |
 - Whistle Stop Wings | $16 | Made to order, with celery and house made blue cheese. Buffalo, honey sriracha, or Harbor Q hot BBQ.
 - Buffalo Shrimp | $14 |
-- Scallops | $17 |
 - Fried Green Tomatoes | $12 |
-- Fried Pickle Chips | $10 |
-- Smoked Fish Spread | $14 | Smoked mahi mahi, made locally.
-- Roasted Brussel Sprouts | $10 |
+- Fried Pickle Chips | $11 |
+- Smoked Fish Spread | $15 | Smoked mahi mahi, made locally.
+- Roasted Brussel Sprouts | $11 |
 - Ahi Tuna | $18 | Sesame encrusted, seared, wasabi drizzle.
-- Frizzled Onions | $9 | Thinly sliced, fried golden, with sriracha aioli.
-- WSG Chips | $12 |
-- Hummus | $10 |
+- Frizzled Onions | $10 | Thinly sliced, fried golden, with sriracha aioli.
+- WSG Chips | $14 |
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html

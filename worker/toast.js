@@ -11,7 +11,7 @@ import { json, errorJson } from "./http.js";
 
 const DEFAULT_TOAST_HOST = "https://ws-api.toasttab.com";
 const SKIP_ITEMS = new Set(["water", "special #1", "special item #2", "open food", "open liquor"]);
-const SKIP_GROUPS = new Set(["add ons protein"]);
+const SKIP_GROUPS = new Set(["add ons protein", "doubles", "happy hour doubles", "red bottle", "white bottle"]);
 const MAIN_ORDER = [
   "small-plates",
   "salads",
@@ -110,31 +110,40 @@ function cleanText(name) {
     .replace(/Fried Green Tomatos/g, "Fried Green Tomatoes");
 }
 
-function convertGroups(toastMenu, descMap, outOfStockGuids = new Set()) {
+function convertGroups(toastMenu, descMap, outOfStockGuids = new Set(), overrides = {}) {
   if (!toastMenu) return [];
   const cats = [];
-  for (const grp of toastMenu.menuGroups || []) {
-    const gname = cleanText(grp.name);
-    if (!gname || SKIP_GROUPS.has(gname.toLowerCase())) continue;
-    const items = [];
-    for (const it of grp.menuItems || []) {
-      const iname = cleanText(it.name);
-      if (!iname || SKIP_ITEMS.has(iname.toLowerCase())) continue;
-      if (it.outOfStock || (it.guid && outOfStockGuids.has(it.guid))) continue;
-      if (it.visibility === "NONE" || (Array.isArray(it.visibility) && it.visibility.length === 0)) continue;
-      const price = formatPrice(it.price);
-      if (!price) continue;
-      const desc = String(it.description || "").trim() || descMap.get(normKey(iname)) || "";
-      const row = { name: iname, price };
-      if (desc) row.desc = desc;
-      items.push(row);
-    }
-    if (items.length) {
-      const cat = { id: slugify(gname), name: gname, items };
-      if (grp.description && String(grp.description).trim()) cat.note = String(grp.description).trim();
-      cats.push(cat);
+  function walk(groups) {
+    for (const grp of groups || []) {
+      const gname = cleanText(grp.name);
+      if (!gname || SKIP_GROUPS.has(gname.toLowerCase())) continue;
+      const items = [];
+      for (const it of grp.menuItems || []) {
+        const iname = cleanText(it.name);
+        if (!iname || SKIP_ITEMS.has(iname.toLowerCase())) continue;
+        if (it.outOfStock || (it.guid && outOfStockGuids.has(it.guid))) continue;
+        if (it.visibility === "NONE" || (Array.isArray(it.visibility) && it.visibility.length === 0)) continue;
+        const price = formatPrice(it.price);
+        if (!price) continue;
+        const desc = String(it.description || "").trim() || descMap.get(normKey(iname)) || "";
+        const row = { name: iname, price };
+        if (desc) row.desc = desc;
+        items.push(row);
+      }
+      if (items.length) {
+        const id = overrides.id || slugify(gname);
+        const name = overrides.name || gname;
+        const cat = { id, name, items };
+        if (grp.description && String(grp.description).trim()) cat.note = String(grp.description).trim();
+        else if (overrides.note) cat.note = overrides.note;
+        cats.push(cat);
+      }
+      if (Array.isArray(grp.menuGroups) && grp.menuGroups.length) {
+        walk(grp.menuGroups);
+      }
     }
   }
+  walk(toastMenu.menuGroups);
   return cats;
 }
 
@@ -161,6 +170,11 @@ export function buildSiteMenusFromToast(raw, existingMenusJson, outOfStockGuids 
     ...convertGroups(byName("Seasonal Menu 11 to 7pm"), descMap, outOfStockGuids),
     ...convertGroups(byName("Happy Hour Wednesday"), descMap, outOfStockGuids).filter((c) => c.name.toLowerCase().includes("food")),
     ...convertGroups(byName("Taco Monday"), descMap, outOfStockGuids),
+    ...convertGroups(byName("Martini Monday"), descMap, outOfStockGuids, {
+      id: "martini-monday",
+      name: "Martini Monday ($5 Mondays)",
+      note: "$5 house martinis every Monday starting at 4 PM.",
+    }),
     ...convertGroups(byName("Happy Hour"), descMap, outOfStockGuids),
   ];
 
@@ -168,7 +182,6 @@ export function buildSiteMenusFromToast(raw, existingMenusJson, outOfStockGuids 
     ...convertGroups(byName("Cocktails"), descMap, outOfStockGuids),
     ...convertGroups(byName("Beer"), descMap, outOfStockGuids),
     ...convertGroups(byName("Wine"), descMap, outOfStockGuids),
-    ...convertGroups(byName("Martini Monday"), descMap, outOfStockGuids),
     ...convertGroups(byName("Liquor"), descMap, outOfStockGuids),
   ];
 

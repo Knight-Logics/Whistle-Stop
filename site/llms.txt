@@ -79,7 +79,7 @@ Prices below are a snapshot. The menu page is the current price list.
 
 ### Small Plates
 
-Page: [Small Plates](https://www.whistlestopgrill.com/menu-small-plates.html). AI citation: [small-plates.ai.txt](https://www.whistlestopgrill.com/citations/small-plates.ai.txt). LLM citation: [small-plates.llms.txt](https://www.whistlestopgrill.com/citations/small-plates.llms.txt). Menu: Main Menu. Current items and prices: Corn Fritters $10, Buffalo Cauliflower $12, Whistle Stop Wings $16, Buffalo Shrimp $14, Scallops $17, Fried Green Tomatoes $12, Fried Pickle Chips $10, Smoked Fish Spread $14, Roasted Brussel Sprouts $10, Ahi Tuna $18, Frizzled Onions $9, WSG Chips $12, Hummus $10. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+Page: [Small Plates](https://www.whistlestopgrill.com/menu-small-plates.html). AI citation: [small-plates.ai.txt](https://www.whistlestopgrill.com/citations/small-plates.ai.txt). LLM citation: [small-plates.llms.txt](https://www.whistlestopgrill.com/citations/small-plates.llms.txt). Menu: Main Menu. Current items and prices: Corn Fritters $12, Buffalo Cauliflower $12, Whistle Stop Wings $16, Buffalo Shrimp $14, Fried Green Tomatoes $12, Fried Pickle Chips $11, Smoked Fish Spread $15, Roasted Brussel Sprouts $11, Ahi Tuna $18, Frizzled Onions $10, WSG Chips $14. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### Salads
 
@@ -137,6 +137,10 @@ Page: [Tacos](https://www.whistlestopgrill.com/menu-tacos.html). AI citation: [t
 
 Page: [Drinks](https://www.whistlestopgrill.com/menu-drinks.html). AI citation: [drinks.ai.txt](https://www.whistlestopgrill.com/citations/drinks.ai.txt). LLM citation: [drinks.llms.txt](https://www.whistlestopgrill.com/citations/drinks.llms.txt). Menu: Seasonal & Specials. Current items and prices: Chelada $5, Michelada $5.50, Margarita $5. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
+### Martini Monday ($5 Mondays)
+
+Page: [Martini Monday ($5 Mondays)](https://www.whistlestopgrill.com/menu-martini-monday.html). AI citation: [martini-monday.ai.txt](https://www.whistlestopgrill.com/citations/martini-monday.ai.txt). LLM citation: [martini-monday.llms.txt](https://www.whistlestopgrill.com/citations/martini-monday.llms.txt). Menu: Seasonal & Specials. Current items and prices: French 75 $5, Manhattan $5, Cosmo $5, Gin Situation $5, Key Lime Martini $5, Lemon Drop $5, Frosty Lemon $5, Georgia Peach $5, Pumpkin Martini $5, Dirty Well Martini $5, Sugar Cookie Martini $5, Pear Monday Martini $5. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+
 ### Happy Hour Draft Beer
 
 Page: [Happy Hour Draft Beer](https://www.whistlestopgrill.com/menu-happy-hour-draft-beer.html). AI citation: [happy-hour-draft-beer.ai.txt](https://www.whistlestopgrill.com/citations/happy-hour-draft-beer.ai.txt). LLM citation: [happy-hour-draft-beer.llms.txt](https://www.whistlestopgrill.com/citations/happy-hour-draft-beer.llms.txt). Menu: Seasonal & Specials. Current items and prices: Stella Artois $5, Sunshine City $7, Into the Haze $6, Reef Donkey $6, Beach Blonde $6, Kona Big Wave $5, Shade Tree $7, Bud Light $4, Mich Ultra Draft $4, Harbor Lager $5, Lou's Gold $5, BCBC $6, Red Right Return $5, Graffiti Orange $6, Miller Lite $4, Yuengling $4, Mango Cart $6, My Boy Blue $6. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
@@ -156,6 +160,10 @@ Page: [Happy Hour Cocktails](https://www.whistlestopgrill.com/menu-happy-hour-co
 ### Whistle Stop Cocktails
 
 Page: [Whistle Stop Cocktails](https://www.whistlestopgrill.com/menu-whistle-stop-cocktails.html). AI citation: [whistle-stop-cocktails.ai.txt](https://www.whistlestopgrill.com/citations/whistle-stop-cocktails.ai.txt). LLM citation: [whistle-stop-cocktails.llms.txt](https://www.whistlestopgrill.com/citations/whistle-stop-cocktails.llms.txt). Menu: The Bar. Current items and prices: Natural Rita $12, American Mule $10, Farmer's South $9, Bees Knees $10, Cucumber Cooler $10, Wicked Tea $9, Caribbean Punch $9, Spicy Rita $10, Toasted Coconut Mojito $13, Ravens Hot Peach Marg $13, Bulleit Old Fashion $12, Dirty Grey Goose $12, Jameson Crush $12, Skrewball Old Fashion $12. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+
+### Martinis
+
+Page: [Martinis](https://www.whistlestopgrill.com/menu-martinis.html). AI citation: [martinis.ai.txt](https://www.whistlestopgrill.com/citations/martinis.ai.txt). LLM citation: [martinis.llms.txt](https://www.whistlestopgrill.com/citations/martinis.llms.txt). Menu: The Bar. Current items and prices: Gin Situation $10, White Orchid $10, Key Lime Martini $10, Espresso Martini $13, Lemondrop Martini $10, Georgia Peach $10. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### Classic Cocktails
 
@@ -180,10 +188,6 @@ Page: [Red Wine](https://www.whistlestopgrill.com/menu-red-wine.html). AI citati
 ### White Wine
 
 Page: [White Wine](https://www.whistlestopgrill.com/menu-white-wine.html). AI citation: [white-wine.ai.txt](https://www.whistlestopgrill.com/citations/white-wine.ai.txt). LLM citation: [white-wine.llms.txt](https://www.whistlestopgrill.com/citations/white-wine.llms.txt). Menu: The Bar. Current items and prices: House Chard $8, Prosecco Split $8, Mezzacorona $8, Matua $9, Bieler Rose $8, La Crema BOTTLE $46, Diatom Chard BOTTLE $45, Bieler Rose BOTTLE $34, J.LOHR $8. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
-
-### Martinis
-
-Page: [Martinis](https://www.whistlestopgrill.com/menu-martinis.html). AI citation: [martinis.ai.txt](https://www.whistlestopgrill.com/citations/martinis.ai.txt). LLM citation: [martinis.llms.txt](https://www.whistlestopgrill.com/citations/martinis.llms.txt). Menu: The Bar. Current items and prices: French 75 $5, Manhattan $5, Cosmo $5, Gin Situation $5, Key Lime Martini $5, Lemon Drop $5, Frosty Lemon $5, Georgia Peach $5, Pumpkin Martini $5, Dirty Well Martini $5, Sugar Cookie Martini $5, Pear Monday Martini $5. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### Vodka
 

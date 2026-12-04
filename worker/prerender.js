@@ -45,6 +45,23 @@ export function menuHtml(data) {
   return `<div class="container menu-layout menu-layout--prerendered"><div class="menu-panels">${panels}</div></div>`;
 }
 
+export function categoryItemsHtml(data, catId) {
+  const menus = Array.isArray(data?.menus) ? data.menus : [];
+  for (const menu of menus) {
+    for (const cat of menu.categories || []) {
+      if (cat.id === catId && Array.isArray(cat.items) && cat.items.length) {
+        return cat.items
+          .map(
+            (item) =>
+              `<article class="menu-item visible"><div class="menu-item-body"><h3>${esc(item.name)}</h3>${item.desc ? `<p>${esc(item.desc)}</p>` : ""}</div>${item.price ? `<div class="menu-item-actions"><span class="price">${esc(item.price)}</span></div>` : ""}</article>`
+          )
+          .join("");
+      }
+    }
+  }
+  return "";
+}
+
 function formatTime(t) {
   const [h, m] = String(t || "").split(":").map(Number);
   if (Number.isNaN(h)) return "";

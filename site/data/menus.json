@@ -1,5 +1,5 @@
 {
-  "syncedFromToast": "2026-11-24T17:57:48.954+0000",
+  "syncedFromToast": "2026-12-04T00:26:50.514+0000",
   "menus": [
     {
       "id": "main-menu",
@@ -12,7 +12,7 @@
           "items": [
             {
               "name": "Corn Fritters",
-              "price": "$10",
+              "price": "$12",
               "desc": "Southwest sauce — plenty to share."
             },
             {
@@ -29,25 +29,21 @@
               "price": "$14"
             },
             {
-              "name": "Scallops",
-              "price": "$17"
-            },
-            {
               "name": "Fried Green Tomatoes",
               "price": "$12"
             },
             {
               "name": "Fried Pickle Chips",
-              "price": "$10"
+              "price": "$11"
             },
             {
               "name": "Smoked Fish Spread",
-              "price": "$14",
+              "price": "$15",
               "desc": "Smoked mahi mahi, made locally."
             },
             {
               "name": "Roasted Brussel Sprouts",
-              "price": "$10"
+              "price": "$11"
             },
             {
               "name": "Ahi Tuna",
@@ -56,16 +52,12 @@
             },
             {
               "name": "Frizzled Onions",
-              "price": "$9",
+              "price": "$10",
               "desc": "Thinly sliced, fried golden, with sriracha aioli."
             },
             {
               "name": "WSG Chips",
-              "price": "$12"
-            },
-            {
-              "name": "Hummus",
-              "price": "$10"
+              "price": "$14"
             }
           ]
         },
@@ -532,6 +524,62 @@
           ]
         },
         {
+          "id": "martini-monday",
+          "name": "Martini Monday ($5 Mondays)",
+          "items": [
+            {
+              "name": "French 75",
+              "price": "$5"
+            },
+            {
+              "name": "Manhattan",
+              "price": "$5"
+            },
+            {
+              "name": "Cosmo",
+              "price": "$5"
+            },
+            {
+              "name": "Gin Situation",
+              "price": "$5"
+            },
+            {
+              "name": "Key Lime Martini",
+              "price": "$5",
+              "desc": "House favorite — Martini Monday half-off."
+            },
+            {
+              "name": "Lemon Drop",
+              "price": "$5"
+            },
+            {
+              "name": "Frosty Lemon",
+              "price": "$5"
+            },
+            {
+              "name": "Georgia Peach",
+              "price": "$5"
+            },
+            {
+              "name": "Pumpkin Martini",
+              "price": "$5"
+            },
+            {
+              "name": "Dirty Well Martini",
+              "price": "$5"
+            },
+            {
+              "name": "Sugar Cookie Martini",
+              "price": "$5"
+            },
+            {
+              "name": "Pear Monday Martini",
+              "price": "$5"
+            }
+          ],
+          "note": "$5 house martinis every Monday starting at 4 PM."
+        },
+        {
           "id": "happy-hour-draft-beer",
           "name": "Happy Hour Draft Beer",
           "items": [
@@ -733,6 +781,37 @@
             {
               "name": "Skrewball Old Fashion",
               "price": "$12"
+            }
+          ]
+        },
+        {
+          "id": "martinis",
+          "name": "Martinis",
+          "items": [
+            {
+              "name": "Gin Situation",
+              "price": "$10"
+            },
+            {
+              "name": "White Orchid",
+              "price": "$10"
+            },
+            {
+              "name": "Key Lime Martini",
+              "price": "$10",
+              "desc": "House favorite — Martini Monday half-off."
+            },
+            {
+              "name": "Espresso Martini",
+              "price": "$13"
+            },
+            {
+              "name": "Lemondrop Martini",
+              "price": "$10"
+            },
+            {
+              "name": "Georgia Peach",
+              "price": "$10"
             }
           ]
         },
@@ -1113,61 +1192,6 @@
             {
               "name": "J.LOHR",
               "price": "$8"
-            }
-          ]
-        },
-        {
-          "id": "martinis",
-          "name": "Martinis",
-          "items": [
-            {
-              "name": "French 75",
-              "price": "$5"
-            },
-            {
-              "name": "Manhattan",
-              "price": "$5"
-            },
-            {
-              "name": "Cosmo",
-              "price": "$5"
-            },
-            {
-              "name": "Gin Situation",
-              "price": "$5"
-            },
-            {
-              "name": "Key Lime Martini",
-              "price": "$5",
-              "desc": "House favorite — Martini Monday half-off."
-            },
-            {
-              "name": "Lemon Drop",
-              "price": "$5"
-            },
-            {
-              "name": "Frosty Lemon",
-              "price": "$5"
-            },
-            {
-              "name": "Georgia Peach",
-              "price": "$5"
-            },
-            {
-              "name": "Pumpkin Martini",
-              "price": "$5"
-            },
-            {
-              "name": "Dirty Well Martini",
-              "price": "$5"
-            },
-            {
-              "name": "Sugar Cookie Martini",
-              "price": "$5"
-            },
-            {
-              "name": "Pear Monday Martini",
-              "price": "$5"
             }
           ]
         },

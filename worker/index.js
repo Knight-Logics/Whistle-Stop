@@ -25,7 +25,7 @@ import {
   handleChangePassword,
 } from "./staff.js";
 import { handleFormSubmit, handleListLeads, handleDeleteLead, handleCampaignCount } from "./forms.js";
-import { menuHtml, upcomingEventsHtml } from "./prerender.js";
+import { menuHtml, categoryItemsHtml, upcomingEventsHtml } from "./prerender.js";
 import { handleToastStatus, handleToastSync, runToastSync, toastConfigured } from "./toast.js";
 
 const PAGES = [
@@ -155,6 +155,10 @@ async function prerender(response, request, env, pathname) {
     if (pathname === "/menu.html") {
       const html = menuHtml(await readDataFile(env, request, "data/menus.json"));
       if (html) rewriter.on("#menu-app", { element: (el) => el.setInnerContent(html, { html: true }) });
+    } else if (pathname.startsWith("/menu-") && pathname.endsWith(".html")) {
+      const catId = pathname.slice("/menu-".length, -".html".length);
+      const html = categoryItemsHtml(await readDataFile(env, request, "data/menus.json"), catId);
+      if (html) rewriter.on(".menu-items", { element: (el) => el.setInnerContent(html, { html: true }) });
     } else if (pathname === "/events.html") {
       const html = upcomingEventsHtml(await readDataFile(env, request, "data/events.json"));
       if (html) rewriter.on("#events-one-off", { element: (el) => el.setInnerContent(html, { html: true }) });
