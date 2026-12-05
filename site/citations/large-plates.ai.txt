@@ -23,8 +23,8 @@ Items:
 - PBR Bowl | $16 | Roasted pork, black beans and rice, cotija cheese, and cilantro lime vinaigrette.
 - Steak Tacos | $19.90 | Strip steak, cotija cheese, pickled onion, and house-made cilantro ranch, served with black beans and rice.
 - Bowl of Goodness | $16 | Tasty quinoa, fresh kale, feta, chopped cucumber, kalamata olives, pepperoncini, grilled chicken, and Greek dressing. Upgrade to grilled shrimp or grilled salmon available.
-- Paleo Bowl with Chicken | $16 |
-- Chicken Tenders & Fries | $14 |
+- Paleo Bowl with Chicken | $16 | Whistle Stop's lighter chicken bowl plate — ask your server for today's toppings and protein upgrades.
+- Chicken Tenders & Fries | $14 | Crispy golden chicken tenders served with our real good french fries.
 - Harbor Shrimp Taco Bowl | $17 | Shrimp over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips.
 - Harbor Shrimp Tacos | $17 | Shrimp with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice.
 Related-Pages:
@@ -40,7 +40,9 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
-- Burgers, grouper, and fried green tomatoes: https://www.whistlestopgrill.com/best-food-safety-harbor.html
+- Fresh Gulf Grouper Sandwich & Dinner guide: https://www.whistlestopgrill.com/fresh-gulf-grouper-safety-harbor.html
+- Smoked Fish Spread & Coastal Seafood guide: https://www.whistlestopgrill.com/smoked-fish-spread-safety-harbor.html
+- Signature plates in Safety Harbor: https://www.whistlestopgrill.com/best-food-safety-harbor.html
 - Small Plates: https://www.whistlestopgrill.com/menu-small-plates.html
 - Salads: https://www.whistlestopgrill.com/menu-salads.html
 - Burgers: https://www.whistlestopgrill.com/menu-burgers.html

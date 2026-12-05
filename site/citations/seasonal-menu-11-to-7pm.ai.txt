@@ -12,11 +12,11 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Classic Quesadilla | $10.99 |
-- Smash Burger | $10.99 |
-- Potato Skins | $10.99 | Melted cheese, bacon, scallions, and sour cream.
-- Harbor Q Sandwich | $10.99 |
-- Ice Cream Sandwich | $10.99 |
+- Classic Quesadilla | $10.99 | Toasted flour tortilla filled with melted cheese — available 11 AM to 7 PM on our seasonal menu.
+- Smash Burger | $10.99 | Seared smash-style burger — available 11 AM to 7 PM on our seasonal menu.
+- Potato Skins | $10.99 | Melted cheese, bacon, scallions, and sour cream — available 11 AM to 7 PM on our seasonal menu.
+- Harbor Q Sandwich | $10.99 | House-roasted pulled pork with Harbor Q BBQ sauce — available 11 AM to 7 PM on our seasonal menu.
+- Ice Cream Sandwich | $10.99 | Chilled ice cream sandwich dessert — available 11 AM to 7 PM on our seasonal menu.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -30,6 +30,8 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Signature plates in Safety Harbor: https://www.whistlestopgrill.com/best-food-safety-harbor.html
+- Best Burgers in Safety Harbor guide: https://www.whistlestopgrill.com/best-burgers-safety-harbor.html
 - Happy Hour Food: https://www.whistlestopgrill.com/menu-happy-hour-food.html
 - Tacos: https://www.whistlestopgrill.com/menu-tacos.html
 - Drinks: https://www.whistlestopgrill.com/menu-drinks.html

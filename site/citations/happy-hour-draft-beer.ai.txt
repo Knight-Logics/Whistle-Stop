@@ -12,24 +12,24 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Stella Artois | $5 |
-- Sunshine City | $7 |
-- Into the Haze | $6 |
-- Reef Donkey | $6 |
-- Beach Blonde | $6 |
-- Kona Big Wave | $5 |
-- Shade Tree | $7 |
-- Bud Light | $4 |
-- Michelob Ultra Draft | $4 |
-- Harbor Lager | $5 |
-- Lou's Gold | $5 |
-- BCBC | $6 |
-- Red Right Return | $5 |
-- Graffiti Orange | $6 |
-- Miller Lite | $4 |
-- Yuengling | $4 |
-- Mango Cart | $6 |
-- My Boy Blue | $6 |
+- Stella Artois | $5 | Classic Belgian pilsner lager — crisp, balanced, and refreshing.
+- Sunshine City | $7 | Green Bench Brewing Co. (St. Petersburg, FL) — double dry-hopped American IPA with bright tropical citrus.
+- Into the Haze | $6 | Infinite Ale Works (Ocala, FL) — juicy, hop-forward Florida hazy IPA.
+- Reef Donkey | $6 | Tampa Bay Brewing Co. (Tampa, FL) — dry-hopped American pale ale with lively citrus aroma.
+- Beach Blonde | $6 | 3 Daughters Brewing (St. Petersburg, FL) — crisp, light-bodied Florida blonde ale made for patio weather.
+- Kona Big Wave | $5 | Kona Brewing Co. — smooth, light-bodied golden ale with subtle tropical hop aroma.
+- Shade Tree | $7 | Crooked Thumb Brewery (Safety Harbor, FL) — bold local West Coast-style IPA with pine and citrus hop notes.
+- Bud Light | $4 | Crisp, clean American light lager on draft.
+- Michelob Ultra Draft | $4 | Ultra-light, crisp low-carb American lager on draft.
+- Harbor Lager | $5 | Crooked Thumb Brewery (Safety Harbor, FL) — crisp, clean local craft lager brewed right down the street.
+- Lou's Gold | $5 | Easy-drinking golden craft draft pour on tap at Whistle Stop.
+- BCBC | $6 | Escape Brewing Co. (New Port Richey, FL) — smooth, malty Brown Chicken Brown Cow American brown ale.
+- Red Right Return | $5 | Marker 48 Brewing (Spring Hill, FL) — balanced, easy-drinking Florida red ale.
+- Graffiti Orange | $6 | 7venth Sun Brewery (Dunedin, FL) — refreshing orange creamsicle wheat ale brewed with orange peel and vanilla.
+- Miller Lite | $4 | Classic light pilsner brewed for crisp drinkability on draft.
+- Yuengling | $4 | America's oldest brewery — smooth, rich traditional amber lager.
+- Mango Cart | $6 | Golden Road Brewing — crisp, light wheat ale brewed with fresh mango.
+- My Boy Blue | $6 | Florida Avenue Brewing Co. (Tampa Bay, FL) — light American wheat ale brewed with real blueberries.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -43,6 +43,7 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Local Craft Beer & 18 Cold Taps guide: https://www.whistlestopgrill.com/craft-beer-taps-safety-harbor.html
 - Seasonal Menu 11 to 7pm: https://www.whistlestopgrill.com/menu-seasonal-menu-11-to-7pm.html
 - Happy Hour Food: https://www.whistlestopgrill.com/menu-happy-hour-food.html
 - Tacos: https://www.whistlestopgrill.com/menu-tacos.html

@@ -12,11 +12,11 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Whistle Stop Cheesecake | $13 |
-- Chocolate Cake | $11 |
+- Whistle Stop Cheesecake | $13 | Rich, creamy signature Whistle Stop cheesecake slice.
+- Chocolate Cake | $11 | Rich layered chocolate cake slice.
 - Key Lime Pie | $10 | Sweet & tart — Key West style.
-- Regular Cheesecake | $10 |
-- Oreo Cheesecake | $13 |
+- Regular Cheesecake | $10 | Classic creamy cheesecake slice.
+- Oreo Cheesecake | $13 | Creamy cheesecake topped with Oreo cookie crumbles.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -30,6 +30,7 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Signature plates in Safety Harbor: https://www.whistlestopgrill.com/best-food-safety-harbor.html
 - Small Plates: https://www.whistlestopgrill.com/menu-small-plates.html
 - Salads: https://www.whistlestopgrill.com/menu-salads.html
 - Burgers: https://www.whistlestopgrill.com/menu-burgers.html

@@ -265,6 +265,8 @@ function convertGroups(
         const row = { name: displayName, price };
         if (desc) row.desc = desc;
         if (ov && ov.priceNote) row.priceNote = ov.priceNote;
+        if (ov && ov.image) row.image = ov.image;
+        if (ov && ov.fullImage) row.fullImage = ov.fullImage;
         items.push(row);
       }
       if (items.length) {

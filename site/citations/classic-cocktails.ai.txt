@@ -12,28 +12,28 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Margarita | $10 |
-- Top Shelf Margarita | $12 |
-- Old Fashioned | $10 |
-- Long Island Iced Tea | $10 |
-- Long Beach Iced Tea | $10 |
-- Mojito | $8 |
-- White Russian | $10 |
-- Black Russian | $10 |
-- Fuzzy Navel | $8 |
-- Mudslide | $10 |
-- Godmother | $10 |
-- Rum Runner | $12 |
-- Tequila Sunrise | $10 |
-- Tequila Sunset | $10 |
-- Bay Breeze | $8 |
-- Mimosa | $10 |
-- Mai Tai | $10 |
-- Tom Collins | $8 |
-- Sunday Bloody Mary | $5 | $5 Sunday special starting at 11 AM.
-- Sunday Mimosa | $5 | $5 Sunday special starting at 11 AM.
-- Irish Coffee | $10 |
-- Cosmo Martini | $10 |
+- Margarita | $10 | Classic tequila, orange liqueur, and fresh lime — $5 during daily Happy Hour and Taco Monday.
+- Top Shelf Margarita | $12 | Upgraded premium tequila margarita with fresh lime and orange liqueur.
+- Old Fashioned | $10 | Timeless whiskey cocktail stirred with bitters, sugar, and citrus peel.
+- Long Island Iced Tea | $10 | Classic blend of clear spirits, triple sec, sour mix, and a splash of cola.
+- Long Beach Iced Tea | $10 | Classic Long Island style finished with a splash of cranberry juice.
+- Mojito | $8 | Refreshing rum, muddled fresh mint, lime juice, and club soda.
+- White Russian | $10 | Vodka, coffee liqueur, and rich cream served over ice.
+- Black Russian | $10 | Vodka and coffee liqueur served over ice.
+- Fuzzy Navel | $8 | Peach schnapps and chilled orange juice.
+- Mudslide | $10 | Vodka, coffee liqueur, and Irish cream served chilled.
+- Godmother | $10 | Vodka and amaretto served over ice.
+- Rum Runner | $12 | Florida-classic tropical rum cocktail with fruit liqueurs and citrus.
+- Tequila Sunrise | $10 | Tequila, orange juice, and grenadine layered over ice.
+- Tequila Sunset | $10 | Tequila and citrus layered with dark berry liqueur.
+- Bay Breeze | $8 | Vodka with chilled cranberry and pineapple juices.
+- Mimosa | $10 | Chilled sparkling wine topped with fresh orange juice.
+- Mai Tai | $10 | Classic island-style rum cocktail with citrus and almond notes.
+- Tom Collins | $8 | Gin, fresh lemon juice, simple syrup, and sparkling club soda.
+- Sunday Bloody Mary | $5 | $5 Sunday special starting at 11 AM — Whistle Stop's classic Sunday patio pour.
+- Sunday Mimosa | $5 | $5 Sunday special starting at 11 AM — chilled sparkling wine and orange juice.
+- Irish Coffee | $10 | Hot brewed coffee, Irish whiskey, and lightly sweetened cream.
+- Cosmo Martini | $10 | Classic Cosmopolitan with vodka, orange liqueur, cranberry juice, and fresh lime.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -47,6 +47,8 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Handcrafted Cocktails & Patio Bar guide: https://www.whistlestopgrill.com/cocktails-and-patio-bar-safety-harbor.html
+- Sunday Bloody Marys and mimosas: https://www.whistlestopgrill.com/sunday-bloody-marys-safety-harbor.html
 - Whistle Stop Cocktails: https://www.whistlestopgrill.com/menu-whistle-stop-cocktails.html
 - Martinis: https://www.whistlestopgrill.com/menu-martinis.html
 - Shots: https://www.whistlestopgrill.com/menu-shots.html

@@ -12,17 +12,17 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- House Cabernet | $8 |
-- House Merlot | $8 |
-- Uppercut | $9 |
-- Sangria | $8 |
-- Siduri Pinot Noir | $12 |
-- Firestone Red Blend | $10 |
-- Carmel Road Cabernet | $10 |
-- Siduri Pinot Noir (Bottle) | $46 |
-- Finca Nuevo Rioja (Bottle) | $32 |
-- Firestone Red Blend (Bottle) | $34 |
-- Quest Cabernet | $9 |
+- House Cabernet | $8 | Full-bodied house Cabernet Sauvignon — $4 during daily Happy Hour.
+- House Merlot | $8 | Smooth, fruit-forward house Merlot — $4 during daily Happy Hour.
+- Uppercut | $9 | California Cabernet Sauvignon with rich dark berry and toasted oak notes.
+- Sangria | $8 | Chilled fruity house red sangria poured over ice.
+- Siduri Pinot Noir | $12 | California coastal Pinot Noir with bright cherry and silky spice (glass).
+- Firestone Red Blend | $10 | Santa Ynez Valley red blend with smooth dark fruit and balanced oak (glass).
+- Carmel Road Cabernet | $10 | Monterey County Cabernet Sauvignon with blackcurrant and toasted oak.
+- Siduri Pinot Noir (Bottle) | $46 | Full bottle of California coastal Pinot Noir with bright cherry and silky finish.
+- Finca Nuevo Rioja (Bottle) | $32 | Full bottle of Spanish Rioja Tempranillo — medium-bodied with red fruit and savory spice.
+- Firestone Red Blend (Bottle) | $34 | Full bottle of Santa Ynez Valley smooth red blend.
+- Quest Cabernet | $9 | Paso Robles Cabernet Sauvignon blend crafted by Austin Hope.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -36,6 +36,8 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Handcrafted Cocktails & Patio Bar guide: https://www.whistlestopgrill.com/cocktails-and-patio-bar-safety-harbor.html
+- Words and Wine Book Club: https://www.whistlestopgrill.com/words-and-wine-book-club-safety-harbor.html
 - Whistle Stop Cocktails: https://www.whistlestopgrill.com/menu-whistle-stop-cocktails.html
 - Martinis: https://www.whistlestopgrill.com/menu-martinis.html
 - Classic Cocktails: https://www.whistlestopgrill.com/menu-classic-cocktails.html

@@ -371,6 +371,9 @@ def menu_schema() -> dict[str, Any]:
                 }
                 if item.get("desc"):
                     menu_item["description"] = item["desc"]
+                img_path = item.get("fullImage") or item.get("image")
+                if img_path:
+                    menu_item["image"] = abs_url(img_path)
                 offer = parse_price(item.get("price", ""))
                 if offer:
                     menu_item["offers"] = offer

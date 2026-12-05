@@ -56,13 +56,42 @@ r = await call("/menu.html");
 assert.equal(r.status, 200);
 assert.match(r.data, /menu-layout--prerendered/, "menu is written into the HTML");
 assert.match(r.data, /WS Fried Green Tomatoes/);
+assert.match(r.data, /class="menu-item-thumb"[\s\S]{0,160}ws-fried-green-tomatoes\.webp/, "menu.html prerenders clickable dish thumbnails");
 assert.match(r.data, /Market Price — subject to catch/, "Grouper Market Price note is prerendered");
 assert.equal(/shake me a coffee|Southwest sauce|Hennessyyy|HH Fried Mozz/.test(r.data), false, "POS leaks are stripped from menu.html");
 r = await call("/menu-small-plates.html");
 assert.equal(r.status, 200);
 assert.match(r.data, /Florida Real Corn Fritters[\s\S]{0,280}\$12/, "small plates reflects live Toast $12 Florida Real Corn Fritters");
 assert.match(r.data, /house-made sriracha mayo/, "Corn Fritters has verified printed description");
+assert.match(r.data, /class="menu-item-thumb"[\s\S]{0,160}ws-fried-green-tomatoes\.webp/, "category page renders clickable dish thumbnails");
 assert.equal(/Scallops|Hummus|Southwest sauce/.test(r.data), false, "discontinued Scallops/Hummus and stale Southwest sauce are removed");
+r = await call("/menu-draft-beer.html");
+assert.equal(r.status, 200);
+assert.match(r.data, /Crooked Thumb Brewery/, "draft beer includes verified local Safety Harbor brewery");
+assert.match(r.data, /Green Bench Brewing/, "draft beer includes verified St. Pete brewery");
+r = await call("/menu-whistle-stop-cocktails.html");
+assert.equal(r.status, 200);
+assert.match(r.data, /House-infused jalapeño tequila/, "Hip Sips chalkboard recipe rendered on Spicy Rita");
+r = await call("/best-food-safety-harbor.html");
+assert.equal(r.status, 200);
+assert.equal(/goat cheese|Burger &mdash; \$15|Corn Fritters &mdash; \$10/i.test(r.data), false, "stale prices and goat cheese removed from best-food-safety-harbor.html");
+for (const slug of [
+  "fresh-gulf-grouper-safety-harbor",
+  "fried-green-tomatoes-safety-harbor",
+  "best-burgers-safety-harbor",
+  "smoked-fish-spread-safety-harbor",
+  "wings-and-small-plates-safety-harbor",
+  "craft-beer-taps-safety-harbor",
+  "cocktails-and-patio-bar-safety-harbor",
+]) {
+  const redir = await call(`/${slug}`);
+  assert.equal(redir.status, 301, `clean URL /${slug} redirects to .html`);
+  assert.equal(new URL(redir.headers.get("location")).pathname, `/${slug}.html`);
+  const page = await call(`/${slug}.html`);
+  assert.equal(page.status, 200, `spotlight page /${slug}.html returns 200`);
+  assert.match(page.data, /application\/ld\+json/, `spotlight page /${slug}.html has JSON-LD`);
+  assert.match(page.data, /menu-lightbox\.js/, `spotlight page /${slug}.html loads lightbox`);
+}
 r = await call("/menu-burgers.html");
 assert.equal(r.status, 200);
 assert.match(r.data, /Original Whistle Stop Burger[\s\S]{0,280}\$17/, "burgers reflects live Toast $17 Original Whistle Stop Burger");

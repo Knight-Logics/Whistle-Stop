@@ -12,12 +12,12 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Green Tea Shot | $9 |
-- White Tea Shot | $9 |
+- Green Tea Shot | $9 | Irish whiskey, peach schnapps, and sweet & sour.
+- White Tea Shot | $9 | Vodka, peach schnapps, and sweet & sour.
 - Elvis | $9 |
-- Lemon Drop | $9 |
-- Key Lime Shot | $9 |
-- Pickleback | $9 |
+- Lemon Drop | $9 | Chilled vodka and fresh lemon with a sugared lemon garnish.
+- Key Lime Shot | $9 | Sweet and tart Key lime cream shot inspired by our Key Lime Martini.
+- Pickleback | $9 | Whiskey shot chased with crisp pickle brine.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -31,6 +31,7 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Handcrafted Cocktails & Patio Bar guide: https://www.whistlestopgrill.com/cocktails-and-patio-bar-safety-harbor.html
 - Whistle Stop Cocktails: https://www.whistlestopgrill.com/menu-whistle-stop-cocktails.html
 - Martinis: https://www.whistlestopgrill.com/menu-martinis.html
 - Classic Cocktails: https://www.whistlestopgrill.com/menu-classic-cocktails.html

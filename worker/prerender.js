@@ -16,6 +16,12 @@ function renderPriceAction(item) {
   return `<div class="menu-item-actions"><div class="menu-item-price-wrap">${price}${note}</div></div>`;
 }
 
+function renderThumb(item) {
+  if (!item.image) return "";
+  const full = item.fullImage || item.image;
+  return `<button type="button" class="menu-item-thumb" data-lightbox-src="${esc(full)}" data-lightbox-title="${esc(item.name)}" data-lightbox-price="${esc(item.price || "")}" data-lightbox-desc="${esc(item.desc || "")}" aria-label="View photo of ${esc(item.name)}"><img src="${esc(item.image)}" alt="${esc(item.name)}" width="240" height="240" loading="lazy" decoding="async" /></button>`;
+}
+
 export function menuHtml(data) {
   const menus = Array.isArray(data?.menus) ? data.menus : [];
   if (!menus.length) return "";
@@ -30,7 +36,8 @@ export function menuHtml(data) {
           <div class="menu-items">${(cat.items || [])
             .map(
               (item) => `
-            <article class="menu-item visible">
+            <article class="menu-item visible${item.image ? " menu-item--has-thumb" : ""}">
+              ${renderThumb(item)}
               <div class="menu-item-body"><h3>${esc(item.name)}</h3>${item.desc ? `<p>${esc(item.desc)}</p>` : ""}</div>
               ${renderPriceAction(item)}
             </article>`
@@ -60,7 +67,7 @@ export function categoryItemsHtml(data, catId) {
         return cat.items
           .map(
             (item) =>
-              `<article class="menu-item visible"><div class="menu-item-body"><h3>${esc(item.name)}</h3>${item.desc ? `<p>${esc(item.desc)}</p>` : ""}</div>${renderPriceAction(item)}</article>`
+              `<article class="menu-item visible${item.image ? " menu-item--has-thumb" : ""}">${renderThumb(item)}<div class="menu-item-body"><h3>${esc(item.name)}</h3>${item.desc ? `<p>${esc(item.desc)}</p>` : ""}</div>${renderPriceAction(item)}</article>`
           )
           .join("");
       }

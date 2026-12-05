@@ -12,26 +12,26 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Angry Orchard | $5.50 |
-- Corona Extra | $5 |
-- Miller Lite | $5 |
-- Blue Moon | $5.50 |
-- Michelob Ultra | $5 |
-- Budweiser | $4 |
-- Corona Premier | $5 |
-- O'Doul's | $4 |
-- Bud Light | $4 |
-- Guinness | $6 |
-- Jai Alai | $7 |
-- Coors Light | $4 |
-- Heineken | $5 |
-- Heineken 0.0 | $5 |
-- NÜTRL | $6 |
-- Surf Side | $6 |
-- Athletic | $8 |
-- THC Seltzer (5 mg) | $9 |
-- THC Seltzer (10 mg) | $12 |
-- SpikedAid | $6 |
+- Angry Orchard | $5.50 | Crisp, refreshing gluten-free hard apple cider.
+- Corona Extra | $5 | Classic Mexican pale lager served cold with a fresh lime.
+- Miller Lite | $5 | Classic light pilsner served ice-cold.
+- Blue Moon | $5.50 | Belgian-style wheat ale brewed with Valencia orange peel and coriander.
+- Michelob Ultra | $5 | Crisp, superior light beer — 95 calories.
+- Budweiser | $4 | Classic beechwood-aged American lager.
+- Corona Premier | $5 | Smooth, light-bodied Mexican lager with 90 calories.
+- O'Doul's | $4 | Classic smooth non-alcoholic golden brew.
+- Bud Light | $4 | Crisp, clean American light lager served ice-cold.
+- Guinness | $6 | Classic Irish dry stout — velvety, dark, and smoothly roasted.
+- Jai Alai | $7 | Cigar City Brewing (Tampa, FL) — iconic bold Florida IPA packed with citrus and tropical hops.
+- Coors Light | $4 | Cold-filtered Rocky Mountain light lager.
+- Heineken | $5 | Classic Dutch euro pale lager — crisp with balanced hop bitterness.
+- Heineken 0.0 | $5 | Crisp non-alcoholic lager with Heineken's classic profile (0.0% ABV).
+- NÜTRL | $6 | Clean, light vodka seltzer made with real fruit juice.
+- Surf Side | $6 | Refreshing non-carbonated iced tea and vodka canned cocktail.
+- Athletic | $8 | Athletic Brewing Co. — craft non-alcoholic beer brewed for full flavor.
+- THC Seltzer (5 mg) | $9 | Hemp-derived 5 mg THC zero-proof seltzer — alcohol-free patio sipper.
+- THC Seltzer (10 mg) | $12 | Hemp-derived 10 mg THC zero-proof seltzer — alcohol-free patio sipper.
+- SpikedAid | $6 | Chilled spiked fruit refresher in a can — ask your bartender for today's flavors.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -45,6 +45,7 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Local Craft Beer & 18 Cold Taps guide: https://www.whistlestopgrill.com/craft-beer-taps-safety-harbor.html
 - Whistle Stop Cocktails: https://www.whistlestopgrill.com/menu-whistle-stop-cocktails.html
 - Martinis: https://www.whistlestopgrill.com/menu-martinis.html
 - Classic Cocktails: https://www.whistlestopgrill.com/menu-classic-cocktails.html

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="assets/gallery/ws-home-page-scene-dawn.webp?v=6" imagesrcset="assets/gallery/ws-home-page-scene-dawn-mobile.webp?v=6 780w, assets/gallery/ws-home-page-scene-dawn.webp?v=6 1400w" imagesizes="100vw" as="image" type="image/webp" fetchpriority="high" />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Calistoga&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="stylesheet" href="css/main.css?v=45" />
+  <link rel="stylesheet" href="css/main.css?v=46" />
   <link rel="preload" href="css/reviews.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <style>
     .hero .reveal,
@@ -272,6 +272,16 @@
     .home-menu-item {
       display: grid; grid-template-columns: 1fr auto; gap: 3px 14px;
       padding: 10px 0; border-top: 1px solid rgba(44, 32, 25, .11);
+    }
+    .home-menu-item.home-menu-item--has-thumb {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .home-menu-item--has-thumb .menu-item-thumb {
+      width: 58px; height: 58px; border-radius: 10px;
+    }
+    .home-menu-item-main {
+      flex: 1 1 auto; min-width: 0;
+      display: grid; grid-template-columns: 1fr auto; gap: 3px 12px;
     }
     .home-menu-item strong { font-size: 1rem; color: #2c2019; }
     .home-menu-item .hm-price { font-weight: 800; color: #8c3d2a; white-space: nowrap; }
@@ -886,7 +896,7 @@
           </article>
           <article class="card">
             <h3><a href="best-food-safety-harbor.html">Burgers, Grouper &amp; Fried Green Tomatoes</a></h3>
-            <p>Our most-ordered scratch plates with quick online Toast pickup.</p>
+            <p>Our most-ordered scratch plates with live Toast POS prices and takeout by phone.</p>
           </article>
           <article class="card">
             <h3><a href="martini-monday-taco-night-safety-harbor.html">Martini Monday, Taco Night &amp; Happy Hour</a></h3>
@@ -899,6 +909,34 @@
           <article class="card">
             <h3><a href="restaurants-near-clearwater-dunedin-oldsmar.html">10 Min from Clearwater, Dunedin &amp; Oldsmar</a></h3>
             <p>Easy parking, walkable Main Street vibes, and open-air dining near Safety Harbor Pier &amp; Philippe Park.</p>
+          </article>
+          <article class="card">
+            <h3><a href="fresh-gulf-grouper-safety-harbor.html">Fresh Gulf Grouper Sandwich &amp; Dinner</a></h3>
+            <p>Blackened, grilled, or fried Gulf grouper with house-made tartar sauce on Main Street.</p>
+          </article>
+          <article class="card">
+            <h3><a href="fried-green-tomatoes-safety-harbor.html">Fried Green Tomatoes &amp; Corn Fritters</a></h3>
+            <p>Our signature crispy fried green tomatoes with feta &amp; bacon plus Florida Real Corn Fritters.</p>
+          </article>
+          <article class="card">
+            <h3><a href="best-burgers-safety-harbor.html">Best Burgers in Safety Harbor</a></h3>
+            <p>Original Whistle Stop Burger, Black &amp; Blue, BBQ Burger, and house-made Black Bean Hemp Burger.</p>
+          </article>
+          <article class="card">
+            <h3><a href="smoked-fish-spread-safety-harbor.html">Smoked Fish Spread &amp; Coastal Seafood</a></h3>
+            <p>Local Key West-style smoked mahi spread, seared ahi tuna, lager-battered Fish &amp; Chips, and salmon.</p>
+          </article>
+          <article class="card">
+            <h3><a href="wings-and-small-plates-safety-harbor.html">Wings, Flatbreads &amp; Small Plates</a></h3>
+            <p>Made-to-order wings, Buffalo Cauliflower Bites, WS Potato Chips, and oven-baked flatbreads.</p>
+          </article>
+          <article class="card">
+            <h3><a href="craft-beer-taps-safety-harbor.html">Local Craft Beer &amp; 18 Cold Taps</a></h3>
+            <p>Crooked Thumb, Green Bench, 3 Daughters, Tampa Bay Brewing, 7venth Sun, and build-your-own beer flights.</p>
+          </article>
+          <article class="card">
+            <h3><a href="cocktails-and-patio-bar-safety-harbor.html">Cocktails, Hip Sips &amp; Whistle-tinis</a></h3>
+            <p>Spicy Ritas, Raven&rsquo;s Hot Peach Margarita, Key Lime &amp; Espresso Martinis, and Spanish-style Gin &amp; Tonics.</p>
           </article>
         </div>
       </div>
@@ -1016,7 +1054,7 @@
       if (!tabsEl || !catsEl || !gridEl) return;
 
       function esc(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
       fetch("data/menus.json")
@@ -1049,6 +1087,14 @@
             gridEl.innerHTML = visible.map(function (c) {
               var rows = (c.items || []).map(function (it) {
                 var priceMeta = esc(it.price) + (it.priceNote ? ' <small style="display:block;font-weight:400;font-size:.72rem;color:#69574b;">' + esc(it.priceNote) + "</small>" : "");
+                if (it.image) {
+                  var full = it.fullImage || it.image;
+                  return '<div class="home-menu-item home-menu-item--has-thumb">' +
+                    '<button type="button" class="menu-item-thumb" data-lightbox-src="' + esc(full) + '" data-lightbox-title="' + esc(it.name) + '" data-lightbox-price="' + esc(it.price || "") + '" data-lightbox-desc="' + esc(it.desc || "") + '" aria-label="View photo of ' + esc(it.name) + '">' +
+                    '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" width="240" height="240" loading="lazy" decoding="async" /></button>' +
+                    '<div class="home-menu-item-main"><strong>' + esc(it.name) + '</strong><span class="hm-price" style="text-align:right;">' + priceMeta + "</span>" +
+                    (it.desc ? "<p>" + esc(it.desc) + "</p>" : "") + "</div></div>";
+                }
                 return '<div class="home-menu-item"><strong>' + esc(it.name) + '</strong><span class="hm-price" style="text-align:right;">' + priceMeta + "</span>" +
                   (it.desc ? "<p>" + esc(it.desc) + "</p>" : "") + "</div>";
               }).join("");
@@ -1080,6 +1126,7 @@
   <script src="js/site-apply.js?v=11"></script>
   <script src="js/includes.js" defer></script>
   <script src="js/main.js?v=12" defer></script>
+  <script src="js/menu-lightbox.js?v=1" defer></script>
   <script src="js/promos.js?v=12" defer></script>
   <script src="js/home-content.js?v=11" defer></script>
   <script src="js/today-strip.js?v=1" defer></script>

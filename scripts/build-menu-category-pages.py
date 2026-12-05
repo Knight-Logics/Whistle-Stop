@@ -56,15 +56,133 @@ CORE_LINKS = [
 ]
 
 EXTRA_LINKS = {
-    "small-plates": [("Burgers, grouper, and fried green tomatoes", "best-food-safety-harbor.html")],
-    "burgers": [("Burgers, grouper, and fried green tomatoes", "best-food-safety-harbor.html")],
-    "sandwiches": [("Burgers, grouper, and fried green tomatoes", "best-food-safety-harbor.html")],
-    "large-plates": [("Burgers, grouper, and fried green tomatoes", "best-food-safety-harbor.html")],
-    "salads": [("Burgers, grouper, and fried green tomatoes", "best-food-safety-harbor.html")],
-    "tacos": [("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html")],
-    "martinis": [("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html")],
-    "happy-hour-cocktails": [("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html")],
-    "drinks": [("Sunday Bloody Marys and mimosas", "sunday-bloody-marys-safety-harbor.html")],
+    "small-plates": [
+        ("Fried Green Tomatoes & Corn Fritters guide", "fried-green-tomatoes-safety-harbor.html"),
+        ("Smoked Fish Spread & Coastal Seafood guide", "smoked-fish-spread-safety-harbor.html"),
+        ("Wings, Flatbreads & Small Plates guide", "wings-and-small-plates-safety-harbor.html"),
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+    ],
+    "salads": [
+        ("Smoked Fish Spread & Coastal Seafood guide", "smoked-fish-spread-safety-harbor.html"),
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+    ],
+    "burgers": [
+        ("Best Burgers in Safety Harbor guide", "best-burgers-safety-harbor.html"),
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+    ],
+    "sandwiches": [
+        ("Fresh Gulf Grouper Sandwich & Dinner guide", "fresh-gulf-grouper-safety-harbor.html"),
+        ("Best Burgers in Safety Harbor guide", "best-burgers-safety-harbor.html"),
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+    ],
+    "wraps": [
+        ("Wings, Flatbreads & Small Plates guide", "wings-and-small-plates-safety-harbor.html"),
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+    ],
+    "flatbreads": [
+        ("Wings, Flatbreads & Small Plates guide", "wings-and-small-plates-safety-harbor.html"),
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+    ],
+    "large-plates": [
+        ("Fresh Gulf Grouper Sandwich & Dinner guide", "fresh-gulf-grouper-safety-harbor.html"),
+        ("Smoked Fish Spread & Coastal Seafood guide", "smoked-fish-spread-safety-harbor.html"),
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+    ],
+    "sides": [("Signature plates in Safety Harbor", "best-food-safety-harbor.html")],
+    "desserts": [("Signature plates in Safety Harbor", "best-food-safety-harbor.html")],
+    "kid-s-meals": [("Signature plates in Safety Harbor", "best-food-safety-harbor.html")],
+    "seasonal-menu-11-to-7pm": [
+        ("Signature plates in Safety Harbor", "best-food-safety-harbor.html"),
+        ("Best Burgers in Safety Harbor guide", "best-burgers-safety-harbor.html"),
+    ],
+    "happy-hour-food": [
+        ("Wings, Flatbreads & Small Plates guide", "wings-and-small-plates-safety-harbor.html"),
+        ("Martini Monday, Taco Night & Happy Hour", "martini-monday-taco-night-safety-harbor.html"),
+    ],
+    "tacos": [
+        ("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html"),
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+    ],
+    "martini-monday": [
+        ("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html"),
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+    ],
+    "martinis": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+        ("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html"),
+    ],
+    "whistle-stop-cocktails": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+        ("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html"),
+    ],
+    "classic-cocktails": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+        ("Sunday Bloody Marys and mimosas", "sunday-bloody-marys-safety-harbor.html"),
+    ],
+    "shots": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+    ],
+    "happy-hour-cocktails": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+        ("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html"),
+    ],
+    "drinks": [
+        ("Sunday Bloody Marys and mimosas", "sunday-bloody-marys-safety-harbor.html"),
+        ("Martini Monday and taco night", "martini-monday-taco-night-safety-harbor.html"),
+    ],
+    "draft-beer": [
+        ("Local Craft Beer & 18 Cold Taps guide", "craft-beer-taps-safety-harbor.html"),
+    ],
+    "happy-hour-draft-beer": [
+        ("Local Craft Beer & 18 Cold Taps guide", "craft-beer-taps-safety-harbor.html"),
+    ],
+    "bottle-beer": [
+        ("Local Craft Beer & 18 Cold Taps guide", "craft-beer-taps-safety-harbor.html"),
+    ],
+    "red-wine": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+        ("Words and Wine Book Club", "words-and-wine-book-club-safety-harbor.html"),
+    ],
+    "white-wine": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+        ("Words and Wine Book Club", "words-and-wine-book-club-safety-harbor.html"),
+    ],
+    "happy-hour-wine": [
+        ("Handcrafted Cocktails & Patio Bar guide", "cocktails-and-patio-bar-safety-harbor.html"),
+    ],
+}
+
+SPOTLIGHT_CTA = {
+    "small-plates": ("Fried Green Tomatoes & Starters Guide", "fried-green-tomatoes-safety-harbor.html"),
+    "burgers": ("Safety Harbor Burgers Guide", "best-burgers-safety-harbor.html"),
+    "sandwiches": ("Fresh Gulf Grouper Guide", "fresh-gulf-grouper-safety-harbor.html"),
+    "large-plates": ("Fresh Gulf Grouper & Seafood Guide", "fresh-gulf-grouper-safety-harbor.html"),
+    "flatbreads": ("Wings, Flatbreads & Small Plates Guide", "wings-and-small-plates-safety-harbor.html"),
+    "draft-beer": ("Local Craft Beer & Taps Guide", "craft-beer-taps-safety-harbor.html"),
+    "happy-hour-draft-beer": ("Local Craft Beer & Taps Guide", "craft-beer-taps-safety-harbor.html"),
+    "bottle-beer": ("Local Craft Beer & Taps Guide", "craft-beer-taps-safety-harbor.html"),
+    "whistle-stop-cocktails": ("Cocktails & Hip Sips Guide", "cocktails-and-patio-bar-safety-harbor.html"),
+    "martinis": ("Cocktails & Whistle-tinis Guide", "cocktails-and-patio-bar-safety-harbor.html"),
+    "martini-monday": ("Cocktails & Martini Monday Guide", "cocktails-and-patio-bar-safety-harbor.html"),
+    "classic-cocktails": ("Cocktails & Patio Bar Guide", "cocktails-and-patio-bar-safety-harbor.html"),
+}
+
+CAT_INTROS = {
+    "small-plates": "Shareable scratch starters made to order on Main Street — from crispy WS Fried Green Tomatoes with feta and bacon to local Key West-style Smoked Fish Spread and Florida Real Corn Fritters. Tap any dish photo below to zoom in.",
+    "salads": "Freshly tossed entrée salads built for Florida patio lunches and dinners, with grilled chicken, blackened NY strip, seared sesame ahi tuna, and shrimp or salmon upgrades.",
+    "burgers": "Char-grilled Angus beef burgers and our house-made Black Bean Hemp Burger, each served with your choice of one side under the oaks at 915 Main Street.",
+    "sandwiches": "Main Street sandwiches served with your choice of one side — highlighted by our Fresh Gulf Grouper Sandwich (blackened, grilled, or fried), NY Strip Steak Sandwich, and Salmon BLT.",
+    "flatbreads": "Crisp oven-baked flatbreads layered with sliced strip steak and arugula, blackened Faroe Island salmon, roasted veggies, or uptown grilled chicken — easy to share over patio drinks.",
+    "large-plates": "Hearty coastal dinners and bowls including Fresh Gulf Grouper Dinner, locally brewed lager-battered Fish & Chips, Steak Frites, Faroe Island Salmon, and Harbor Fish or Shrimp Tacos.",
+    "draft-beer": "Pouring local Tampa Bay and Florida craft favorites — including Safety Harbor's own Crooked Thumb Brewery alongside Green Bench, 3 Daughters, Tampa Bay Brewing, and 7venth Sun — plus crisp domestic classics and build-your-own beer flights.",
+    "happy-hour-draft-beer": "Happy Hour draft specials served daily from 4 to 7 PM and extended from 4 PM to close every Tuesday and Wednesday on the Main Street patio.",
+    "bottle-beer": "Cold bottles, cans, Florida IPAs like Cigar City Jai Alai, hard cider, vodka seltzers, THC zero-proof seltzers, and crisp non-alcoholic brews including Heineken 0.0 and Athletic.",
+    "whistle-stop-cocktails": "Whistle Stop's signature Hip Sips poured fresh on Main Street — from our house-infused jalapeño Spicy Rita and Raven's Hot Peach Margarita to Cucumber Coolers and Bulleit Old Fashioneds.",
+    "martinis": "Handcrafted Whistle-tinis including our guest-favorite Key Lime Martini, Gin Situation, Georgia Peach, and house-made Espresso Martini.",
+    "martini-monday": "Twelve handcrafted martinis poured for $5 every Monday from 4 PM to close — Safety Harbor's favorite start to the week alongside $6 Taco Monday.",
+    "tacos": "Five $6 taco options every Monday starting at 4 PM on the patio — Chicken, Beef, Shrimp, Fish, or Black Bean — paired with $5 Margaritas and Cheladas.",
+    "red-wine": "Full-bodied California Cabernets, Santa Ynez red blends, coastal Pinot Noir, Spanish Rioja, and $4 Happy Hour house pours by the glass or bottle.",
+    "white-wine": "Crisp Pinot Grigio, Marlborough Sauvignon Blanc, Sonoma Coast Chardonnay, Provence-style dry rosé, and Prosecco splits suited for open-air Safety Harbor dining.",
 }
 
 
@@ -161,6 +279,9 @@ def schema(menu: dict, cat: dict, items: list, url: str, title: str, desc: str) 
         node = {"@type": "MenuItem", "name": item.get("name") or ""}
         if item.get("desc"):
             node["description"] = item["desc"]
+        img_path = item.get("fullImage") or item.get("image")
+        if img_path:
+            node["image"] = f"{BASE}/{img_path.lstrip('/')}"
         amount = price_number(item.get("price") or "")
         if amount:
             node["offers"] = {"@type": "Offer", "price": amount, "priceCurrency": "USD"}
@@ -239,19 +360,48 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
     title = f"{name} | Whistle Stop Grill & Bar, Safety Harbor"
     desc = description(menu["label"], name, items)
     rows = []
+    first_img = None
     for item in items:
+        thumb_html = ""
+        has_thumb_cls = ""
+        if item.get("image"):
+            full_img = item.get("fullImage") or item.get("image")
+            if not first_img:
+                first_img = full_img
+            has_thumb_cls = " menu-item--has-thumb"
+            thumb_html = (
+                f"<button type=\"button\" class=\"menu-item-thumb\" "
+                f"data-lightbox-src=\"{esc(full_img)}\" "
+                f"data-lightbox-title=\"{esc(item.get('name'))}\" "
+                f"data-lightbox-price=\"{esc(item.get('price') or '')}\" "
+                f"data-lightbox-desc=\"{esc(item.get('desc') or '')}\" "
+                f"aria-label=\"View photo of {esc(item.get('name'))}\">"
+                f"<img src=\"{esc(item.get('image'))}\" alt=\"{esc(item.get('name'))}\" "
+                f"width=\"240\" height=\"240\" loading=\"lazy\" decoding=\"async\" /></button>"
+            )
         detail = f"<p>{esc(item.get('desc'))}</p>" if item.get("desc") else ""
         price_val = f"<span class=\"price\">{esc(item.get('price'))}</span>" if item.get("price") else ""
         price_note = f"<span class=\"price-note\">{esc(item.get('priceNote'))}</span>" if item.get("priceNote") else ""
         price_html = f"<div class=\"menu-item-price-wrap\">{price_val}{price_note}</div>" if (price_val or price_note) else ""
         rows.append(
-            "<article class=\"menu-item visible\">"
+            f"<article class=\"menu-item visible{has_thumb_cls}\">"
+            f"{thumb_html}"
             "<div class=\"menu-item-body\">"
             f"<h3>{esc(item.get('name'))}</h3>{detail}"
             "</div>"
             f"<div class=\"menu-item-actions\">{price_html}</div>"
             "</article>"
         )
+    og_img_rel = first_img or ("assets/gallery/WSBar.webp" if menu["id"] == "bar" else "assets/gallery/WSFood.webp")
+    og_img_url = f"{BASE}/{og_img_rel.lstrip('/')}"
+    cat_intro = CAT_INTROS.get(cat["id"], "")
+    cat_intro_html = f"\n        <p class=\"lead\" style=\"margin-bottom:1.25rem;color:var(--text-muted);\">{esc(cat_intro)}</p>" if cat_intro else ""
+    spotlight_cta = SPOTLIGHT_CTA.get(cat["id"])
+    spotlight_btn_html = (
+        f"\n          <a href=\"{esc(spotlight_cta[1])}\" class=\"btn btn-outline\">{esc(spotlight_cta[0])}</a>"
+        if spotlight_cta
+        else ""
+    )
     cat_note_html = f"\n        <p class=\"menu-cat-note\">{esc(cat.get('note'))}</p>" if cat.get("note") else ""
     link_html = "\n".join(
         f"            <li><a href=\"{esc(href)}\">{esc(label)}</a></li>"
@@ -290,12 +440,14 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="{og_img_url}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{esc(title)}" />
   <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{og_img_url}" />
   <link rel="icon" href="assets/logo.webp" type="image/webp" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=45" />
+  <link rel="stylesheet" href="css/main.css?v=46" />
   <script type="application/ld+json">
   {ld}
   </script>
@@ -312,7 +464,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
         <h1>{esc(name)} at Whistle Stop Grill &amp; Bar</h1>
         <p class="lead">{esc(name)} from the {esc(menu['label'])} at Whistle Stop Grill &amp; Bar, 915 Main Street, Safety Harbor, Florida. Current list: {listed}</p>
         <div class="btn-group">
-          <a href="menu.html#{menu['id']}-{cat['id']}" class="btn btn-primary">See it on the full menu</a>
+          <a href="menu.html#{menu['id']}-{cat['id']}" class="btn btn-primary">See it on the full menu</a>{spotlight_btn_html}
           <a href="tel:+17277261956" class="btn btn-outline">Call {PHONE}</a>
           <a href="contact.html" class="btn btn-outline">Visit 915 Main Street</a>
         </div>
@@ -320,7 +472,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
     </section>
     <section class="section-cream">
       <div class="container">
-        <h2>Current {esc(name)}</h2>{cat_note_html}
+        <h2>Current {esc(name)}</h2>{cat_intro_html}{cat_note_html}
         <div class="menu-items">
           {''.join(rows)}
         </div>
@@ -349,6 +501,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
   <script src="js/site-apply.js?v=11"></script>
   <script src="js/includes.js" defer></script>
   <script src="js/main.js?v=11" defer></script>
+  <script src="js/menu-lightbox.js?v=1" defer></script>
 </body>
 </html>
 """

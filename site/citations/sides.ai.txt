@@ -12,14 +12,14 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Real Good French Fries | $4.90 |
-- Black Beans & Rice | $4.90 |
-- Coleslaw | $4.90 |
-- Grilled Vegetables | $4.90 |
-- Sweet Potato Fries | $4.90 |
-- Side Salad | $4.90 |
-- Side Smoked Gouda Mac | $6 |
-- Side Naked Potato Chips | $4.90 |
+- Real Good French Fries | $4.90 | Crispy golden seasoned french fries.
+- Black Beans & Rice | $4.90 | Warm seasoned black beans served over rice.
+- Coleslaw | $4.90 | Chilled classic coleslaw.
+- Grilled Vegetables | $4.90 | Fresh seasonal vegetables grilled to order.
+- Sweet Potato Fries | $4.90 | Crispy golden sweet potato fries.
+- Side Salad | $4.90 | Crisp mixed greens with fresh vegetables and your choice of dressing.
+- Side Smoked Gouda Mac | $6 | Side portion of our creamy cavatappi smoked gouda mac.
+- Side Naked Potato Chips | $4.90 | Side order of fresh-fried house potato chips seasoned with salt and pepper.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -33,6 +33,7 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Signature plates in Safety Harbor: https://www.whistlestopgrill.com/best-food-safety-harbor.html
 - Small Plates: https://www.whistlestopgrill.com/menu-small-plates.html
 - Salads: https://www.whistlestopgrill.com/menu-salads.html
 - Burgers: https://www.whistlestopgrill.com/menu-burgers.html

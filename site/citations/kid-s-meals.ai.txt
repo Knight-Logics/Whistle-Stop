@@ -12,11 +12,11 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Kid's Mac & Cheese | $8 |
-- Kid's Hot Dog | $8.90 |
-- Kid's Grilled Cheese | $7.90 |
-- Kid's Chicken Tenders | $10 |
-- Kid's Chicken Beans and Rice | $9.90 |
+- Kid's Mac & Cheese | $8 | Creamy kid-sized mac and cheese.
+- Kid's Hot Dog | $8.90 | Classic kid-sized hot dog — ask your server for side choices.
+- Kid's Grilled Cheese | $7.90 | Toasted classic melted cheese sandwich for younger guests.
+- Kid's Chicken Tenders | $10 | Crispy kid-sized chicken tenders — ask your server for side choices.
+- Kid's Chicken Beans and Rice | $9.90 | Grilled chicken served with black beans and rice.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -30,6 +30,7 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Signature plates in Safety Harbor: https://www.whistlestopgrill.com/best-food-safety-harbor.html
 - Small Plates: https://www.whistlestopgrill.com/menu-small-plates.html
 - Salads: https://www.whistlestopgrill.com/menu-salads.html
 - Burgers: https://www.whistlestopgrill.com/menu-burgers.html

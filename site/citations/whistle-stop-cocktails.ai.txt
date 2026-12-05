@@ -12,20 +12,20 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Natural Rita | $12 |
-- American Mule | $10 |
+- Natural Rita | $12 | Organic tequila, simple syrup, and fresh lime juice.
+- American Mule | $10 | Tito's vodka, ginger beer, and fresh lime juice.
 - Farmer's South | $9 |
 - Bees Knees | $10 |
-- Cucumber Cooler | $10 |
+- Cucumber Cooler | $10 | Organic cucumber vodka, simple syrup, fresh lime, and a splash of soda.
 - Wicked Tea | $9 |
-- Caribbean Punch | $9 |
-- Spicy Rita | $10 |
-- Toasted Coconut Mojito | $13 |
-- Raven's Hot Peach Margarita | $13 |
-- Bulleit Old Fashioned | $12 |
-- Dirty Grey Goose | $12 |
+- Caribbean Punch | $9 | Refreshing tropical island-style patio punch — Whistle Stop Hip Sip.
+- Spicy Rita | $10 | House-infused jalapeño tequila, blood orange liqueur, lime juice, and a salted rim.
+- Toasted Coconut Mojito | $13 | Coconut rum, cream of coconut, lime juice, and fresh mint.
+- Raven's Hot Peach Margarita | $13 | Casamigos, hot honey peach puree, triple sec, lime juice, and a Tajín rim.
+- Bulleit Old Fashioned | $12 | Bulleit bourbon, bitters, simple syrup, black cherry, and orange peel.
+- Dirty Grey Goose | $12 | Chilled Grey Goose vodka dirty martini with olive brine and olives.
 - Jameson Crush | $12 |
-- Skrewball Old Fashioned | $12 |
+- Skrewball Old Fashioned | $12 | Whistle Stop twist on an Old Fashioned crafted with Skrewball peanut butter whiskey.
 Related-Pages:
 - Home: https://www.whistlestopgrill.com/index.html
 - Full menu: https://www.whistlestopgrill.com/menu.html
@@ -39,6 +39,8 @@ Related-Pages:
 - Our story: https://www.whistlestopgrill.com/about.html
 - Private events: https://www.whistlestopgrill.com/private-events.html
 - Near Clearwater, Dunedin, and Oldsmar: https://www.whistlestopgrill.com/restaurants-near-clearwater-dunedin-oldsmar.html
+- Handcrafted Cocktails & Patio Bar guide: https://www.whistlestopgrill.com/cocktails-and-patio-bar-safety-harbor.html
+- Martini Monday and taco night: https://www.whistlestopgrill.com/martini-monday-taco-night-safety-harbor.html
 - Martinis: https://www.whistlestopgrill.com/menu-martinis.html
 - Classic Cocktails: https://www.whistlestopgrill.com/menu-classic-cocktails.html
 - Shots: https://www.whistlestopgrill.com/menu-shots.html
