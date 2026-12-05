@@ -5856,3 +5856,55 @@ html.ws-js [data-ws-enter].is-visible {
     height: 230px;
   }
 }
+
+/* Compact multi-column footer link directory on /menu-*.html category pages */
+.section-compact {
+  padding: 2.5rem 0;
+}
+.cat-more-links {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem 1.5rem;
+}
+.cat-more-links li {
+  margin: 0;
+  padding: 0.2rem 0;
+}
+.cat-more-links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.94rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.cat-more-links a::before {
+  content: "\203A";
+  color: rgba(198, 241, 53, 0.65);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.cat-more-links a:hover {
+  text-decoration: underline;
+}
+.cat-citations-note {
+  margin: 1.35rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+@media (max-width: 960px) {
+  .cat-more-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .cat-more-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.9rem;
+  }
+}

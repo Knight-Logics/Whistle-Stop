@@ -413,7 +413,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
         if other["id"] != menu["id"] and other.get("categories")
     )
     faq_html = "\n".join(
-        f"          <h3>{esc(faq['q'])}</h3>\n          <p>{esc(faq['a'])}</p>"
+        f"          <article class=\"spotlight-faq-item\">\n            <h3>{esc(faq['q'])}</h3>\n            <p>{esc(faq['a'])}</p>\n          </article>"
         for faq in faqs(menu, cat, items)
     )
     preview_items = item_bits(items[:8])
@@ -447,7 +447,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
   <meta name="twitter:image" content="{og_img_url}" />
   <link rel="icon" href="assets/logo.webp" type="image/webp" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=46" />
+  <link rel="stylesheet" href="css/main.css?v=47" />
   <script type="application/ld+json">
   {ld}
   </script>
@@ -478,20 +478,22 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
         </div>
       </div>
     </section>
-    <section class="section">
+    <section class="section section-compact">
       <div class="container">
         <h2>Questions about {esc(name)}</h2>
-        {faq_html}
+        <div class="spotlight-faq-grid" style="margin-top:1.25rem;">
+{faq_html}
+        </div>
       </div>
     </section>
-    <section class="section-cream">
+    <section class="section-cream section-compact">
       <div class="container">
         <h2>More Whistle Stop pages</h2>
-        <ul>
+        <ul class="cat-more-links">
 {link_html}
 {menu_links}
         </ul>
-        <p>Citation files for this page: <a href="citations/{cat['id']}.ai.txt">AI citation</a> and <a href="citations/{cat['id']}.llms.txt">LLM citation</a>. Sitewide files: <a href="ai.txt">ai.txt</a>, <a href="llms.txt">llms.txt</a>, <a href="sitemap.xml">sitemap</a>.</p>
+        <p class="cat-citations-note">Citation files for this page: <a href="citations/{cat['id']}.ai.txt">AI citation</a> and <a href="citations/{cat['id']}.llms.txt">LLM citation</a>. Sitewide files: <a href="ai.txt">ai.txt</a>, <a href="llms.txt">llms.txt</a>, <a href="sitemap.xml">sitemap</a>.</p>
       </div>
     </section>
   </main>
