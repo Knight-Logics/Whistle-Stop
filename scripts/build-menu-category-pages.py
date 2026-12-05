@@ -403,6 +403,8 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
         else ""
     )
     cat_note_html = f"\n        <p class=\"menu-cat-note\">{esc(cat.get('note'))}</p>" if cat.get("note") else ""
+    is_compact = len(items) >= 6 and not any(it.get("desc") or it.get("image") for it in items)
+    items_grid_cls = "menu-items menu-items--cols menu-items--compact-cols" if is_compact else "menu-items menu-items--cols"
     link_html = "\n".join(
         f"            <li><a href=\"{esc(href)}\">{esc(label)}</a></li>"
         for label, href in related_links(cat["id"], siblings)
@@ -447,7 +449,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
   <meta name="twitter:image" content="{og_img_url}" />
   <link rel="icon" href="assets/logo.webp" type="image/webp" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=47" />
+  <link rel="stylesheet" href="css/main.css?v=48" />
   <script type="application/ld+json">
   {ld}
   </script>
@@ -470,10 +472,10 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
         </div>
       </div>
     </section>
-    <section class="section-cream">
+    <section class="section-cream section-compact">
       <div class="container">
         <h2>Current {esc(name)}</h2>{cat_intro_html}{cat_note_html}
-        <div class="menu-items">
+        <div class="{items_grid_cls}">
           {''.join(rows)}
         </div>
       </div>
