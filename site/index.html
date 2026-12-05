@@ -22,13 +22,13 @@
       opacity: 1;
       transform: none;
     }
-    /* Option #8 (Three Scenes) winning hero — integrated into production homepage */
+    /* Option #8 (Three Scenes) hero — unobstructed right-hand photography + below-hero Spotlight Strip */
     .hero-scenes {
       position: relative;
       display: flex;
       align-items: center;
-      min-height: calc(100svh - var(--header-h, 74px));
-      padding: calc(var(--header-h, 74px) + 2rem) 0 12.75rem;
+      min-height: clamp(560px, 78svh, 740px);
+      padding: calc(var(--header-h, 74px) + 2.25rem) 0 6.75rem;
       overflow: hidden;
       background: #101510;
       color: #f7f3ea;
@@ -36,35 +36,46 @@
     .hero-scenes .slides-bg { position: absolute; inset: 0; z-index: 0; }
     .hero-scenes .slides-bg img {
       position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
-      object-fit: cover; object-position: 46% 48%;
+      object-fit: cover; object-position: 62% 44%;
       opacity: 0; transition: opacity .7s ease;
     }
     .hero-scenes[data-on="0"] .slides-bg img:nth-child(1),
     .hero-scenes[data-on="1"] .slides-bg img:nth-child(2),
     .hero-scenes[data-on="2"] .slides-bg img:nth-child(3) { opacity: 1; }
-    .hero-scenes .slides-bg img:nth-child(2) { object-fit: cover; object-position: center top; }
+    .hero-scenes .slides-bg img:nth-child(2) { object-fit: cover; object-position: 64% top; }
+    .hero-scenes .slides-bg img:nth-child(3) { object-fit: cover; object-position: 60% 16%; }
     @media (max-width: 767px) {
+      .hero-scenes .slides-bg img:nth-child(1) { object-position: 54% 40%; }
       .hero-scenes .slides-bg img:nth-child(2) { object-position: 72% top; }
+      .hero-scenes .slides-bg img:nth-child(3) { object-position: center 16%; }
     }
-    .hero-scenes .slides-bg img:nth-child(3) { object-fit: cover; object-position: center 22%; }
     .hero-scenes .scene-veil {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(90deg, rgba(6, 8, 6, .86) 0%, rgba(6, 8, 6, .58) 48%, rgba(6, 8, 6, .28) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(6, 8, 6, .86) 0%,
+        rgba(6, 8, 6, .66) 32%,
+        rgba(6, 8, 6, .20) 52%,
+        rgba(6, 8, 6, .04) 74%,
+        rgba(6, 8, 6, .08) 100%
+      );
     }
     .hero-scenes .scene-frame {
       position: relative; z-index: 2;
-      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(290px, .88fr);
-      gap: 28px; align-items: center;
-      width: min(1180px, calc(100% - 2rem)); margin-inline: auto;
+      display: flex; align-items: center; justify-content: flex-start;
+      width: min(1220px, calc(100% - 2.5rem)); margin-inline: auto;
+    }
+    .hero-scenes .scene-copy {
+      max-width: min(510px, 45%);
     }
     .hero-scenes .hero-name {
       margin: 8px 0 0;
       font-family: "Bebas Neue", sans-serif; font-weight: 400;
-      font-size: clamp(2.9rem, 5.4vw, 4.7rem); line-height: .92; color: #f7f3ea;
+      font-size: clamp(2.85rem, 4.9vw, 4.55rem); line-height: .92; color: #f7f3ea;
     }
     .hero-scenes .hero-name .hero-sub {
       display: block; margin-top: 8px;
-      font-size: clamp(1.1rem, 2vw, 1.55rem); line-height: 1.15; letter-spacing: .04em; color: #f3d285;
+      font-size: clamp(1.05rem, 1.8vw, 1.48rem); line-height: 1.15; letter-spacing: .04em; color: #f3d285;
     }
     .hero-scenes h1.scene-bar {
       display: inline-block;
@@ -77,92 +88,163 @@
       color: #14180c;
       font-family: "Bebas Neue", sans-serif;
       font-weight: 400;
-      font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+      font-size: clamp(1.05rem, 1.6vw, 1.32rem);
       line-height: 1;
       letter-spacing: .03em;
     }
     .hero-scenes h1.scene-bar[hidden] { display: none !important; }
     .hero-scenes .scene-lead {
-      margin: 10px 0 0; max-width: 44ch; font-size: 1.08rem; color: rgba(247, 243, 234, .92);
+      margin: 10px 0 0; max-width: 42ch; font-size: 1.04rem; line-height: 1.45; color: rgba(247, 243, 234, .93);
     }
-    .hero-scenes .scene-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .hero-scenes .spin-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .hero-scenes .spin { width: 100%; height: 276px; perspective: 1100px; }
-    .hero-scenes .spin-ring { position: relative; height: 100%; transform-style: preserve-3d; }
-    .hero-scenes .sc-card {
-      position: absolute; top: 8px; left: 50%; width: 190px; height: 256px; margin-left: -95px;
-      border-radius: 18px; overflow: hidden; background: #141414;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
-      transition: transform .7s cubic-bezier(.2, .7, .2, 1);
-    }
-    .hero-scenes .sc-card[data-slot="center"] { transform: translateZ(36px) scale(1); z-index: 3; }
-    .hero-scenes .sc-card[data-slot="left"] { transform: translateX(-112px) translateZ(-56px) rotateY(34deg) scale(.85); z-index: 2; }
-    .hero-scenes .sc-card[data-slot="right"] { transform: translateX(112px) translateZ(-56px) rotateY(-34deg) scale(.85); z-index: 1; }
-    .hero-scenes .sc-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-scenes .sc-card figcaption {
-      position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
-      padding: 40px 12px 12px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, .86));
-      color: #fff; font-weight: 700; font-size: 14px;
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-    }
-    .hero-scenes .sc-card figcaption .sc-price { color: #c6f135; font-weight: 800; white-space: nowrap; }
-    .hero-scenes .sc-card:not([data-slot="center"]) figcaption,
-    .hero-scenes .sc-card:not([data-slot="center"]) h3,
-    .hero-scenes .sc-card:not([data-slot="center"]) p { opacity: 0; }
-    .hero-scenes .sc-card.pour {
-      background: rgba(8, 10, 8, .72); color: #f7f3ea;
-      border: 1px solid rgba(255, 255, 255, .2); padding: 16px;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      backdrop-filter: blur(8px);
-    }
-    .hero-scenes .sc-card.pour h3 { margin: 0 0 6px; font-family: Calistoga, Georgia, serif; font-size: 24px; color: #f3d285; }
-    .hero-scenes .sc-card.pour p { margin: 0; font-size: 14px; line-height: 1.38; color: rgba(247, 243, 234, .92); }
-    .hero-scenes .plate-order-bar {
-      width: min(360px, 100%);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 16px; border-radius: 16px;
-      background: rgba(8, 10, 8, .76); border: 1px solid rgba(198, 241, 53, .45);
-      backdrop-filter: blur(10px);
-    }
-    .hero-scenes .plate-order-meta strong { display: block; font-size: 15px; color: #fff; line-height: 1.2; }
-    .hero-scenes .plate-order-meta span { font-size: 14px; font-weight: 800; color: #c6f135; }
-    .hero-scenes .cta-card {
-      max-width: 420px; margin-inline: auto; padding: 22px 20px;
-      background: rgba(8, 10, 8, .74); border: 1px solid rgba(255, 255, 255, .2);
-      border-radius: 20px; backdrop-filter: blur(10px);
-    }
-    .hero-scenes .cta-card p { margin: 0; color: #f7f3ea; }
-    .hero-scenes .hero-gift {
-      position: absolute; z-index: 4; left: 50%; bottom: 118px; transform: translateX(-50%);
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      width: min(680px, calc(100% - 2rem));
-      margin: 0; padding: 10px 10px 10px 18px; border-radius: 999px;
-      background: rgba(8, 10, 8, .78); border: 1px solid rgba(198, 241, 53, .45);
-      backdrop-filter: blur(10px);
-    }
-    .hero-scenes .hero-gift p { margin: 0; color: #f7f3ea; font-size: 1rem; line-height: 1.3; }
-    .hero-scenes .hero-gift strong {
-      color: #c6f135; letter-spacing: .08em; text-transform: uppercase; font-size: .76rem; margin-right: .4rem;
-    }
+    .hero-scenes .scene-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .hero-scenes .scene-dots {
-      position: absolute; z-index: 4; left: 0; right: 0; bottom: 64px;
-      display: flex; justify-content: center; gap: 8px;
+      position: absolute; z-index: 4;
+      left: max(1.25rem, calc((100% - 1220px) / 2));
+      bottom: 62px;
+      display: flex; align-items: center; gap: 8px;
     }
     .hero-scenes .scene-dots button {
-      border: 0; cursor: pointer; color: #fff;
-      background: rgba(255, 255, 255, .18);
+      border: 1px solid rgba(255, 255, 255, .22); cursor: pointer; color: #fff;
+      background: rgba(8, 10, 8, .58); backdrop-filter: blur(8px);
       font: 700 12px/1 "Source Sans 3", sans-serif; letter-spacing: .08em; text-transform: uppercase;
       padding: 9px 14px; border-radius: 999px;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
     }
-    .hero-scenes .scene-dots button[aria-pressed="true"] { background: #c6f135; color: #14180c; }
-    @media (max-width: 860px) {
-      .hero-scenes .scene-frame { grid-template-columns: 1fr; padding-bottom: 24px; }
-      .hero-scenes .hero-gift { bottom: 112px; border-radius: 18px; flex-wrap: wrap; justify-content: center; text-align: center; padding: 12px 14px; }
-      .hero-scenes .sc-card { width: 160px; height: 218px; margin-left: -80px; }
-      .hero-scenes .sc-card[data-slot="left"] { transform: translateX(-82px) translateZ(-40px) rotateY(30deg) scale(.82); }
-      .hero-scenes .sc-card[data-slot="right"] { transform: translateX(82px) translateZ(-40px) rotateY(-30deg) scale(.82); }
-      .hero-scenes .spin { height: 236px; }
+    .hero-scenes .scene-dots button[aria-pressed="true"] {
+      background: #c6f135; color: #14180c; border-color: #c6f135;
+    }
+
+    /* Below-hero Spotlight Strip — keeps all featured dish/drink, live music, and gift card CTAs on the landing page with zero photo overlap */
+    .hero-spotlight-strip {
+      background: #121512;
+      color: #f7f3ea;
+      padding: 2.25rem 0 2.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .92fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .spot-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      padding: 20px;
+      border-radius: 20px;
+      background: #191d19;
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+      transition: border-color .3s ease, box-shadow .3s ease;
+    }
+    .spot-card.is-highlighted {
+      border-color: rgba(198, 241, 53, .52);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .38), 0 0 0 1px rgba(198, 241, 53, .16);
+    }
+    .spot-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .spot-eyebrow {
+      margin: 0;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: #c6f135;
+    }
+    .spot-card h2 {
+      margin: 4px 0 0;
+      font-family: "Bebas Neue", sans-serif; font-weight: 400;
+      font-size: 1.75rem; line-height: 1.05; letter-spacing: .03em; color: #f7f3ea;
+    }
+    .spot-card p {
+      margin: 0; font-size: 0.96rem; line-height: 1.48; color: rgba(247, 243, 234, .86);
+    }
+    .spot-spin-tabs {
+      display: inline-flex; gap: 6px; padding: 4px;
+      border-radius: 999px; background: rgba(255, 255, 255, .07);
+    }
+    .spot-spin-tabs button {
+      border: 0; cursor: pointer; border-radius: 999px;
+      padding: 6px 12px; background: transparent; color: rgba(247, 243, 234, .82);
+      font: 700 12px/1 "Source Sans 3", sans-serif; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .spot-spin-tabs button[aria-pressed="true"] {
+      background: #c6f135; color: #14180c;
+    }
+    .hero-spotlight-strip .spin-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .hero-spotlight-strip .spin-wrap[hidden] { display: none !important; }
+    .hero-spotlight-strip .spin { width: 100%; height: 224px; perspective: 1100px; }
+    .hero-spotlight-strip .spin-ring { position: relative; height: 100%; transform-style: preserve-3d; }
+    .hero-spotlight-strip .sc-card {
+      position: absolute; top: 4px; left: 50%; width: 162px; height: 214px; margin-left: -81px;
+      border-radius: 16px; overflow: hidden; background: #141414;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .5);
+      transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+    }
+    .hero-spotlight-strip .sc-card[data-slot="center"] { transform: translateZ(36px) scale(1); z-index: 3; }
+    .hero-spotlight-strip .sc-card[data-slot="left"] { transform: translateX(-96px) translateZ(-52px) rotateY(32deg) scale(.84); z-index: 2; }
+    .hero-spotlight-strip .sc-card[data-slot="right"] { transform: translateX(96px) translateZ(-52px) rotateY(-32deg) scale(.84); z-index: 1; }
+    .hero-spotlight-strip .sc-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-spotlight-strip .sc-card figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+      padding: 36px 10px 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .88));
+      color: #fff; font-weight: 700; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+    }
+    .hero-spotlight-strip .sc-card figcaption .sc-price { color: #c6f135; font-weight: 800; white-space: nowrap; }
+    .hero-spotlight-strip .sc-card:not([data-slot="center"]) figcaption { opacity: 0; }
+    .hero-spotlight-strip .plate-order-bar {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 14px;
+      background: rgba(8, 10, 8, .72); border: 1px solid rgba(198, 241, 53, .36);
+    }
+    .hero-spotlight-strip .plate-order-meta strong { display: block; font-size: 14px; color: #fff; line-height: 1.2; }
+    .hero-spotlight-strip .plate-order-meta span { font-size: 13px; font-weight: 800; color: #c6f135; }
+    .spot-card .scene-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .spot-music-list {
+      list-style: none; margin: 0; padding: 0; display: grid; gap: 7px;
+      font-size: 0.92rem; color: rgba(247, 243, 234, .9);
+    }
+    .spot-music-list li {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+    .spot-music-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .spot-music-list strong { color: #f3d285; font-weight: 700; }
+    .spot-gift-visual {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(8, 10, 8, .64); border: 1px solid rgba(198, 241, 53, .26);
+    }
+    .spot-gift-visual img {
+      width: 96px; height: auto; border-radius: 8px; flex-shrink: 0;
+      transform: rotate(-3deg);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .55), 0 0 0 1px rgba(198, 241, 53, .35);
+      display: block;
+    }
+    .spot-gift-visual p { font-size: 0.9rem; line-height: 1.38; }
+
+    @media (max-width: 1060px) {
+      .hero-scenes .scene-copy { max-width: min(460px, 50%); }
+      .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spot-card--gift { grid-column: 1 / -1; }
+    }
+    @media (max-width: 820px) {
+      .hero-scenes {
+        min-height: 540px;
+        padding: calc(var(--header-h, 74px) + 1.5rem) 0 6.5rem;
+      }
+      .hero-scenes .scene-veil {
+        background: linear-gradient(180deg, rgba(6, 8, 6, .42) 0%, rgba(6, 8, 6, .66) 52%, rgba(6, 8, 6, .88) 100%);
+      }
+      .hero-scenes .scene-frame { width: min(1180px, calc(100% - 1.5rem)); }
+      .hero-scenes .scene-copy { max-width: 100%; }
+      .hero-scenes .scene-dots { left: 0; right: 0; justify-content: center; bottom: 58px; }
+      .spotlight-grid { grid-template-columns: 1fr; }
+      .spot-card--gift { grid-column: auto; }
+      .hero-spotlight-strip .sc-card { width: 150px; height: 200px; margin-left: -75px; }
+      .hero-spotlight-strip .sc-card[data-slot="left"] { transform: translateX(-82px) translateZ(-40px) rotateY(30deg) scale(.82); }
+      .hero-spotlight-strip .sc-card[data-slot="right"] { transform: translateX(82px) translateZ(-40px) rotateY(-30deg) scale(.82); }
+      .hero-spotlight-strip .spin { height: 212px; }
     }
     /* Immediate #8-style live Toast menu directly below the hero */
     .home-menu-sec { padding: 3.5rem 0 4rem; background: #f6efe4; color: #2c2019; }
@@ -497,81 +579,6 @@
           </div>
           <div class="today-strip" id="today-strip" hidden aria-live="polite" style="margin-top:16px;"></div>
         </div>
-
-        <div class="scene-panels">
-          <div class="panel" data-for="0">
-            <div class="spin-wrap">
-              <div class="spin" data-spin-kind="plates" aria-label="Featured dishes from the kitchen">
-                <div class="spin-ring">
-                  <figure class="sc-card" data-slot="center" data-dish="Ahi Tuna" data-price="$18">
-                    <img src="assets/gallery/from-facebook/food/seared-tuna-plate.webp" alt="Seared ahi tuna plate with greens and house sauce" width="520" height="520" decoding="async" />
-                    <figcaption><span>Ahi Tuna</span><span class="sc-price">$18</span></figcaption>
-                  </figure>
-                  <figure class="sc-card" data-slot="right" data-dish="Florida Club Wrap" data-price="$16">
-                    <img src="assets/gallery/WSFood4.webp" alt="Grilled chicken wrap served with seasoned fries at Whistle Stop" width="1000" height="1000" loading="lazy" decoding="async" />
-                    <figcaption><span>Florida Club Wrap</span><span class="sc-price">$16</span></figcaption>
-                  </figure>
-                  <figure class="sc-card" data-slot="left" data-dish="Taco Monday (Chicken, Beef, Fish or Shrimp)" data-price="$6">
-                    <img src="assets/gallery/from-facebook/food/two-tacos-in-metal-trays.webp" alt="Two soft tacos with lime in metal trays" width="520" height="520" loading="lazy" decoding="async" />
-                    <figcaption><span>Taco Monday</span><span class="sc-price">$6</span></figcaption>
-                  </figure>
-                </div>
-              </div>
-              <div class="plate-order-bar" id="hero-plate-cta">
-                <div class="plate-order-meta">
-                  <strong id="hero-plate-name">Ahi Tuna</strong>
-                  <span id="hero-plate-price">$18</span>
-                </div>
-                <a href="order.html" class="btn btn-primary" style="padding:10px 18px;white-space:nowrap;">Order Now</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" data-for="1" hidden>
-            <div class="cta-card">
-              <p>Live local artists Friday &amp; Saturday (6:30&ndash;9:30 PM), Open Mic Tuesday, Cornhole Wednesday from 6 PM, plus Guitar Guild &amp; Ukulele jams.</p>
-              <div class="scene-actions">
-                <a class="btn btn-primary" href="events.html">See the Calendar</a>
-                <a class="btn btn-outline" href="tel:+17277261956">(727) 726-1956</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" data-for="2" hidden>
-            <div class="spin-wrap">
-              <div class="spin" data-spin-kind="pours" aria-label="Featured drinks and bar specials">
-                <div class="spin-ring">
-                  <figure class="sc-card" data-slot="center" data-dish="Martini Monday (12 House Martinis)" data-price="$5 Mon">
-                    <img src="assets/gallery/from-facebook/drinks/cucumber-martini.webp" alt="Chilled cucumber martini at Whistle Stop bar" width="520" height="520" loading="lazy" decoding="async" />
-                    <figcaption><span>Martini Monday</span><span class="sc-price">$5</span></figcaption>
-                  </figure>
-                  <figure class="sc-card" data-slot="right" data-dish="Craft Patio Cocktails" data-price="$9&ndash;$12">
-                    <img src="assets/gallery/from-facebook/drinks/orange-martini.webp" alt="Chilled handcrafted citrus cocktail at the Whistle Stop bar" width="520" height="520" loading="lazy" decoding="async" />
-                    <figcaption><span>Patio Cocktails</span><span class="sc-price">$9&ndash;$12</span></figcaption>
-                  </figure>
-                  <figure class="sc-card" data-slot="left" data-dish="Happy Hour Daily 4-7 PM (18 Taps)" data-price="$3 Wells / $5+ Drafts">
-                    <img src="assets/gallery/from-facebook/drinks/yellow-martini-on-the-bar.webp" alt="Chilled golden cocktail on the Whistle Stop bar in Safety Harbor" width="520" height="520" loading="lazy" decoding="async" />
-                    <figcaption><span>Happy Hour 4&ndash;7</span><span class="sc-price">$3&ndash;$5</span></figcaption>
-                  </figure>
-                </div>
-              </div>
-              <div class="plate-order-bar" id="hero-pour-cta">
-                <div class="plate-order-meta">
-                  <strong id="hero-pour-name">Martini Monday (12 House Martinis)</strong>
-                  <span id="hero-pour-price">$5 Mon</span>
-                </div>
-                <a href="menu.html#bar" class="btn btn-primary" style="padding:10px 16px;white-space:nowrap;">Drink Menu</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-gift">
-        <div class="hero-gift-brand">
-          <img src="assets/giftcards/ws-gift-card-thumb.webp" alt="Whistle Stop Grill and Bar gift card" width="240" height="158" class="hero-gift-thumb" decoding="async" />
-          <p><strong>Gift cards</strong> Give dinner on Main Street.</p>
-        </div>
-        <a class="btn btn-primary" href="gift-cards.html">Buy a gift card</a>
       </div>
       <div class="scene-dots">
         <button type="button" data-dot="0" aria-pressed="true">Food</button>
@@ -601,6 +608,111 @@
         </div>
       </div>
     </div>
+
+    <section class="hero-spotlight-strip" id="hero-spotlight" aria-label="Featured dishes, drinks, live music, and gift cards">
+      <div class="container">
+        <div class="spotlight-grid">
+          <article class="spot-card is-highlighted" data-spot-scene="0,2">
+            <div class="spot-card-head">
+              <div>
+                <p class="spot-eyebrow">From the Kitchen &amp; Bar</p>
+                <h2>Featured Plates &amp; Pours</h2>
+              </div>
+              <div class="spot-spin-tabs" role="group" aria-label="Switch featured plates or drinks">
+                <button type="button" data-spot-deck="plates" aria-pressed="true">Plates</button>
+                <button type="button" data-spot-deck="pours" aria-pressed="false">Drinks</button>
+              </div>
+            </div>
+
+            <div class="spin-wrap" data-deck-panel="plates">
+              <div class="spin" data-spin-kind="plates" aria-label="Featured dishes from the kitchen">
+                <div class="spin-ring">
+                  <figure class="sc-card" data-slot="center" data-dish="Ahi Tuna Plate" data-price="$18">
+                    <img src="assets/gallery/from-facebook/food/seared-tuna-plate.webp" alt="Seared ahi tuna plate with greens and house sauce" width="520" height="520" decoding="async" />
+                    <figcaption><span>Ahi Tuna</span><span class="sc-price">$18</span></figcaption>
+                  </figure>
+                  <figure class="sc-card" data-slot="right" data-dish="Florida Club Wrap" data-price="$17">
+                    <img src="assets/gallery/WSFood4.webp" alt="Florida Club Wrap served with seasoned fries at Whistle Stop" width="1000" height="1000" loading="lazy" decoding="async" />
+                    <figcaption><span>Florida Club Wrap</span><span class="sc-price">$17</span></figcaption>
+                  </figure>
+                  <figure class="sc-card" data-slot="left" data-dish="Taco Monday (Chicken, Beef, Fish or Shrimp)" data-price="$6">
+                    <img src="assets/gallery/from-facebook/food/two-tacos-in-metal-trays.webp" alt="Two soft tacos with lime in metal trays" width="520" height="520" loading="lazy" decoding="async" />
+                    <figcaption><span>Taco Monday</span><span class="sc-price">$6</span></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="plate-order-bar" id="hero-plate-cta">
+                <div class="plate-order-meta">
+                  <strong id="hero-plate-name">Ahi Tuna Plate</strong>
+                  <span id="hero-plate-price">$18</span>
+                </div>
+                <a href="order.html" class="btn btn-primary" style="padding:10px 18px;white-space:nowrap;">Order Now</a>
+              </div>
+            </div>
+
+            <div class="spin-wrap" data-deck-panel="pours" hidden>
+              <div class="spin" data-spin-kind="pours" aria-label="Featured drinks and bar specials">
+                <div class="spin-ring">
+                  <figure class="sc-card" data-slot="center" data-dish="Martini Monday (12 House Martinis)" data-price="$5 Mon">
+                    <img src="assets/gallery/from-facebook/drinks/cucumber-martini.webp" alt="Chilled cucumber martini at Whistle Stop bar" width="520" height="520" loading="lazy" decoding="async" />
+                    <figcaption><span>Martini Monday</span><span class="sc-price">$5</span></figcaption>
+                  </figure>
+                  <figure class="sc-card" data-slot="right" data-dish="Craft Patio Cocktails" data-price="$9&ndash;$13">
+                    <img src="assets/gallery/from-facebook/drinks/orange-martini.webp" alt="Chilled handcrafted citrus cocktail at the Whistle Stop bar" width="520" height="520" loading="lazy" decoding="async" />
+                    <figcaption><span>Patio Cocktails</span><span class="sc-price">$9&ndash;$13</span></figcaption>
+                  </figure>
+                  <figure class="sc-card" data-slot="left" data-dish="Happy Hour Daily 4-7 PM (18 Taps)" data-price="$3 Wells / $4+ Drafts">
+                    <img src="assets/gallery/from-facebook/drinks/yellow-martini-on-the-bar.webp" alt="Chilled golden cocktail on the Whistle Stop bar in Safety Harbor" width="520" height="520" loading="lazy" decoding="async" />
+                    <figcaption><span>Happy Hour 4&ndash;7</span><span class="sc-price">$3&ndash;$5</span></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="plate-order-bar" id="hero-pour-cta">
+                <div class="plate-order-meta">
+                  <strong id="hero-pour-name">Martini Monday (12 House Martinis)</strong>
+                  <span id="hero-pour-price">$5 Mon</span>
+                </div>
+                <a href="menu.html#bar" class="btn btn-primary" style="padding:10px 16px;white-space:nowrap;">Drink Menu</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="spot-card" data-spot-scene="1">
+            <div>
+              <p class="spot-eyebrow">Live on Main Street</p>
+              <h2>Patio Music &amp; Weekly Nights</h2>
+              <p style="margin-top:8px;">Live local artists Friday &amp; Saturday (6:30&ndash;9:30 PM), Open Mic Tuesday, Cornhole Wednesday from 6 PM, plus Guitar Guild &amp; Ukulele jams.</p>
+            </div>
+            <ul class="spot-music-list">
+              <li><span><strong>Fri &amp; Sat</strong> Live Patio Music</span><span>6:30&ndash;9:30 PM</span></li>
+              <li><span><strong>Tuesday</strong> Open Mic Night</span><span>6:30&ndash;9:30 PM</span></li>
+              <li><span><strong>Wednesday</strong> Cornhole + Extended HH</span><span>6:00 PM</span></li>
+              <li><span><strong>Monday</strong> $5 Martinis &amp; $6 Tacos</span><span>4:00 PM&ndash;Close</span></li>
+            </ul>
+            <div class="scene-actions">
+              <a class="btn btn-primary" href="events.html">See the Calendar</a>
+              <a class="btn btn-outline" href="tel:+17277261956">(727) 726-1956</a>
+            </div>
+          </article>
+
+          <article class="spot-card spot-card--gift">
+            <div>
+              <p class="spot-eyebrow">Whistle Stop Gift Cards</p>
+              <h2>Give Dinner on Main Street</h2>
+              <p style="margin-top:8px;">Treat friends, family, or coworkers to Gulf grouper, burgers, 18 taps, and live music under the oaks.</p>
+            </div>
+            <div class="spot-gift-visual">
+              <img src="assets/giftcards/ws-gift-card-thumb.webp" alt="Whistle Stop Grill and Bar gift card" width="240" height="158" decoding="async" />
+              <p>Send an instant digital eGift card via Toast, or let us mail a real plastic card from 915 Main St.</p>
+            </div>
+            <div class="scene-actions">
+              <a class="btn btn-primary" href="gift-cards.html">Buy a Gift Card</a>
+              <a class="btn btn-outline" href="happy-hour.html">Happy Hour</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="home-menu-sec" id="menu" aria-label="Whistle Stop Menu">
       <div class="container">
@@ -800,9 +912,21 @@
     (function () {
       var root = document.querySelector("[data-scenes]");
       if (!root) return;
+      var spotlight = document.getElementById("hero-spotlight");
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var index = 0, count = 3, timer = 0, paused = false;
+      var index = 0, count = 3, timer = 0, paused = false, userPinnedDeck = false;
       var pauseBtn = root.querySelector("[data-pause]");
+
+      function setDeck(kind) {
+        if (!spotlight) return;
+        spotlight.querySelectorAll("[data-deck-panel]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-deck-panel") !== kind;
+        });
+        spotlight.querySelectorAll("[data-spot-deck]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-spot-deck") === kind));
+        });
+      }
+
       function show(next) {
         index = (next + count) % count;
         root.setAttribute("data-on", String(index));
@@ -812,6 +936,16 @@
         root.querySelectorAll("[data-dot]").forEach(function (b) {
           b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-dot")) === index));
         });
+        if (spotlight) {
+          spotlight.querySelectorAll("[data-spot-scene]").forEach(function (card) {
+            var scenes = (card.getAttribute("data-spot-scene") || "").split(",");
+            card.classList.toggle("is-highlighted", scenes.indexOf(String(index)) !== -1);
+          });
+          if (!userPinnedDeck) {
+            if (index === 0) setDeck("plates");
+            else if (index === 2) setDeck("pours");
+          }
+        }
       }
       function startScenes() {
         clearInterval(timer);
@@ -820,7 +954,12 @@
       }
       root.addEventListener("click", function (e) {
         var dot = e.target.closest("[data-dot]");
-        if (dot) { show(Number(dot.getAttribute("data-dot"))); startScenes(); return; }
+        if (dot) {
+          userPinnedDeck = false;
+          show(Number(dot.getAttribute("data-dot")));
+          startScenes();
+          return;
+        }
         if (e.target.closest("[data-pause]")) {
           paused = !paused;
           pauseBtn.setAttribute("aria-pressed", String(paused));
@@ -828,34 +967,42 @@
           startScenes();
         }
       });
-      root.querySelectorAll(".spin").forEach(function (spin) {
-        var cards = Array.prototype.slice.call(spin.querySelectorAll(".sc-card"));
-        if (!cards.length) return;
-        var i = 0, st = 0, slots = ["center", "right", "left"];
-        var isPlates = spin.getAttribute("data-spin-kind") === "plates";
-        var isPours = spin.getAttribute("data-spin-kind") === "pours";
-        var nameEl = document.getElementById(isPlates ? "hero-plate-name" : (isPours ? "hero-pour-name" : ""));
-        var priceEl = document.getElementById(isPlates ? "hero-plate-price" : (isPours ? "hero-pour-price" : ""));
-        function place() {
-          cards.forEach(function (c, k) {
-            var slot = slots[(k - i + cards.length) % cards.length];
-            c.setAttribute("data-slot", slot);
-            if (slot === "center" && nameEl && priceEl) {
-              nameEl.textContent = c.getAttribute("data-dish") || "";
-              priceEl.textContent = c.getAttribute("data-price") || "";
-            }
-          });
-        }
-        function run() {
-          clearInterval(st);
-          if (reduce) return;
-          st = setInterval(function () { i = (i + 1) % cards.length; place(); }, 3400);
-        }
-        spin.addEventListener("mouseenter", function () { clearInterval(st); });
-        spin.addEventListener("mouseleave", run);
-        place();
-        run();
-      });
+      if (spotlight) {
+        spotlight.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-spot-deck]");
+          if (!btn) return;
+          userPinnedDeck = true;
+          setDeck(btn.getAttribute("data-spot-deck"));
+        });
+        spotlight.querySelectorAll(".spin").forEach(function (spin) {
+          var cards = Array.prototype.slice.call(spin.querySelectorAll(".sc-card"));
+          if (!cards.length) return;
+          var i = 0, st = 0, slots = ["center", "right", "left"];
+          var isPlates = spin.getAttribute("data-spin-kind") === "plates";
+          var isPours = spin.getAttribute("data-spin-kind") === "pours";
+          var nameEl = document.getElementById(isPlates ? "hero-plate-name" : (isPours ? "hero-pour-name" : ""));
+          var priceEl = document.getElementById(isPlates ? "hero-plate-price" : (isPours ? "hero-pour-price" : ""));
+          function place() {
+            cards.forEach(function (c, k) {
+              var slot = slots[(k - i + cards.length) % cards.length];
+              c.setAttribute("data-slot", slot);
+              if (slot === "center" && nameEl && priceEl) {
+                nameEl.textContent = c.getAttribute("data-dish") || "";
+                priceEl.textContent = c.getAttribute("data-price") || "";
+              }
+            });
+          }
+          function run() {
+            clearInterval(st);
+            if (reduce) return;
+            st = setInterval(function () { i = (i + 1) % cards.length; place(); }, 3400);
+          }
+          spin.addEventListener("mouseenter", function () { clearInterval(st); });
+          spin.addEventListener("mouseleave", run);
+          place();
+          run();
+        });
+      }
       show(0);
       startScenes();
     })();
@@ -901,7 +1048,8 @@
             var visible = activeCatId === "all" ? cats : cats.filter(function (c) { return c.id === activeCatId; });
             gridEl.innerHTML = visible.map(function (c) {
               var rows = (c.items || []).map(function (it) {
-                return '<div class="home-menu-item"><strong>' + esc(it.name) + '</strong><span class="hm-price">' + esc(it.price) + "</span>" +
+                var priceMeta = esc(it.price) + (it.priceNote ? ' <small style="display:block;font-weight:400;font-size:.72rem;color:#69574b;">' + esc(it.priceNote) + "</small>" : "");
+                return '<div class="home-menu-item"><strong>' + esc(it.name) + '</strong><span class="hm-price" style="text-align:right;">' + priceMeta + "</span>" +
                   (it.desc ? "<p>" + esc(it.desc) + "</p>" : "") + "</div>";
               }).join("");
               return '<article class="home-menu-group"><h3>' + esc(c.name) + "</h3>" + rows + "</article>";
