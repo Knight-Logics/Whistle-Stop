@@ -118,7 +118,12 @@ assert.equal(r.status, 200);
 assert.match(r.data, /Espresso Martini[\s\S]{0,200}\$13/, "Bar Martinis shows regular $13 Espresso Martini, not $5 Martini Monday");
 r = await call("/order.html");
 assert.equal(r.status, 200);
+assert.equal(/grubhub/i.test(r.data), false, "order.html contains zero Grubhub mentions");
 assert.equal(/<a\b[^>]*href="[^"]*(ubereats\.com|doordash\.com|grubhub\.com)/i.test(r.data), false, "Third-party delivery links remain paused on order.html");
+assert.equal(/ubereats\.com|doordash\.com|grubhub\.com/i.test(r.data), false, "No active third-party delivery URLs in order.html markup or schema while paused");
+assert.match(r.data, /data-delivery-soon="Uber Eats"[\s\S]{0,160}Coming Soon/, "order.html renders paused Uber Eats Coming Soon button");
+assert.match(r.data, /data-delivery-soon="DoorDash"[\s\S]{0,160}Coming Soon/, "order.html renders paused DoorDash Coming Soon button");
+assert.match(r.data, /https:\/\/order\.toasttab\.com\/egiftcards\/whistle-stop-grill-bar-915-main-street/, "eGift card link remains active on order.html");
 r = await call("/does-not-exist.html");
 assert.equal(r.status, 404);
 r = await call("/tests/visibility-smoke.mjs");
@@ -132,6 +137,12 @@ r = await call("/data/site.json");
 assert.equal(r.status, 200);
 assert.equal(JSON.stringify(r.data).includes("passwordHash"), false);
 assert.equal(r.data.forms.contact.endpoint, "/api/forms/contact");
+assert.equal("grubhub" in (r.data.links || {}), false, "site.json links remove grubhub");
+assert.deepEqual(
+  r.data.ordering?.channels,
+  { toastPickup: false, doorDash: false, uberEats: false },
+  "all 3 ordering channels stay paused in site.json"
+);
 
 // Admin API is locked until someone signs in
 r = await call("/api/admin/history");
@@ -302,6 +313,7 @@ if (firstRun) {
   assert.equal(r.data.ok, true);
   assert.match(r.data.overlayVersion || "", /^ov-[0-9a-f]{8}$/, "toast-status reports overlayVersion");
   assert.equal("lastError" in r.data, true, "toast-status exposes lastError telemetry field");
+  assert.equal("deliveryReadiness" in r.data, true, "toast-status exposes deliveryReadiness audit field");
 
   r = await call("/api/admin/logout", { method: "POST", headers: { origin: BASE } });
   assert.equal(r.status, 200);

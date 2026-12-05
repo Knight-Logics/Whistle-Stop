@@ -5,10 +5,15 @@ window.WSPickupOrder = (function () {
   const DEFAULT_PARTNERS = {
     uberEats: "https://www.ubereats.com/store/whistle-stop-grill-%26-bar/zy-ne-DhQW-IryRjRNjCIg",
     doorDash: "https://www.doordash.com/store/whistle-stop-grill-and-bar-safety-harbor-11f5ecc1-f640-4fbe-b46a-8d5620f68955/",
-    grubhub: "https://www.grubhub.com/restaurant/whistle-stop-grill--bar-safety-harbor-915-main-st-safety-harbor/3153545",
+  };
+  const DEFAULT_CHANNELS = {
+    toastPickup: false,
+    doorDash: false,
+    uberEats: false,
   };
   let resolvedOrderUrl = null;
   let deliveryLinks = { ...DEFAULT_PARTNERS };
+  let orderingChannels = { ...DEFAULT_CHANNELS };
   const DEFAULT_TAX_RATE = 0.07;
   let taxRate = DEFAULT_TAX_RATE;
   let taxNote = "Final total is calculated at Toast checkout (tax + any fees).";
@@ -73,6 +78,12 @@ window.WSPickupOrder = (function () {
           taxRate = Number(site.ordering.estimatedTaxRate) || DEFAULT_TAX_RATE;
         }
         if (site.ordering?.taxNote) taxNote = site.ordering.taxNote;
+        const ch = site.ordering?.channels;
+        orderingChannels = {
+          toastPickup: Boolean(ch && ch.toastPickup === true),
+          doorDash: Boolean(ch && ch.doorDash === true),
+          uberEats: Boolean(ch && ch.uberEats === true),
+        };
         resolvedOrderUrl =
           site.links?.toastCheckout || site.links?.orderOnline || DEFAULT_CHECKOUT_URL;
         if (resolvedOrderUrl === "menu.html" || resolvedOrderUrl.endsWith("/menu.html")) {
@@ -80,7 +91,6 @@ window.WSPickupOrder = (function () {
         }
         if (site.links?.uberEats) deliveryLinks.uberEats = site.links.uberEats;
         if (site.links?.doorDash) deliveryLinks.doorDash = site.links.doorDash;
-        if (site.links?.grubhub) deliveryLinks.grubhub = site.links.grubhub;
         return resolvedOrderUrl;
       }
     } catch {
@@ -269,11 +279,15 @@ window.WSPickupOrder = (function () {
   async function openFulfillmentModal() {
     await loadSiteOrderingConfig();
     const modal = ensureFulfillmentModal();
-    const pickupBtn = modal.querySelector("#fulfillment-pickup-open");
-    if (pickupBtn) pickupBtn.setAttribute("href", getCheckoutUrl());
-    modal.querySelector("#fulfillment-uber")?.setAttribute("href", deliveryLinks.uberEats);
-    modal.querySelector("#fulfillment-doordash")?.setAttribute("href", deliveryLinks.doorDash);
-    modal.querySelector("#fulfillment-grubhub")?.setAttribute("href", deliveryLinks.grubhub);
+    if (orderingChannels.toastPickup) {
+      modal.querySelector("#fulfillment-pickup-open")?.setAttribute("href", getCheckoutUrl());
+    }
+    if (orderingChannels.uberEats) {
+      modal.querySelector("#fulfillment-uber")?.setAttribute("href", deliveryLinks.uberEats);
+    }
+    if (orderingChannels.doorDash) {
+      modal.querySelector("#fulfillment-doordash")?.setAttribute("href", deliveryLinks.doorDash);
+    }
     updateFulfillmentModalContent(modal);
     showFulfillmentStep(modal, "choose");
     modal.hidden = false;
@@ -601,5 +615,6 @@ window.WSPickupOrder = (function () {
     renderOrderPage,
     openFulfillmentModal,
     computeTotals,
+    getChannels: () => ({ ...orderingChannels }),
   };
 })();

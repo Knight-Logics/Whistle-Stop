@@ -107,6 +107,16 @@ def load_reviews() -> dict[str, Any]:
     return read_json(SITE / "data" / "reviews.json")
 
 
+def ordering_channels(site: dict[str, Any] | None = None) -> dict[str, bool]:
+    data = site if site is not None else load_site()
+    raw = data.get("ordering", {}).get("channels", {})
+    return {
+        "toastPickup": raw.get("toastPickup") is True,
+        "doorDash": raw.get("doorDash") is True,
+        "uberEats": raw.get("uberEats") is True,
+    }
+
+
 def restaurant_schema() -> dict[str, Any]:
     site = load_site()
     business = site.get("business", {})
@@ -114,6 +124,12 @@ def restaurant_schema() -> dict[str, Any]:
     links = site.get("links", {})
     seo = site.get("seo", {})
     hours = site.get("hours", {})
+    channels = ordering_channels(site)
+    order_target = (
+        links.get("toastCheckout") or links.get("orderOnline", ORDER_URL)
+        if channels["toastPickup"]
+        else abs_url("order.html")
+    )
 
     return {
         "@type": ["Organization", "Restaurant"],
@@ -150,7 +166,7 @@ def restaurant_schema() -> dict[str, Any]:
             "@type": "OrderAction",
             "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": links.get("orderOnline", ORDER_URL),
+                "urlTemplate": order_target,
                 "actionPlatform": [
                     "https://schema.org/DesktopWebPlatform",
                     "https://schema.org/MobileWebPlatform",
@@ -475,6 +491,31 @@ def happy_hour_offer_catalog() -> dict[str, Any]:
 
 
 def order_options_schema() -> dict[str, Any]:
+    site = load_site()
+    links = site.get("links", {})
+    channels = ordering_channels(site)
+    entries: list[tuple[str, str]] = []
+    if channels["toastPickup"]:
+        entries.append(
+            ("Order direct for pickup", links.get("toastCheckout") or ORDER_URL)
+        )
+    else:
+        entries.append(("Call-in takeout pickup", abs_url("order.html")))
+        entries.append(("Browse live menu", abs_url("menu.html")))
+    if channels["uberEats"] and links.get("uberEats"):
+        entries.append(("Uber Eats delivery", links["uberEats"]))
+    if channels["doorDash"] and links.get("doorDash"):
+        entries.append(("DoorDash delivery", links["doorDash"]))
+    entries.append(("Whistle Stop gift cards", abs_url("gift-cards.html")))
+    entries.append(
+        (
+            "Instant eGift cards",
+            links.get(
+                "giftCardCheckout",
+                "https://order.toasttab.com/egiftcards/whistle-stop-grill-bar-915-main-street",
+            ),
+        )
+    )
     return {
         "@type": "ItemList",
         "@id": abs_url("order.html#order-options"),
@@ -482,34 +523,11 @@ def order_options_schema() -> dict[str, Any]:
         "itemListElement": [
             {
                 "@type": "ListItem",
-                "position": 1,
-                "name": "Order direct for pickup",
-                "url": ORDER_URL,
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Uber Eats delivery",
-                "url": "https://www.ubereats.com/store/whistle-stop-grill-%26-bar/zy-ne-DhQW-IryRjRNjCIg",
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "DoorDash delivery",
-                "url": "https://www.doordash.com/search?query=Whistle+Stop+Grill+Safety+Harbor",
-            },
-            {
-                "@type": "ListItem",
-                "position": 4,
-                "name": "Grubhub delivery",
-                "url": "https://www.grubhub.com/search?searchQuery=whistle+stop+grill+safety+harbor",
-            },
-            {
-                "@type": "ListItem",
-                "position": 5,
-                "name": "Whistle Stop eGift cards",
-                "url": "https://order.toasttab.com/egift/whistle-stop-grill-bar",
-            },
+                "position": idx,
+                "name": name,
+                "url": url,
+            }
+            for idx, (name, url) in enumerate(entries, 1)
         ],
     }
 
@@ -635,7 +653,7 @@ def main() -> None:
         page_graph(
             "order.html",
             "Order Online | Whistle Stop Grill & Bar",
-            "Order pickup from Whistle Stop Grill & Bar or choose delivery through Uber Eats, DoorDash, or Grubhub.",
+            "Call ahead for Main Street pickup at Whistle Stop Grill & Bar — Toast Online Ordering, DoorDash, and Uber Eats are launching soon. Gift cards available.",
             label="Order",
             image="assets/gallery/WSFood.webp",
             main_entity=abs_url("order.html#order-options"),
@@ -705,7 +723,7 @@ def main() -> None:
             "order.html",
             abs_url("order.html"),
             "Order Online | Whistle Stop Grill & Bar",
-            "Order pickup from Whistle Stop Grill & Bar or choose delivery through Uber Eats, DoorDash, or Grubhub.",
+            "Call ahead for Main Street pickup at Whistle Stop Grill & Bar — Toast Online Ordering, DoorDash, and Uber Eats are launching soon. Gift cards available.",
             "assets/gallery/WSFood.webp",
         ),
         (
