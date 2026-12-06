@@ -23,13 +23,24 @@
       const site = await loadSite();
       const hp = site.homepage || {};
 
+      async function resolveImg(src) {
+        if (!src) return "";
+        return window.WSConfig?.resolveMediaSrc ? await WSConfig.resolveMediaSrc(src) : src;
+      }
+
       const gallery = document.getElementById("home-gallery");
       if (gallery && hp.gallery?.length) {
-        gallery.innerHTML = hp.gallery
+        const items = await Promise.all(
+          hp.gallery.map(async (g) => ({
+            ...g,
+            resolvedImage: await resolveImg(g.image),
+          }))
+        );
+        gallery.innerHTML = items
           .map(
             (g) => `
           <figure class="reveal-photo visible">
-            <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.alt || g.caption)}" loading="lazy" decoding="async" width="400" height="400" />
+            <img src="${escapeHtml(g.resolvedImage)}" alt="${escapeHtml(g.alt || g.caption)}" loading="lazy" decoding="async" width="400" height="400" />
             <figcaption>${escapeHtml(g.caption)}</figcaption>
           </figure>`
           )
@@ -39,13 +50,19 @@
 
       const sig = document.getElementById("signature-cards");
       if (sig && hp.signatureCards?.length) {
-        sig.innerHTML = hp.signatureCards
+        const sigItems = await Promise.all(
+          hp.signatureCards.map(async (c) => ({
+            ...c,
+            resolvedImage: await resolveImg(c.image),
+          }))
+        );
+        sig.innerHTML = sigItems
           .map((c, i) => {
             const cls = i % 2 === 0 ? "reveal-left" : "reveal-right";
             const imgClass = c.title?.toLowerCase().includes("tomato") ? " card-img--food-plate" : "";
             return `
           <article class="card ${cls} visible">
-            <div class="card-img${imgClass}"><img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.alt || c.title)}" loading="lazy" decoding="async" /></div>
+            <div class="card-img${imgClass}"><img src="${escapeHtml(c.resolvedImage)}" alt="${escapeHtml(c.alt || c.title)}" loading="lazy" decoding="async" /></div>
             <div class="card-body">
               <h3>${escapeHtml(c.title)}</h3>
               <p>${escapeHtml(c.summary)}</p>

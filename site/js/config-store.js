@@ -398,21 +398,83 @@
     }
   }
 
+  async function optimizeImageFile(file) {
+    const type = String(file?.type || "").toLowerCase();
+    if (!["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(type)) return file;
+    if (typeof document === "undefined") return file;
+    const MAX_DIM = 1600;
+    const SIZE_THRESHOLD = 350 * 1024;
+    try {
+      const bitmap =
+        typeof createImageBitmap === "function"
+          ? await createImageBitmap(file)
+          : await new Promise((resolve, reject) => {
+              const img = new Image();
+              const url = URL.createObjectURL(file);
+              img.onload = () => {
+                URL.revokeObjectURL(url);
+                resolve(img);
+              };
+              img.onerror = (err) => {
+                URL.revokeObjectURL(url);
+                reject(err);
+              };
+              img.src = url;
+            });
+      const w = bitmap.width || 0;
+      const h = bitmap.height || 0;
+      const needsResize = w > MAX_DIM || h > MAX_DIM;
+      if (!needsResize && file.size <= SIZE_THRESHOLD) {
+        bitmap.close?.();
+        return file;
+      }
+      const scale = needsResize ? Math.min(MAX_DIM / w, MAX_DIM / h) : 1;
+      const targetW = Math.max(1, Math.round(w * scale));
+      const targetH = Math.max(1, Math.round(h * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        bitmap.close?.();
+        return file;
+      }
+      ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+      bitmap.close?.();
+      const encode = (mime, quality) =>
+        new Promise((resolve) => {
+          canvas.toBlob((blob) => resolve(blob), mime, quality);
+        });
+      let outBlob = await encode("image/webp", 0.84);
+      let outExt = "webp";
+      if (!outBlob || outBlob.type !== "image/webp") {
+        outBlob = await encode("image/jpeg", 0.85);
+        outExt = "jpg";
+      }
+      if (!outBlob || (!needsResize && outBlob.size >= file.size)) return file;
+      const baseName = String(file.name || "photo").replace(/\.[^.]+$/, "");
+      return new File([outBlob], `${baseName}.${outExt}`, { type: outBlob.type });
+    } catch {
+      return file;
+    }
+  }
+
   async function saveUpload(file) {
     if (!file) throw new Error("No file selected");
     if (file.size > MAX_UPLOAD_BYTES) {
       throw new Error(`File is too large (max ${Math.round(MAX_UPLOAD_BYTES / (1024 * 1024))} MB)`);
     }
-    const mediaType = inferMediaType(file.type, file.name);
+    const prepared = await optimizeImageFile(file);
+    const mediaType = inferMediaType(prepared.type, prepared.name);
     const id = crypto.randomUUID();
     const rec = {
       id,
-      name: file.name,
-      mime: file.type || "application/octet-stream",
-      size: file.size,
+      name: prepared.name,
+      mime: prepared.type || "application/octet-stream",
+      size: prepared.size,
       mediaType,
       createdAt: Date.now(),
-      blob: file,
+      blob: prepared,
     };
     const db = await openMediaDb();
     try {
@@ -429,8 +491,8 @@
       id,
       ref: `${UPLOAD_PREFIX}${id}`,
       mediaType: rec.mediaType,
-      name: file.name,
-      size: file.size,
+      name: prepared.name,
+      size: prepared.size,
     };
   }
 
@@ -515,10 +577,13 @@
     }
   }
 
-  async function exportBundle() {
-    const sections = ["site", "events", "menus", "reviews", "promos", "staffSchedule"];
+  async function exportBundle(sections = null) {
+    const list =
+      Array.isArray(sections) && sections.length
+        ? sections
+        : ["site", "events", "menus", "reviews", "promos", "staffSchedule"];
     const bundle = {};
-    for (const s of sections) {
+    for (const s of list) {
       bundle[s] = await get(s);
     }
     bundle.mediaUploads = await exportUploads(bundle);
@@ -751,9 +816,9 @@
     return checkPublishStatus(versionId);
   }
 
-  async function publishContent({ adminPassword, adminSessionHash, sourceTab } = {}) {
+  async function publishContent({ adminPassword, adminSessionHash, sourceTab, sections } = {}) {
     if (isCloud()) {
-      const bundle = await exportBundle();
+      const bundle = await exportBundle(sections);
       return cloudApi("publish", { method: "POST", body: { bundle, source: { tab: sourceTab || "" } } });
     }
     const password = String(adminPassword || getSessionPassword() || "").trim();
@@ -766,7 +831,7 @@
     if (!authBody) {
       throw new Error("Sign in again to publish live.");
     }
-    const bundle = await exportBundle();
+    const bundle = await exportBundle(sections);
     const result = await publishApiFetch("publish", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

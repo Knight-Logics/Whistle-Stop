@@ -4738,3 +4738,35 @@ body.admin-modal-open {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+
+/* Streamlined Events & Pictures admin additions (v65) */
+.admin-pic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.admin-pic-section {
+  margin-bottom: 1.25rem;
+}
+.admin-pic-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.btn-push-live {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 720px) {
+  .admin-pic-tabs {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .admin-pic-card-actions {
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+}

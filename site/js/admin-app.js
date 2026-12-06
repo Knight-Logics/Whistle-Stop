@@ -1,4 +1,4 @@
-/* Whistle Stop — staff admin (content updates only) */
+/* Whistle Stop — streamlined Events & Pictures admin */
 (function () {
   if (/\/admin$/i.test(window.location.pathname) && !/\.html$/i.test(window.location.pathname)) {
     const next = `${window.location.pathname}.html${window.location.search}${window.location.hash}`;
@@ -10,9 +10,9 @@
     document.body.innerHTML = `
       <div class="admin-login">
         <div class="admin-login-card">
-          <h1>Staff portal</h1>
+          <h1>Events &amp; Pictures Admin</h1>
           <p>The admin portal cannot run inside a page preview. Open it in the main browser window instead.</p>
-          <button type="button" class="btn btn-primary" id="admin-open-top">Open staff portal</button>
+          <button type="button" class="btn btn-primary" id="admin-open-top">Open admin portal</button>
         </div>
       </div>`;
     document.getElementById("admin-open-top")?.addEventListener("click", () => {
@@ -22,90 +22,41 @@
   }
 
   const GUI = () => window.WSAdminGUI;
+  const PUBLISH_SECTIONS = ["events", "promos", "site"];
 
   const state = {
     tab: "events",
     site: null,
     events: null,
-    menus: null,
-    reviews: null,
     promos: null,
     images: null,
-    socialManager: null,
   };
 
-  /* Operational tabs save real content. Mock tabs are preview-only modules. */
   const NAV_SECTIONS = [
     {
-      title: "Website",
+      title: "Website Updates",
       tabs: [
-        { id: "events", label: "Events", hint: "Calendar, music & promos" },
-        { id: "menus", label: "Menus", hint: "Legacy editor · Toast sync coming" },
-        { id: "pages", label: "Other pages", hint: "Home, order, visit & more" },
-      ],
-    },
-    {
-      title: "Marketing",
-      tabs: [
-        { id: "social", label: "Social Poster", hint: "Cross-post incl. GBP" },
-        { id: "gbp", label: "Google Business Profile", hint: "Event dates & queue", mock: true },
-        { id: "reviews-mgr", label: "Review Manager", hint: "Ratings & replies", mock: true },
-        {
-          id: "campaign-calendar",
-          label: "Campaign Calendar",
-          hint: "Interest checks + outreach CRM",
-        },
-        { id: "qr-codes", label: "QR Codes", hint: "Trackable print codes" },
-      ],
-    },
-    {
-      title: "Operations",
-      tabs: [
-        {
-          id: "staff-scheduling",
-          label: "Staff Scheduling",
-          hint: "Week board · Toast / MyToast",
-        },
-      ],
-    },
-    {
-      title: "Revenue Tools",
-      tabs: [
-        { id: "ordering-hub", label: "Ordering Hub", mock: true },
-        { id: "private-events", label: "Private Events", mock: true },
-      ],
-    },
-    {
-      title: "Reports",
-      tabs: [{ id: "reports", label: "Reports", hint: "Weekly snapshot · not full GA4", mock: true }],
-    },
-    {
-      title: "Coming soon",
-      tabs: [
-        { id: "integrations", label: "Integrations", mock: true },
-        { id: "vip-club", label: "VIP Club", mock: true },
-        { id: "86-board", label: "86 Board", mock: true },
+        { id: "events", label: "Events & Calendar", hint: "Shows, weekly nights & dates" },
+        { id: "pictures", label: "Pictures & Galleries", hint: "Homepage & events photos" },
       ],
     },
   ];
 
-  // Cloudflare version: real staff logins, an inbox for the contact form, and publish history.
   const CLOUD = Boolean(window.WSConfig?.isCloud?.());
-  const CLOUD_TABS = new Set(["messages", "publish-history", "staff-logins"]);
+  const CLOUD_TABS = new Set(["publish-history", "staff-logins"]);
   if (CLOUD) {
-    NAV_SECTIONS.splice(1, 0, {
-      title: "Site admin",
+    NAV_SECTIONS.push({
+      title: "Site Admin",
       tabs: [
-        { id: "messages", label: "Messages", hint: "Contact form inbox" },
-        { id: "publish-history", label: "Publish history", hint: "See and undo publishes" },
-        { id: "staff-logins", label: "Staff logins", hint: "Accounts & passwords" },
+        { id: "publish-history", label: "Publish History", hint: "See past updates & undo" },
+        { id: "staff-logins", label: "Account & Logins", hint: "Password & editor logins" },
       ],
     });
   }
 
   const TABS = NAV_SECTIONS.flatMap((s) => s.tabs);
-  const MOCK_TABS = new Set(TABS.filter((t) => t.mock).map((t) => t.id));
-  const DRAFT_MANAGER_TABS = new Set(["events", "menus", "pages"]);
+  const DRAFT_MANAGER_TABS = new Set(["events", "pictures"]);
+  const PREVIEW_SECTIONS = { events: "events", pictures: "site" };
 
   function escHtml(s) {
     return String(s ?? "")
@@ -131,7 +82,7 @@
       banner.hidden = true;
       banner.setAttribute("role", "status");
       banner.innerHTML =
-        "<strong>Unsaved draft changes.</strong> The draft preview updates while you work; click <em>Save changes</em> to keep this version on this device.";
+        "<strong>Changes ready to publish.</strong> Click <em>Push to Live</em> in the top right when you want visitors to see them.";
       note.insertAdjacentElement("afterend", banner);
     } else {
       banner.hidden = true;
@@ -158,11 +109,10 @@
     panel.addEventListener("click", (e) => {
       if (
         e.target.closest(
-          "[data-remove-perf], [data-remove-item], [data-remove-promo], [data-remove-gallery], [data-remove-sig], [data-remove-faq], [data-edit-promo], [data-promo-editor-save], #add-perf, #add-menu-item, #add-promo, #add-homepage-promo, #add-gallery, #add-sig, #add-faq"
+          "[data-remove-perf], [data-pic-remove], [data-pic-move], #add-perf, #events-add-weekly, #pic-add-home, #pic-add-events"
         ) ||
         e.target.closest(".admin-img-option") ||
-        e.target.closest("[data-media-dropzone]") ||
-        e.target.closest(".admin-media-upload-btn")
+        e.target.closest(".admin-photo-upload-label")
       ) {
         markUnsaved();
       }
@@ -181,27 +131,21 @@
     }
     el.textContent = msg;
     el.classList.add("is-visible");
-    setTimeout(() => el.classList.remove("is-visible"), 2800);
+    setTimeout(() => el.classList.remove("is-visible"), 3400);
   }
 
   async function loadAll() {
     WSConfig.invalidateCache();
-    const [site, events, menus, reviews, promos, images, socialManager] = await Promise.all([
+    const [site, events, promos, images] = await Promise.all([
       WSConfig.get("site"),
       WSConfig.get("events"),
-      WSConfig.get("menus"),
-      WSConfig.get("reviews"),
       WSConfig.get("promos"),
       WSConfig.get("images"),
-      WSConfig.get("socialManager"),
     ]);
     state.site = site;
     state.events = events;
-    state.menus = menus;
-    state.reviews = reviews;
     state.promos = promos;
     state.images = images;
-    state.socialManager = socialManager;
   }
 
   function renderLogin() {
@@ -209,29 +153,22 @@
     document.body.innerHTML = `
       <div class="admin-login">
         <div class="admin-login-card">
-          <h1>Staff Portal</h1>
-          <p>${
-            CLOUD
-              ? "Update events, menus, pages and social from any phone or computer. Changes go live the moment you publish."
-              : "Update events, pages, campaigns, and social — no code required. Live URL: <code>…/Whistle-Stop/admin.html</code>"
-          }</p>
+          <h1>Events &amp; Pictures Admin</h1>
+          <p>Sign in to update the Whistle Stop events calendar and website pictures from any phone or computer. Changes go live as soon as you click <strong>Push to Live</strong>.</p>
           <form id="admin-login-form">
             <div class="admin-field">
-              <label>Username</label>
-              <input type="text" name="username" required autocomplete="username" placeholder="owner, editor, or staff" />
+              <label for="login-username">Username</label>
+              <input id="login-username" type="text" name="username" required autocomplete="username" placeholder="Your username" />
             </div>
             <div class="admin-field">
-              <label>Password</label>
-              <input type="password" name="password" required autocomplete="current-password" />
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" name="password" required autocomplete="current-password" />
             </div>
             <p id="login-error" style="color:var(--rust);font-size:0.9rem;display:none;margin:0.5rem 0 0"></p>
-            <p id="login-reauth-note" class="admin-note" style="display:none;margin:0.75rem 0 0;font-size:0.88rem"></p>
             <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem">Sign in</button>
           </form>
           <div class="admin-install-tip">
-            <strong>Use like an app:</strong> Open in <strong>Safari</strong> (iPhone) or <strong>Chrome</strong> (Android) — not an in-app browser from texts or email.
-            Follow the <strong>Install Whistle Stop Staff</strong> banner after this page loads.
-            <br><br>
+            <strong>Use like an app on your phone:</strong> Open in <strong>Safari</strong> (iPhone) or <strong>Chrome</strong> (Android).<br />
             <strong>iPhone:</strong> Share &#x2197; → Add to Home Screen &nbsp;·&nbsp;
             <strong>Android:</strong> Menu &#x22EE; → Install app
           </div>
@@ -240,18 +177,6 @@
           </p>
         </div>
       </div>`;
-
-    try {
-      if (sessionStorage.getItem("ws-admin-reauth-reason") === "bridge-credentials") {
-        sessionStorage.removeItem("ws-admin-reauth-reason");
-        const note = $("#login-reauth-note");
-        if (note) {
-          note.textContent =
-            "Your session was missing posting credentials (common after an admin update). Sign in once more to post to social and publish live.";
-          note.style.display = "block";
-        }
-      }
-    } catch (_) {}
 
     $("#admin-login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -271,21 +196,20 @@
     });
   }
 
-  /** Cloudflare first run: no logins exist yet, so the first visitor creates the owner login. */
   function renderSetup() {
     document.body.className = "admin-body";
     document.body.innerHTML = `
       <div class="admin-login">
         <div class="admin-login-card">
           <h1>Create the owner login</h1>
-          <p>This site has no staff logins yet. Choose the owner's username and password. You can add editors and staff afterwards under <strong>Staff logins</strong>.</p>
+          <p>This site has no logins yet. Choose the owner's username and password. You can add editor logins afterwards under <strong>Account &amp; Logins</strong>.</p>
           <form id="admin-setup-form">
             <div class="admin-field"><label for="setup-username">Username</label><input id="setup-username" name="username" required autocomplete="username" value="owner" /></div>
             <div class="admin-field"><label for="setup-display">Your name</label><input id="setup-display" name="displayName" autocomplete="name" placeholder="Owner" /></div>
             <div class="admin-field"><label for="setup-password">Password (10+ characters)</label><input id="setup-password" name="password" type="password" required minlength="10" autocomplete="new-password" /></div>
             <div class="admin-field"><label for="setup-confirm">Type it again</label><input id="setup-confirm" name="confirm" type="password" required minlength="10" autocomplete="new-password" /></div>
             <p id="setup-error" style="color:var(--rust);font-size:0.9rem;display:none;margin:0.5rem 0 0"></p>
-            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem">Create login and open the admin</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem">Create login and open admin</button>
           </form>
         </div>
       </div>`;
@@ -322,16 +246,17 @@
           <div class="admin-sidebar-brand">
             <div class="admin-sidebar-identity">
               <strong>Whistle Stop</strong>
-              <span>Staff portal · ${escHtml(user.displayName || user.username)} (${escHtml(user.role)})</span>
+              <span>Events &amp; Pictures · ${escHtml(user.displayName || user.username)} (${escHtml(user.role)})</span>
             </div>
             <button type="button" class="admin-mobile-nav-toggle" id="admin-mobile-nav-toggle" aria-expanded="false" aria-controls="admin-nav">
-              <span>Sections</span><span aria-hidden="true">▾</span>
+              <span>Menu</span><span aria-hidden="true">▾</span>
             </button>
           </div>
           <nav class="admin-nav" id="admin-nav"></nav>
           <div class="admin-sidebar-actions">
-            <a href="index.html" class="btn btn-outline" style="width:100%;font-size:0.85rem" target="_blank">View website ↗</a>
-            <button type="button" class="btn btn-outline" id="admin-logout" style="width:100%;margin-top:0.5rem;font-size:0.85rem">Sign out</button>
+            <a href="events.html" class="btn btn-outline" style="width:100%;font-size:0.85rem" target="_blank" rel="noopener">View live events ↗</a>
+            <a href="index.html" class="btn btn-outline" style="width:100%;margin-top:0.45rem;font-size:0.85rem" target="_blank" rel="noopener">View homepage ↗</a>
+            <button type="button" class="btn btn-outline" id="admin-logout" style="width:100%;margin-top:0.45rem;font-size:0.85rem">Sign out</button>
           </div>
         </aside>
         <main class="admin-main" id="admin-main"></main>
@@ -347,6 +272,7 @@
     mobileNavToggle?.addEventListener("click", () => {
       setMobileNavOpen(!sidebar?.classList.contains("is-mobile-open"));
     });
+
     NAV_SECTIONS.forEach((section) => {
       const head = document.createElement("div");
       head.className = "admin-nav-section-title";
@@ -356,7 +282,6 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.tab = t.id;
-        if (t.mock) btn.dataset.mock = "1";
         if (t.hint) btn.title = t.hint;
         btn.innerHTML = t.hint
           ? `<span class="admin-nav-label">${t.label}</span><span class="admin-nav-hint">${t.hint}</span>`
@@ -368,14 +293,9 @@
     });
 
     $("#admin-logout").addEventListener("click", () => {
+      state.tab = "events";
       WSConfig.logout();
       renderLogin();
-    });
-
-    document.addEventListener("ws-social-host-needed", (e) => {
-      if (e.detail?.needsPackage) {
-        toast("Social Host is offline: LinkedIn, Nextdoor, Facebook groups and Google posts wait for it. Facebook Page and X still post from the cloud.");
-      }
     });
 
     try {
@@ -389,43 +309,23 @@
     } catch (_) {}
 
     await renderTab();
-    try {
-      if (WSConfig.canSocialPost?.()) {
-        await window.WSSocial?.checkHostAndPrompt?.({ forceModal: false, quiet: true });
-      }
-    } catch (_) {}
   }
 
   window.addEventListener("ws-admin-switch-tab", (e) => {
-    if (!e.detail?.tab) return;
+    if (!e.detail?.tab || !TABS.some((t) => t.id === e.detail.tab)) return;
     if (e.detail.toast) toast(e.detail.toast);
     switchTab(e.detail.tab);
   });
-
-  const PREVIEW_SECTIONS = {
-    events: "events",
-    menus: "menus",
-    promos: "promos",
-    heroes: "site",
-  };
 
   async function switchTab(id) {
     document.querySelector(".admin-sidebar")?.classList.remove("is-mobile-open");
     document.querySelector("#admin-mobile-nav-toggle")?.setAttribute("aria-expanded", "false");
     if (state.tab && state.tab !== id) {
-      if (state.tab === "pages") {
-        const pagesPanel = document.getElementById("admin-panel");
-        if (pagesPanel?._pagePreviewMessageHandler) {
-          window.removeEventListener("message", pagesPanel._pagePreviewMessageHandler);
-          pagesPanel._pagePreviewMessageHandler = null;
-        }
-      }
-      if (state.tab === "campaign-calendar") {
-        window.WSAdminCampaigns?.destroy();
+      if (DRAFT_MANAGER_TABS.has(state.tab)) {
+        await saveTab(state.tab, { quiet: true });
       }
       const section = PREVIEW_SECTIONS[state.tab];
       if (section) WSConfig.clearPreview(section);
-      if (state.tab === "homepage") WSConfig.clearPreview("promos");
     }
     state.tab = id;
     $("#admin-nav").querySelectorAll("button").forEach((b) => {
@@ -435,17 +335,11 @@
   }
 
   async function renderTab() {
-    const tab = TABS.find((t) => t.id === state.tab);
+    const tab = TABS.find((t) => t.id === state.tab) || TABS[0];
+    state.tab = tab.id;
     const main = $("#admin-main");
-    const isMockTab = MOCK_TABS.has(state.tab);
-    const isSocialTab = state.tab === "social";
-    const isCampaignTab = state.tab === "campaign-calendar";
-    const isScheduleTab = state.tab === "staff-scheduling";
     const isCloudTab = CLOUD_TABS.has(state.tab);
-    const isWideTab =
-      ["heroes", "events", "menus", "pages", "social", "qr-codes", "campaign-calendar", "staff-scheduling"].includes(
-        state.tab
-      ) || isMockTab;
+    const isWideTab = DRAFT_MANAGER_TABS.has(state.tab);
     main.classList.toggle("admin-main--wide", isWideTab);
     main.classList.toggle("admin-main--draft-manager", DRAFT_MANAGER_TABS.has(state.tab));
     main.innerHTML = `
@@ -454,24 +348,14 @@
         <div class="admin-actions">
           ${
             isCloudTab
-              ? `<span class="admin-social-top-hint">Live on Cloudflare · changes here apply immediately.</span>`
-              : isSocialTab
-              ? `<span class="admin-social-top-hint">Knight Command Social Ops chooses the cloud API or Social Host automatically.</span>`
-              : isCampaignTab
-                ? `<span class="admin-social-top-hint">Private signups, verified leads, suppression, and delivery status sync through Knight Command.</span>`
-                : isMockTab
-                ? `<span class="admin-social-top-hint">Preview module — not connected to live data yet.</span>`
-                : isScheduleTab
-                  ? `<span class="admin-draft-state">Staff-only week board</span><button type="button" class="btn btn-outline" id="admin-save-tab">Save draft</button>${
-                      WSConfig.canPublish?.()
-                        ? `<button type="button" class="btn btn-primary" id="admin-publish-live">Publish for staff</button>`
-                        : `<span class="admin-social-top-hint">Publishing the week requires owner/editor</span>`
-                    }`
-                  : `<span class="admin-draft-state">Draft preview mode</span><button type="button" class="btn btn-outline" id="admin-save-tab">Save draft</button>${
-                      WSConfig.canPublish?.()
-                        ? `<button type="button" class="btn btn-primary" id="admin-publish-live">Publish live</button>`
-                        : `<span class="admin-social-top-hint">Publish live requires owner/editor role</span>`
-                    }`
+              ? `<span class="admin-social-top-hint">Changes here apply immediately.</span>`
+              : `<span class="admin-draft-state">Edit freely · push when ready</span>
+                 <button type="button" class="btn btn-outline" id="admin-save-tab">Save draft</button>
+                 ${
+                   WSConfig.canPublish?.()
+                     ? `<button type="button" class="btn btn-primary btn-push-live" id="admin-publish-live">Push to Live</button>`
+                     : `<span class="admin-social-top-hint">Push to Live requires an editor or owner login</span>`
+                 }`
           }
         </div>
       </div>
@@ -485,26 +369,18 @@
         case "events":
           WSConfig.invalidateCache("events");
           WSConfig.invalidateCache("promos");
-          state.events = await WSConfig.get("events");
-          state.promos = await WSConfig.get("promos");
+          WSConfig.invalidateCache("site");
+          [state.events, state.promos, state.site] = await Promise.all([
+            WSConfig.get("events"),
+            WSConfig.get("promos"),
+            WSConfig.get("site"),
+          ]);
           g.renderEvents(panel, state.events, state.images, state.promos, state.site);
           break;
-        case "menus":
-          WSConfig.invalidateCache("menus");
-          state.menus = await WSConfig.get("menus");
-          g.renderMenus(panel, state.menus, state.images);
-          break;
-        case "pages":
-          g.renderPages(panel, state.site, state.images, state.promos);
-          break;
-        case "social":
-          g.renderSocial(panel, state.socialManager, state.site);
-          break;
-        case "gbp":
-          window.WSAdminMockups?.renderGbp(panel);
-          break;
-        case "messages":
-          await window.WSAdminCloud?.renderMessages(panel);
+        case "pictures":
+          WSConfig.invalidateCache("site");
+          state.site = await WSConfig.get("site");
+          g.renderPictures(panel, state.site, state.images);
           break;
         case "publish-history":
           await window.WSAdminCloud?.renderHistory(panel);
@@ -512,50 +388,15 @@
         case "staff-logins":
           await window.WSAdminCloud?.renderStaffLogins(panel);
           break;
-        case "reviews-mgr":
-          window.WSAdminMockups?.renderReviews(panel);
-          break;
-        case "campaign-calendar":
-          await window.WSAdminCampaigns?.render(panel);
-          break;
-        case "qr-codes":
-          if (!state.events) {
-            WSConfig.invalidateCache("events");
-            state.events = await WSConfig.get("events");
-          }
-          window.WSAdminQRCodes?.render(panel, { events: state.events });
-          break;
-        case "staff-scheduling":
-          WSConfig.invalidateCache("staffSchedule");
-          await window.WSAdminStaffScheduling?.render(panel);
-          break;
-        case "ordering-hub":
-          window.WSAdminMockups?.renderOrderingHub(panel);
-          break;
-        case "private-events":
-          window.WSAdminMockups?.renderPrivateEvents(panel);
-          break;
-        case "reports":
-          window.WSAdminMockups?.renderReports(panel);
-          break;
-        case "integrations":
-          window.WSAdminMockups?.renderIntegrations(panel);
-          break;
-        case "vip-club":
-          window.WSAdminMockups?.renderVipClub(panel);
-          break;
-        case "86-board":
-          window.WSAdminMockups?.render86Board(panel);
-          break;
         default:
           break;
       }
     } catch (err) {
-      panel.innerHTML = `<p class="admin-note" style="border-color:var(--rust)">Could not load this section: ${err.message}. Try a hard refresh (Ctrl+Shift+R).</p>`;
+      panel.innerHTML = `<p class="admin-note" style="border-color:var(--rust)">Could not load this section: ${escHtml(err.message)}. Try a hard refresh (Ctrl+Shift+R).</p>`;
       console.error(err);
     }
 
-    if (!isSocialTab && !isMockTab) {
+    if (!isCloudTab) {
       wireUnsavedBanner(panel);
       $("#admin-save-tab")?.addEventListener("click", () => saveTab(state.tab));
       $("#admin-publish-live")?.addEventListener("click", () => openPublishLiveModal(state.tab));
@@ -564,7 +405,7 @@
 
   function openPublishLiveModal(tab) {
     if (!WSConfig.canPublish?.()) {
-      toast("Your role cannot publish live. Sign in as owner or editor.");
+      toast("Your role cannot publish live. Sign in as an editor or owner.");
       return;
     }
     const g = GUI();
@@ -573,22 +414,16 @@
       return;
     }
 
-    const schedulePublish = tab === "staff-scheduling";
     g.openAdminModal({
-      title: schedulePublish ? "Publish week for staff" : "Publish live to website",
-      subtitle: schedulePublish
-        ? "Shares the staff week board with every signed-in staff device. Use first names only."
-        : CLOUD
-          ? "Updates the public website for every visitor within seconds. You can undo it from Publish history."
-          : "Updates the public GitHub Pages site for all visitors. Requires admin password.",
+      title: "Push changes to live website",
+      subtitle: CLOUD
+        ? "Updates whistlestopgrill.com for every visitor within seconds."
+        : "Updates the public website for all visitors.",
       bodyHtml: `
-        <p class="admin-note" style="margin-top:0">${
-          schedulePublish
-            ? "This publishes the staff schedule JSON with the content bundle. It is not shown on the public guest website, but the file is served with the site — keep names first-name only. Prefer Toast Scheduling / MyToast for private labor when Whistle Stop has it enabled."
-            : CLOUD
-              ? "This publishes your current draft (events, menus, specials, homepage and photos) to the live website."
-              : "This sends your current draft content (events, menus, promos, homepage, heroes) to the secure Knight Logics publish bridge. GitHub Pages usually updates within 1–3 minutes."
-        }</p>
+        <p class="admin-note" style="margin-top:0">
+          This pushes your updated <strong>Events calendar</strong> and <strong>Website pictures</strong> live right now.
+          Your live Toast POS menu is never affected, and you can undo anytime from <strong>Publish History</strong>.
+        </p>
         ${
           CLOUD
             ? ""
@@ -600,7 +435,7 @@
         <p id="admin-publish-status" class="admin-publish-status" hidden></p>`,
       footerHtml: `
         <button type="button" class="btn btn-outline admin-btn-sm" data-admin-modal-close>Cancel</button>
-        <button type="button" class="btn btn-primary admin-btn-sm" id="admin-publish-confirm">Publish live</button>`,
+        <button type="button" class="btn btn-primary btn-push-live admin-btn-sm" id="admin-publish-confirm">Push to Live now</button>`,
       onMount: (root) => {
         const passwordInput = root.querySelector("#admin-publish-password");
         const statusEl = root.querySelector("#admin-publish-status");
@@ -611,40 +446,46 @@
         confirmBtn?.addEventListener("click", async () => {
           const password = (passwordInput?.value || "").trim();
           if (!password && !CLOUD) {
-            toast("Enter the admin password to publish live.");
+            toast("Enter your password to push live.");
             passwordInput?.focus();
             return;
           }
 
           confirmBtn.disabled = true;
-          confirmBtn.textContent = "Publishing…";
+          confirmBtn.textContent = "Pushing live…";
           if (statusEl) {
             statusEl.hidden = false;
-            statusEl.textContent = CLOUD ? "Saving draft and publishing…" : "Saving draft and sending to publish bridge…";
+            statusEl.textContent = "Saving changes and uploading photos…";
           }
 
           try {
             await saveTab(tab, { quiet: true });
-            const result = await WSConfig.publishContent({ adminPassword: password, sourceTab: tab });
+            const result = await WSConfig.publishContent({
+              adminPassword: password,
+              sourceTab: tab,
+              sections: PUBLISH_SECTIONS,
+            });
             if (statusEl) {
-              statusEl.textContent = CLOUD ? "Published. Confirming the live site…" : "Published to GitHub. Waiting for the live site to refresh…";
+              statusEl.textContent = "Published! Confirming live site…";
             }
-            if (!CLOUD) toast("Publish sent. Waiting for GitHub Pages…");
-            const live = await WSConfig.waitForPublishLive(result.versionId, { attempts: 24, intervalMs: 5000 });
+            const live = await WSConfig.waitForPublishLive(result.versionId, {
+              attempts: CLOUD ? 10 : 24,
+              intervalMs: CLOUD ? 1200 : 5000,
+            });
             await WSConfig.finalizeLocalAfterPublish();
             await loadAll();
             g.closeAdminModal();
             await renderTab();
             if (live.live) {
-              toast("Live site updated successfully.");
+              toast("Live site updated! Your events & pictures are live now.");
             } else {
-              toast("Publish completed. Live site may still be refreshing — check again in a minute.");
+              toast("Push completed! Refresh the live site in a few seconds to see your changes.");
             }
           } catch (err) {
-            if (statusEl) statusEl.textContent = err.message || "Publish failed.";
-            toast(err.message || "Publish failed.");
+            if (statusEl) statusEl.textContent = err.message || "Push to live failed.";
+            toast(err.message || "Push to live failed.");
             confirmBtn.disabled = false;
-            confirmBtn.textContent = "Publish live";
+            confirmBtn.textContent = "Push to Live now";
           }
         });
       },
@@ -670,26 +511,11 @@
             WSConfig.save("site", state.site);
           }
           break;
-        case "menus":
-          state.menus = panel._getMenus ? panel._getMenus() : g.collectMenus(panel, state.menus);
-          WSConfig.save("menus", state.menus);
-          break;
-        case "pages":
-          if (panel._collectPagesDraft) {
-            const draft = panel._collectPagesDraft({ site: state.site, promos: state.promos });
-            state.site = draft.site;
-            state.promos = draft.promos;
+        case "pictures":
+          if (panel._collectPicturesSite) {
+            state.site = panel._collectPicturesSite(state.site);
             WSConfig.save("site", state.site);
-            WSConfig.save("promos", state.promos);
           }
-          break;
-        case "social":
-          return true;
-        case "staff-scheduling":
-          state.staffSchedule = panel._getStaffSchedule
-            ? panel._getStaffSchedule()
-            : await WSConfig.get("staffSchedule");
-          WSConfig.save("staffSchedule", state.staffSchedule);
           break;
         default:
           return false;
@@ -697,11 +523,7 @@
       panel._refreshPagePreview?.();
       panel._clearUnsaved?.();
       if (!opts.quiet) {
-        toast(
-          tab === "staff-scheduling"
-            ? "Week board saved on this device. Publish for staff when everyone should see the same week."
-            : "Draft saved on this device. Use Publish live when ready for everyone to see it."
-        );
+        toast("Draft saved on this device. Click Push to Live when ready for visitors to see it.");
       }
       return true;
     } catch (e) {
@@ -723,14 +545,6 @@
       return;
     }
     if (WSConfig.isAuthed()) {
-      if (WSConfig.canSocialPost?.() && !WSConfig.hasBridgeCredentials?.()) {
-        WSConfig.logout();
-        try {
-          sessionStorage.setItem("ws-admin-reauth-reason", "bridge-credentials");
-        } catch (_) {}
-        renderLogin();
-        return;
-      }
       await initApp();
     } else {
       renderLogin();

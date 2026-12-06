@@ -128,7 +128,7 @@
     const me = window.WSConfig.getSessionUser?.() || {};
     const isOwner = me.role === "owner";
     panel.innerHTML = `
-      <p class="admin-note">Each person gets their own login. Owners manage logins and can restore versions; editors can publish; staff can draft and use the schedule.</p>
+      <p class="admin-note">Each person gets their own login. Owners manage logins and can undo publishes; editors can update events &amp; pictures and Push to Live.</p>
       <div class="admin-card" id="ws-users">${isOwner ? '<p class="admin-note">Loading…</p>' : ""}</div>
       ${
         isOwner

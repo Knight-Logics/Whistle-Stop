@@ -873,7 +873,9 @@ window.WSAdminGUI = (function () {
           });
         }
       });
-      if (gallery.length) ep.gallery = gallery.filter((g) => g.image);
+      if (scope.querySelector("#events-gallery-rows") || gallery.length) {
+        ep.gallery = gallery.filter((g) => g.image);
+      }
 
       siteData.heroes.events = siteData.heroes.events || { panels: ["", "", "", ""] };
       siteData.heroes.events.eyebrow =
@@ -1514,7 +1516,7 @@ window.WSAdminGUI = (function () {
 
     panel.innerHTML = `
       ${campaignDraft ? `<div class="admin-campaign-promote-banner" role="note"><strong>From Campaign Calendar:</strong> “${esc(campaignDraft.title)}” is ready to schedule. <button type="button" class="btn btn-primary btn-sm" id="apply-campaign-draft">Add as performance</button><button type="button" class="btn btn-secondary btn-sm" id="dismiss-campaign-draft">Dismiss</button></div>` : ""}
-      <p class="admin-note">Click anything in the preview to edit it. <strong>Month at a glance</strong> is the full calendar. <strong>Recurring favorites</strong> and <strong>Coming up</strong> are photo cards from weekly nights and one-off performances. <em>Save draft</em> then <em>Publish live</em> when ready.</p>
+      <p class="admin-note">Click any date or event on the preview below to edit it, or use the buttons above. Click <strong>Push to Live</strong> in the top right when you want changes on the live website.</p>
       <div class="admin-draft-full">
         <div class="admin-draft-full__toolbar">
           <div>
@@ -1523,6 +1525,7 @@ window.WSAdminGUI = (function () {
           <div class="admin-draft-full__toolbar-actions">
             <button type="button" class="btn btn-primary admin-btn-sm" id="add-perf">+ Add performance</button>
             <button type="button" class="btn btn-primary admin-btn-sm" id="events-add-weekly">+ Add weekly event</button>
+            <button type="button" class="btn btn-outline admin-btn-sm" id="events-open-bulk">All events list</button>
           </div>
         </div>
         <iframe id="events-page-iframe" class="admin-preview-frame admin-events-preview-frame" title="Events page draft preview" src="about:blank"></iframe>
@@ -1568,6 +1571,7 @@ window.WSAdminGUI = (function () {
     panel.querySelector("#events-add-weekly")?.addEventListener("click", () =>
       openEventsDayModal(new Date().toISOString().slice(0, 10), { expandAdd: true, addType: "weekly" })
     );
+    panel.querySelector("#events-open-bulk")?.addEventListener("click", () => openEventsBulkModal("performances"));
 
     panel.querySelector("#apply-campaign-draft")?.addEventListener("click", () => {
       if (!campaignDraft) return;
@@ -3664,6 +3668,217 @@ window.WSAdminGUI = (function () {
     });
   }
 
+  function renderPictures(panel, site, images) {
+    const baseSite = JSON.parse(JSON.stringify(site || {}));
+    baseSite.homepage = baseSite.homepage || {};
+    baseSite.homepage.gallery = Array.isArray(baseSite.homepage.gallery) ? baseSite.homepage.gallery : [];
+    baseSite.pages = baseSite.pages || {};
+    baseSite.pages.events = baseSite.pages.events || {};
+    baseSite.pages.events.gallery = Array.isArray(baseSite.pages.events.gallery) ? baseSite.pages.events.gallery : [];
+    baseSite.heroes = baseSite.heroes || {};
+    baseSite.heroes.events = baseSite.heroes.events || { panels: ["", "", "", ""] };
+
+    let nextPicKey = 1;
+    function picRowHtml(prefix, g, tags) {
+      const k = `p${nextPicKey++}`;
+      return `
+        <div class="admin-list-item" data-pic-row="${prefix}" data-pic-key="${k}">
+          <div class="admin-list-item-head">
+            <strong class="admin-pic-row-title">Photo</strong>
+            <div class="admin-pic-card-actions">
+              <button type="button" class="btn btn-outline admin-btn-sm" data-pic-move="-1" title="Move up">↑ Up</button>
+              <button type="button" class="btn btn-outline admin-btn-sm" data-pic-move="1" title="Move down">↓ Down</button>
+              <button type="button" class="btn btn-outline admin-btn-sm" data-pic-remove>Remove</button>
+            </div>
+          </div>
+          <div class="admin-form-grid cols-2">
+            ${field("Caption (shown under photo)", `<input data-field="${prefix}.${k}.caption" value="${esc(g.caption || "")}" placeholder="e.g. Live music on the patio" />`)}
+            ${field("Description (alt text)", `<input data-field="${prefix}.${k}.alt" value="${esc(g.alt || "")}" placeholder="Short photo description" />`)}
+          </div>
+          ${photoGroupHtml({
+            groupId: `${prefix}-${k}`,
+            fieldName: `${prefix}.${k}.image`,
+            groupData: { image: g.image, paths: g.paths, excludedPaths: g.excludedPaths },
+            imagesData: images,
+            tags,
+            label: "Choose or upload photo",
+            skipAlt: true,
+          })}
+        </div>`;
+    }
+
+    function renumberRows(container) {
+      if (!container) return;
+      [...container.querySelectorAll("[data-pic-row]")].forEach((row, idx, arr) => {
+        const title = row.querySelector(".admin-pic-row-title");
+        if (title) title.textContent = `Photo ${idx + 1}`;
+        const up = row.querySelector('[data-pic-move="-1"]');
+        const down = row.querySelector('[data-pic-move="1"]');
+        if (up) up.disabled = idx === 0;
+        if (down) down.disabled = idx === arr.length - 1;
+      });
+    }
+
+    function collectGalleryFrom(container, prefix) {
+      const items = [];
+      container?.querySelectorAll(`[data-pic-row="${prefix}"]`).forEach((row) => {
+        const k = row.dataset.picKey;
+        const group = row.querySelector("[data-photo-group]");
+        const caption = row.querySelector(`[data-field="${prefix}.${k}.caption"]`)?.value.trim() || "";
+        const alt = row.querySelector(`[data-field="${prefix}.${k}.alt"]`)?.value.trim() || "";
+        const g = group ? readPhotoGroup(group) : { active: "", paths: [], excluded: [] };
+        if (!g.active) return;
+        const entry = { image: g.active, caption, alt: alt || caption };
+        if (g.paths?.length) entry.paths = g.paths;
+        if (g.excluded?.length) entry.excludedPaths = g.excluded;
+        items.push(entry);
+      });
+      return items;
+    }
+
+    function collectPicturesSite(siteOverride) {
+      const out = JSON.parse(JSON.stringify(siteOverride || baseSite));
+      out.homepage = out.homepage || {};
+      out.homepage.gallery = collectGalleryFrom(panel.querySelector("#pic-home-rows"), "hpPic");
+      out.pages = out.pages || {};
+      out.pages.events = out.pages.events || {};
+      out.pages.events.gallery = collectGalleryFrom(panel.querySelector("#pic-events-rows"), "evPic");
+      out.heroes = out.heroes || {};
+      out.heroes.events = out.heroes.events || { panels: ["", "", "", ""] };
+      out.heroes.events.panels = [0, 1, 2, 3].map((i) => readHeroPanelValue(panel, "events", i));
+      syncHeroPhotoMeta("events", panel, out.heroes.events);
+      return out;
+    }
+
+    function syncPreview() {
+      if (window.WSConfig) WSConfig.savePreview("site", collectPicturesSite());
+      panel._markUnsaved?.();
+    }
+
+    panel.innerHTML = `
+      <p class="admin-note">Upload new pictures from your phone or computer, swap existing ones, change captions, or reorder them. Click <strong>Push to Live</strong> in the top right when you want your updates on the live website.</p>
+      <div class="admin-pic-tabs" role="tablist" aria-label="Website picture areas">
+        <button type="button" class="admin-events-tab is-active" role="tab" aria-selected="true" data-pic-tab="home">Homepage Gallery (${baseSite.homepage.gallery.length})</button>
+        <button type="button" class="admin-events-tab" role="tab" aria-selected="false" data-pic-tab="events">Events Page Gallery (${baseSite.pages.events.gallery.length})</button>
+        <button type="button" class="admin-events-tab" role="tab" aria-selected="false" data-pic-tab="banner">Events Page Banner (4)</button>
+      </div>
+
+      <section class="admin-card admin-pic-section" data-pic-panel="home">
+        <div class="admin-list-item-head" style="margin-bottom:0.75rem">
+          <div>
+            <h3 style="margin:0">Homepage Photo Gallery</h3>
+            <p class="admin-note" style="margin:0.25rem 0 0">Shown in the photo strip on the main homepage.</p>
+          </div>
+          <button type="button" class="btn btn-primary admin-btn-sm" id="pic-add-home">+ Add homepage photo</button>
+        </div>
+        <div id="pic-home-rows">
+          ${baseSite.homepage.gallery
+            .map((g) => picRowHtml("hpPic", g, ["gallery", "food", "drinks", "music", "ambiance"]))
+            .join("")}
+        </div>
+      </section>
+
+      <section class="admin-card admin-pic-section" data-pic-panel="events" hidden>
+        <div class="admin-list-item-head" style="margin-bottom:0.75rem">
+          <div>
+            <h3 style="margin:0">Events Page Photo Gallery</h3>
+            <p class="admin-note" style="margin:0.25rem 0 0">Shown in the gallery section at the bottom of the Events page.</p>
+          </div>
+          <button type="button" class="btn btn-primary admin-btn-sm" id="pic-add-events">+ Add events photo</button>
+        </div>
+        <div id="pic-events-rows">
+          ${baseSite.pages.events.gallery.map((g) => picRowHtml("evPic", g, ["gallery", "events", "music"])).join("")}
+        </div>
+      </section>
+
+      <section class="admin-card admin-pic-section" data-pic-panel="banner" hidden>
+        <h3 style="margin-top:0">Events Page Header Banner (4 Photos)</h3>
+        <p class="admin-note" style="margin-top:0">These 4 photos form the collage header at the top of the Events page.</p>
+        <div id="pic-events-banner">
+          ${heroPanelsEditorHtml("events", baseSite.heroes, images, ["hero", "gallery", "events"])}
+        </div>
+      </section>`;
+
+    const homeRows = panel.querySelector("#pic-home-rows");
+    const eventsRows = panel.querySelector("#pic-events-rows");
+    renumberRows(homeRows);
+    renumberRows(eventsRows);
+
+    function updateTabCounts() {
+      const hBtn = panel.querySelector('[data-pic-tab="home"]');
+      const eBtn = panel.querySelector('[data-pic-tab="events"]');
+      if (hBtn) hBtn.textContent = `Homepage Gallery (${homeRows.querySelectorAll("[data-pic-row]").length})`;
+      if (eBtn) eBtn.textContent = `Events Page Gallery (${eventsRows.querySelectorAll("[data-pic-row]").length})`;
+    }
+
+    panel.querySelectorAll("[data-pic-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.picTab;
+        panel.querySelectorAll("[data-pic-tab]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panel.querySelectorAll("[data-pic-panel]").forEach((sec) => {
+          sec.hidden = sec.dataset.picPanel !== target;
+        });
+      });
+    });
+
+    function addGalleryRow(container, prefix, tags, defaultImg) {
+      container.insertAdjacentHTML("beforeend", picRowHtml(prefix, { caption: "", alt: "", image: defaultImg }, tags));
+      const newRow = container.lastElementChild;
+      const newGroup = newRow?.querySelector("[data-photo-group]");
+      if (newGroup) refreshPhotoGroupPicker(newGroup, images, tags);
+      renumberRows(container);
+      updateTabCounts();
+      syncPreview();
+      newRow?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+    }
+
+    panel.querySelector("#pic-add-home")?.addEventListener("click", () =>
+      addGalleryRow(homeRows, "hpPic", ["gallery", "food", "drinks", "music", "ambiance"], "assets/gallery/WSGoodTimes.webp")
+    );
+    panel.querySelector("#pic-add-events")?.addEventListener("click", () =>
+      addGalleryRow(eventsRows, "evPic", ["gallery", "events", "music"], "assets/gallery/WSGoodTimes.webp")
+    );
+
+    panel.addEventListener("click", (e) => {
+      const moveBtn = e.target.closest("[data-pic-move]");
+      if (moveBtn) {
+        const row = moveBtn.closest("[data-pic-row]");
+        const container = row?.parentElement;
+        if (!row || !container) return;
+        const dir = Number(moveBtn.dataset.picMove);
+        if (dir < 0 && row.previousElementSibling) {
+          container.insertBefore(row, row.previousElementSibling);
+        } else if (dir > 0 && row.nextElementSibling) {
+          container.insertBefore(row.nextElementSibling, row);
+        }
+        renumberRows(container);
+        syncPreview();
+        return;
+      }
+      const removeBtn = e.target.closest("[data-pic-remove]");
+      if (removeBtn) {
+        const row = removeBtn.closest("[data-pic-row]");
+        const container = row?.parentElement;
+        if (!row || !container) return;
+        row.remove();
+        renumberRows(container);
+        updateTabCounts();
+        syncPreview();
+      }
+    });
+
+    panel.addEventListener("input", (e) => {
+      if (e.target.matches("[data-field]")) syncPreview();
+    });
+
+    bindPhotoGroups(panel, images, syncPreview, ["gallery", "events", "food", "music"]);
+    panel._collectPicturesSite = collectPicturesSite;
+  }
+
   return {
     openAdminModal,
     closeAdminModal,
@@ -3671,6 +3886,7 @@ window.WSAdminGUI = (function () {
     collectSocial,
     renderEvents,
     collectEvents,
+    renderPictures,
     renderMenus,
     collectMenus,
     syncMenuSection,
