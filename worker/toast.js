@@ -71,6 +71,10 @@ function fnv1aHex(str) {
 }
 
 export const OVERLAY_VERSION = `ov-${fnv1aHex(JSON.stringify(defaultMenuOverrides))}`;
+export const AUDIT_SCHEMA_VERSION = "v2-partner-markup";
+export const DEFAULT_TARGET_COMMISSION_PCT = 30;
+export const DEFAULT_PARTNER_MARKUP_PCT = 32.5;
+export const DEFAULT_PARTNER_MODIFIERS_MARKED_UP = true;
 
 export function toastConfigured(env) {
   return Boolean(env.TOAST_CLIENT_ID && env.TOAST_CLIENT_SECRET && env.TOAST_RESTAURANT_GUID);
@@ -459,17 +463,97 @@ function collectMenuModifierGroupIds(toastMenu) {
   return [...ids];
 }
 
-export function auditToastDeliveryReadiness(raw, { targetCommissionPct = 30 } = {}) {
-  const pct = Number.isFinite(Number(targetCommissionPct)) ? Number(targetCommissionPct) : 30;
+export function auditToastDeliveryReadiness(
+  raw,
+  {
+    targetCommissionPct = DEFAULT_TARGET_COMMISSION_PCT,
+    partnerMarkupPct = DEFAULT_PARTNER_MARKUP_PCT,
+    partnerModifiersMarkedUp = DEFAULT_PARTNER_MODIFIERS_MARKED_UP,
+  } = {}
+) {
+  const pct = Number.isFinite(Number(targetCommissionPct)) ? Number(targetCommissionPct) : DEFAULT_TARGET_COMMISSION_PCT;
   const c = Math.max(0, Math.min(0.95, pct / 100));
   const requiredMarkupRatio = c / (1 - c);
+  const requiredMarkupPct = round2(requiredMarkupRatio * 100);
+  const markupPct = Number.isFinite(Number(partnerMarkupPct)) ? Number(partnerMarkupPct) : DEFAULT_PARTNER_MARKUP_PCT;
+  const modifiersMarkedUp = Boolean(partnerModifiersMarkedUp);
+  const netRetentionRatio = (1 + markupPct / 100) * (1 - c);
+  const netRetentionPct = round2(netRetentionRatio * 100);
+  const sampleBurgerDelta = round2(17 * netRetentionRatio - 17);
 
   const menus = Array.isArray(raw && raw.menus) ? raw.menus : [];
-  const mainMenu = menus.find((m) => String(m && m.name || "").trim().toLowerCase() === "main menu") || null;
-  const deliveryMenu = menus.find((m) => String(m && m.name || "").trim().toLowerCase() === "delivery menu") || null;
-  const deliveryMenuPresent = Boolean(deliveryMenu);
+  const mainMenu = menus.find((m) => String((m && m.name) || "").trim().toLowerCase() === "main menu") || null;
+  const deliveryMenu = menus.find((m) => String((m && m.name) || "").trim().toLowerCase() === "delivery menu") || null;
+  const legacyGrubhubDeliveryMenuPresent = Boolean(deliveryMenu);
 
-  // 1. Alcohol or promo menus still exposed to TOAST_ONLINE_ORDERING or ORDERING_PARTNERS
+  // 1. Main Menu must be mapped to ORDERING_PARTNERS (DoorDash & Uber Eats pull Main Menu + partner %)
+  const mainVis = mainMenu ? normalizeVisibility(mainMenu.visibility) : [];
+  const mainMenuOnPartners = Boolean(mainMenu && mainVis.includes("ORDERING_PARTNERS"));
+
+  // 2. Partner markup % break-even & modifier markup toggle (from Toast Web Third-Party Ordering config)
+  const partnerMarkupBreaksEven = netRetentionRatio >= 0.9999;
+
+  // 3. Pre-Modifier incompatibilities on Main Menu (Toast Third-Party Ordering rejects Pre-Modifier Groups)
+  const mgRefs = (raw && raw.modifierGroupReferences) || {};
+  const preRefs = (raw && raw.preModifierGroupReferences) || {};
+  const preModByKey = new Map();
+  const affectedMainItemsAll = new Set();
+
+  if (mainMenu) {
+    const walkPreMods = (groups, inheritedGroupModIds = []) => {
+      for (const grp of groups || []) {
+        const gModIds = [
+          ...inheritedGroupModIds,
+          ...((grp && grp.modifierGroupReferences) || []).map((id) => String(id)),
+        ];
+        for (const it of (grp && grp.menuItems) || []) {
+          const itemKey = it.guid || `${cleanText(grp.name)}::${cleanText(it.name)}`;
+          const itemModIds = new Set([
+            ...gModIds,
+            ...((it && it.modifierGroupReferences) || []).map((id) => String(id)),
+          ]);
+          for (const refId of itemModIds) {
+            const mg = mgRefs[refId];
+            if (!mg) continue;
+            const preRef = mg.preModifierGroupReference;
+            if (preRef === null || preRef === undefined) continue;
+            const mgVis = normalizeVisibility(mg.visibility);
+            if (!mgVis.includes("ORDERING_PARTNERS")) continue;
+            const dedupeKey = mg.guid ? `g:${mg.guid}` : `r:${refId}`;
+            const preObj = preRefs[String(preRef)];
+            const preName = preObj ? cleanText(preObj.name) : `PreMod#${preRef}`;
+            let rec = preModByKey.get(dedupeKey);
+            if (!rec) {
+              rec = {
+                groupName: cleanText(mg.name),
+                guid: mg.guid || null,
+                preModifierGroupName: preName,
+                items: new Set(),
+              };
+              preModByKey.set(dedupeKey, rec);
+            }
+            rec.items.add(itemKey);
+            affectedMainItemsAll.add(itemKey);
+          }
+        }
+        if (Array.isArray(grp && grp.menuGroups) && grp.menuGroups.length) {
+          walkPreMods(grp.menuGroups, gModIds);
+        }
+      }
+    };
+    walkPreMods(mainMenu.menuGroups || []);
+  }
+
+  const preModifierIncompatibilities = [...preModByKey.values()]
+    .map((r) => ({
+      groupName: r.groupName,
+      guid: r.guid,
+      preModifierGroupName: r.preModifierGroupName,
+      affectedMainItemsCount: r.items.size,
+    }))
+    .sort((a, b) => a.groupName.localeCompare(b.groupName));
+
+  // 4. Alcohol or promo menus still exposed to TOAST_ONLINE_ORDERING or ORDERING_PARTNERS
   const alcoholOrPromoOnline = [];
   for (const m of menus) {
     const mName = String((m && m.name) || "").trim();
@@ -481,285 +565,56 @@ export function auditToastDeliveryReadiness(raw, { targetCommissionPct = 30 } = 
     }
   }
 
-  // 2. Main Menu / Seasonal Menu exposed on ORDERING_PARTNERS without delivery markups
-  const unmarkedMenusOnPartners = [];
-  if (mainMenu && deliveryMenuPresent) {
-    const mainVis = normalizeVisibility(mainMenu.visibility);
-    if (mainVis.includes("ORDERING_PARTNERS")) {
-      unmarkedMenusOnPartners.push({
-        menu: mainMenu.name,
-        visibility: mainVis,
-        reason: "main_menu_on_ordering_partners",
-      });
-    }
-  }
+  // Non-blocking advisories
+  const seasonalMenusOnPartners = [];
   for (const m of menus) {
     const mName = String((m && m.name) || "").trim();
     if (!/^seasonal\s+menu/i.test(mName)) continue;
     const vis = normalizeVisibility(m.visibility);
     if (vis.includes("ORDERING_PARTNERS")) {
-      unmarkedMenusOnPartners.push({
-        menu: mName,
-        visibility: vis,
-        reason: "seasonal_menu_on_ordering_partners",
-      });
-    }
-  }
-
-  // 2b. Delivery Menu own visibility audit (must be ORDERING_PARTNERS only — never POS/KIOSK/TOAST_ONLINE_ORDERING)
-  const deliveryMenuVisibilityLeaks = [];
-  if (deliveryMenuPresent) {
-    const delivVis = normalizeVisibility(deliveryMenu.visibility);
-    if (!delivVis.includes("ORDERING_PARTNERS")) {
-      deliveryMenuVisibilityLeaks.push({
-        menu: deliveryMenu.name,
-        visibility: delivVis,
-        reason: "delivery_menu_missing_ordering_partners",
-      });
-    }
-    const forbiddenChannels = delivVis.filter(
-      (v) => v === "POS" || v === "KIOSK" || v === "TOAST_ONLINE_ORDERING"
-    );
-    if (forbiddenChannels.length > 0) {
-      deliveryMenuVisibilityLeaks.push({
-        menu: deliveryMenu.name,
-        visibility: delivVis,
-        forbiddenChannels,
-        reason: "delivery_menu_exposed_to_non_partner_channel",
-      });
-    }
-  }
-
-  const mainItems = collectRawMenuItems(mainMenu);
-  const deliveryItems = collectRawMenuItems(deliveryMenu);
-
-  const mainByNorm = new Map();
-  for (const it of mainItems) {
-    if (!mainByNorm.has(it.norm)) mainByNorm.set(it.norm, it);
-  }
-  const deliveryByNorm = new Map();
-  for (const it of deliveryItems) {
-    if (!deliveryByNorm.has(it.norm)) deliveryByNorm.set(it.norm, it);
-  }
-
-  // 3. Delivery Menu items priced below dine-in or below commission break-even
-  let cheaperThanDineInCount = 0;
-  let underBreakevenCount = 0;
-  let checkedCount = 0;
-  const underBreakevenAll = [];
-
-  if (deliveryMenuPresent) {
-    for (const dit of deliveryItems) {
-      if (!Number.isFinite(dit.price) || dit.price <= 0) continue;
-      const mit = mainByNorm.get(dit.norm);
-      if (!mit || !Number.isFinite(mit.price) || mit.price <= 0) continue;
-      checkedCount += 1;
-      const mainPrice = mit.price;
-      const deliveryPrice = dit.price;
-      const netAfterCommission = deliveryPrice * (1 - c);
-      const cheaperThanDineIn = deliveryPrice < mainPrice - 0.005;
-      const underBreakeven = netAfterCommission < mainPrice - 0.005;
-      if (cheaperThanDineIn) cheaperThanDineInCount += 1;
-      if (underBreakeven) {
-        underBreakevenCount += 1;
-        underBreakevenAll.push({
-          name: dit.name,
-          group: dit.group,
-          mainPrice: round2(mainPrice),
-          deliveryPrice: round2(deliveryPrice),
-          netAfterCommission: round2(netAfterCommission),
-          requiredPrice: round2(mainPrice / (1 - c)),
-          lossPerOrder: round2(mainPrice - netAfterCommission),
-          cheaperThanDineIn,
-        });
-      }
-    }
-  }
-
-  underBreakevenAll.sort((a, b) => b.lossPerOrder - a.lossPerOrder || a.name.localeCompare(b.name));
-  const underMarginItems = {
-    checkedCount,
-    cheaperThanDineInCount,
-    underBreakevenCount,
-    worstLossDollars: underBreakevenAll.length ? underBreakevenAll[0].lossPerOrder : 0,
-    samples: underBreakevenAll.slice(0, 10),
-  };
-
-  // 4. Discontinued items still present on Delivery Menu (not on Main Menu)
-  const discontinuedOnDelivery = [];
-  if (deliveryMenuPresent) {
-    for (const [key, dit] of deliveryByNorm.entries()) {
-      if (!mainByNorm.has(key)) {
-        discontinuedOnDelivery.push({
-          name: dit.name,
-          group: dit.group,
-          price: Number.isFinite(dit.price) ? round2(dit.price) : null,
-        });
-      }
-    }
-  }
-
-  // 5. Priced Main Menu items missing from Delivery Menu (excluding pickup-only Grouper allowlist)
-  const missingFromDelivery = [];
-  if (deliveryMenuPresent) {
-    for (const [key, mit] of mainByNorm.entries()) {
-      if (!Number.isFinite(mit.price) || mit.price <= 0) continue;
-      if (PICKUP_ONLY_ALLOWED_ITEMS.has(key)) continue;
-      if (!deliveryByNorm.has(key)) {
-        missingFromDelivery.push({
-          name: mit.name,
-          group: mit.group,
-          price: round2(mit.price),
-        });
-      }
-    }
-  }
-
-  // 6. Paid modifier groups shared with Main Menu or under-marked-up on Delivery Menu
-  const unmarkedPaidModifiers = [];
-  const mgRefs = (raw && raw.modifierGroupReferences) || {};
-  const moRefs = (raw && raw.modifierOptionReferences) || {};
-
-  if (deliveryMenuPresent && mainMenu) {
-    const resolvePaidOptions = (mg) => {
-      const opts = [];
-      for (const oid of (mg && mg.modifierOptionReferences) || []) {
-        const opt = moRefs[String(oid)];
-        if (!opt) continue;
-        const p = Number(opt.price);
-        if (Number.isFinite(p) && p > 0) {
-          opts.push({ name: cleanText(opt.name), norm: normKey(opt.name), guid: opt.guid || null, price: p });
-        }
-      }
-      return opts;
-    };
-
-    const resolveAllOptions = (mg) => {
-      const byGuid = new Map();
-      const byNorm = new Map();
-      for (const oid of (mg && mg.modifierOptionReferences) || []) {
-        const opt = moRefs[String(oid)];
-        if (!opt) continue;
-        const entry = {
-          name: cleanText(opt.name),
-          norm: normKey(opt.name),
-          guid: opt.guid || null,
-          price: Number(opt.price),
-        };
-        if (entry.guid) byGuid.set(entry.guid, entry);
-        if (entry.norm && !byNorm.has(entry.norm)) byNorm.set(entry.norm, entry);
-      }
-      return { byGuid, byNorm };
-    };
-
-    const mainPaidByGuid = new Map();
-    const mainPaidByRefId = new Map();
-    const mainPaidByBaseName = new Map();
-
-    for (const refId of collectMenuModifierGroupIds(mainMenu)) {
-      const mg = mgRefs[refId];
-      if (!mg) continue;
-      const paidOptions = resolvePaidOptions(mg);
-      if (!paidOptions.length) continue;
-      const rec = { refId, guid: mg.guid || null, name: cleanText(mg.name), paidOptions };
-      mainPaidByRefId.set(refId, rec);
-      if (rec.guid) mainPaidByGuid.set(rec.guid, rec);
-      const baseName = normModGroupBaseName(rec.name);
-      if (baseName && !mainPaidByBaseName.has(baseName)) {
-        mainPaidByBaseName.set(baseName, rec);
-      }
-    }
-
-    const seenDelivKeys = new Set();
-    for (const refId of collectMenuModifierGroupIds(deliveryMenu)) {
-      const dmg = mgRefs[refId];
-      if (!dmg) continue;
-      const dedupeKey = dmg.guid ? `g:${dmg.guid}` : `r:${refId}`;
-      if (seenDelivKeys.has(dedupeKey)) continue;
-      seenDelivKeys.add(dedupeKey);
-
-      let matchedMain = null;
-      let sharedGuid = false;
-      if (dmg.guid && mainPaidByGuid.has(dmg.guid)) {
-        matchedMain = mainPaidByGuid.get(dmg.guid);
-        sharedGuid = true;
-      } else if (mainPaidByRefId.has(refId)) {
-        matchedMain = mainPaidByRefId.get(refId);
-        sharedGuid = true;
-      } else {
-        const baseName = normModGroupBaseName(dmg.name);
-        if (baseName && mainPaidByBaseName.has(baseName)) {
-          matchedMain = mainPaidByBaseName.get(baseName);
-        }
-      }
-      if (!matchedMain) continue;
-
-      const delivOpts = resolveAllOptions(dmg);
-      const badOpts = [];
-      for (const mOpt of matchedMain.paidOptions) {
-        const dOpt = (mOpt.guid && delivOpts.byGuid.get(mOpt.guid)) || delivOpts.byNorm.get(mOpt.norm);
-        const dPrice = dOpt && Number.isFinite(dOpt.price) ? dOpt.price : null;
-        if (dPrice === null) continue;
-        if (dPrice * (1 - c) < mOpt.price - 0.005) {
-          badOpts.push({
-            option: dOpt.name || mOpt.name,
-            mainPrice: round2(mOpt.price),
-            deliveryPrice: round2(dPrice),
-            requiredPrice: round2(mOpt.price / (1 - c)),
-          });
-        }
-      }
-
-      if (badOpts.length > 0) {
-        unmarkedPaidModifiers.push({
-          groupName: cleanText(dmg.name),
-          guid: dmg.guid || null,
-          sharedGuid,
-          underBreakevenOptionsCount: badOpts.length,
-          sampleOptions: badOpts.slice(0, 5),
-        });
-      }
+      seasonalMenusOnPartners.push({ menu: mName, visibility: vis });
     }
   }
 
   const blockers = [];
-  if (!deliveryMenuPresent) blockers.push("missing_delivery_menu");
+  if (!mainMenuOnPartners) blockers.push("main_menu_missing_partners");
+  if (!partnerMarkupBreaksEven) blockers.push("partner_markup_under_breakeven");
+  if (!modifiersMarkedUp) blockers.push("partner_modifiers_unmarked");
+  if (preModifierIncompatibilities.length > 0) blockers.push("pre_modifier_incompatibilities");
   if (alcoholOrPromoOnline.length > 0) blockers.push("alcohol_or_promo_online");
-  if (unmarkedMenusOnPartners.length > 0) blockers.push("unmarked_menus_on_partners");
-  if (deliveryMenuVisibilityLeaks.length > 0) blockers.push("delivery_menu_visibility_leaks");
-  if (underMarginItems.underBreakevenCount > 0) blockers.push("under_margin_items");
-  if (discontinuedOnDelivery.length > 0) blockers.push("discontinued_on_delivery");
-  if (missingFromDelivery.length > 0) blockers.push("missing_from_delivery");
-  if (unmarkedPaidModifiers.length > 0) blockers.push("unmarked_paid_modifiers");
 
   return {
+    schemaVersion: AUDIT_SCHEMA_VERSION,
+    architecture: "main_menu_partner_markup",
     auditedAt: new Date().toISOString(),
     toastLastUpdated: (raw && raw.lastUpdated) || null,
     targetCommissionPct: pct,
+    partnerMarkupPct: markupPct,
+    partnerModifiersMarkedUp: modifiersMarkedUp,
     requiredMarkupRatio: Number(requiredMarkupRatio.toFixed(6)),
-    requiredMarkupPct: round2(requiredMarkupRatio * 100),
-    deliveryMenuPresent,
-    ready: deliveryMenuPresent && blockers.length === 0,
+    requiredMarkupPct,
+    netRetentionPct,
+    sampleBurgerDelta,
+    mainMenuOnPartners,
+    ready: blockers.length === 0,
     blockerCount: blockers.length,
     blockers,
     counts: {
+      preModifierGroups: preModifierIncompatibilities.length,
+      preModifierAffectedItems: affectedMainItemsAll.size,
       alcoholOrPromoOnline: alcoholOrPromoOnline.length,
-      unmarkedMenusOnPartners: unmarkedMenusOnPartners.length,
-      deliveryMenuVisibilityLeaks: deliveryMenuVisibilityLeaks.length,
-      cheaperThanDineIn: underMarginItems.cheaperThanDineInCount,
-      underBreakeven: underMarginItems.underBreakevenCount,
-      discontinuedOnDelivery: discontinuedOnDelivery.length,
-      missingFromDelivery: missingFromDelivery.length,
-      unmarkedPaidModifiers: unmarkedPaidModifiers.length,
+      seasonalMenusOnPartners: seasonalMenusOnPartners.length,
     },
     leaks: {
+      preModifierIncompatibilities,
       alcoholOrPromoOnline,
-      unmarkedMenusOnPartners,
-      deliveryMenuVisibilityLeaks,
-      underMarginItems,
-      discontinuedOnDelivery,
-      missingFromDelivery,
-      unmarkedPaidModifiers,
+    },
+    advisories: {
+      seasonalMenusOnPartners,
+      legacyGrubhubDeliveryMenuPresent,
+      legacyGrubhubNote: legacyGrubhubDeliveryMenuPresent
+        ? "Delivery Menu is Grubhub-only (non-blocking for DoorDash/Uber Eats)."
+        : null,
     },
   };
 }
@@ -767,34 +622,32 @@ export function auditToastDeliveryReadiness(raw, { targetCommissionPct = 30 } = 
 function compactDeliveryAuditForKv(audit) {
   const encoder = new TextEncoder();
   const build = (limit) => ({
+    schemaVersion: audit.schemaVersion,
+    architecture: audit.architecture,
     auditedAt: audit.auditedAt,
     toastLastUpdated: audit.toastLastUpdated,
     targetCommissionPct: audit.targetCommissionPct,
-    requiredMarkupRatio: audit.requiredMarkupRatio,
+    partnerMarkupPct: audit.partnerMarkupPct,
+    partnerModifiersMarkedUp: audit.partnerModifiersMarkedUp,
     requiredMarkupPct: audit.requiredMarkupPct,
-    deliveryMenuPresent: audit.deliveryMenuPresent,
+    netRetentionPct: audit.netRetentionPct,
+    sampleBurgerDelta: audit.sampleBurgerDelta,
+    mainMenuOnPartners: audit.mainMenuOnPartners,
     ready: audit.ready,
     blockerCount: audit.blockerCount,
     blockers: audit.blockers,
     counts: audit.counts,
+    advisories: {
+      seasonalMenusOnPartners: audit.advisories.seasonalMenusOnPartners.slice(0, limit).map((x) => x.menu),
+      legacyGrubhubDeliveryMenuPresent: audit.advisories.legacyGrubhubDeliveryMenuPresent,
+    },
     samples: {
-      alcoholOrPromoOnline: audit.leaks.alcoholOrPromoOnline.slice(0, limit).map((x) => x.menu),
-      unmarkedMenusOnPartners: audit.leaks.unmarkedMenusOnPartners.slice(0, limit).map((x) => x.menu),
-      deliveryMenuVisibilityLeaks: audit.leaks.deliveryMenuVisibilityLeaks.slice(0, limit).map((x) => x.reason),
-      underMarginItems: audit.leaks.underMarginItems.samples.slice(0, limit).map((x) => ({
-        name: x.name,
-        mainPrice: x.mainPrice,
-        deliveryPrice: x.deliveryPrice,
-        requiredPrice: x.requiredPrice,
-        lossPerOrder: x.lossPerOrder,
-      })),
-      discontinuedOnDelivery: audit.leaks.discontinuedOnDelivery.slice(0, limit).map((x) => x.name),
-      missingFromDelivery: audit.leaks.missingFromDelivery.slice(0, limit).map((x) => x.name),
-      unmarkedPaidModifiers: audit.leaks.unmarkedPaidModifiers.slice(0, limit).map((x) => ({
+      preModifierIncompatibilities: audit.leaks.preModifierIncompatibilities.slice(0, limit).map((x) => ({
         groupName: x.groupName,
-        sharedGuid: x.sharedGuid,
-        underBreakevenOptionsCount: x.underBreakevenOptionsCount,
+        guid: x.guid,
+        affectedMainItemsCount: x.affectedMainItemsCount,
       })),
+      alcoholOrPromoOnline: audit.leaks.alcoholOrPromoOnline.slice(0, limit).map((x) => x.menu),
     },
   });
 
@@ -864,6 +717,12 @@ export async function runToastSync(env, { apply = false, actor = "cron", force =
       : [null, null, null];
     const existing = existingRaw ? JSON.parse(existingRaw) : null;
     const lastSync = lastSyncRaw ? JSON.parse(lastSyncRaw) : null;
+    let existingAudit = null;
+    try {
+      existingAudit = existingAuditRaw ? JSON.parse(existingAuditRaw) : null;
+    } catch {
+      existingAudit = null;
+    }
 
     // Warm/reuse cached Toast JWT ONCE before parallel API calls so cold cache never fires 2 logins.
     await getToastToken(env);
@@ -880,7 +739,8 @@ export async function runToastSync(env, { apply = false, actor = "cron", force =
       !force &&
       apply &&
       existing &&
-      existingAuditRaw &&
+      existingAudit &&
+      existingAudit.schemaVersion === AUDIT_SCHEMA_VERSION &&
       lastSync &&
       lastSync.applied &&
       metaLastUpdated &&
@@ -919,7 +779,13 @@ export async function runToastSync(env, { apply = false, actor = "cron", force =
       if (apply) {
         await env.CONTENT.put(LIVE_MENUS_KV_KEY, JSON.stringify(siteMenus));
         try {
-          const deliveryAudit = compactDeliveryAuditForKv(auditToastDeliveryReadiness(raw));
+          const auditOpts = {};
+          if (env.TOAST_TARGET_COMMISSION_PCT) auditOpts.targetCommissionPct = Number(env.TOAST_TARGET_COMMISSION_PCT);
+          if (env.TOAST_PARTNER_MARKUP_PCT) auditOpts.partnerMarkupPct = Number(env.TOAST_PARTNER_MARKUP_PCT);
+          if (env.TOAST_PARTNER_MODIFIERS_MARKED_UP !== undefined) {
+            auditOpts.partnerModifiersMarkedUp = String(env.TOAST_PARTNER_MODIFIERS_MARKED_UP).toLowerCase() !== "false";
+          }
+          const deliveryAudit = compactDeliveryAuditForKv(auditToastDeliveryReadiness(raw, auditOpts));
           await env.CONTENT.put(DELIVERY_AUDIT_KV_KEY, JSON.stringify(deliveryAudit));
         } catch {
           // Never block live menu sync if delivery readiness audit fails
