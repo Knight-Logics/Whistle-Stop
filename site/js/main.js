@@ -77,12 +77,14 @@
   function markActiveNav() {
     const path = location.pathname.split("/").pop() || "index.html";
     const isHome = !path || path === "index.html";
+    const isMenuSub = path.startsWith("menu-") && path.endsWith(".html");
     document.querySelectorAll(".nav-desktop a, .nav-mobile-links a").forEach((a) => {
       const href = a.getAttribute("href") || "";
       const hrefFile = href.split("/").pop() || href;
       const active =
         hrefFile === path ||
-        (isHome && (hrefFile === "index.html" || href === "/" || href === "./"));
+        (isHome && (hrefFile === "index.html" || href === "/" || href === "./")) ||
+        (isMenuSub && a.classList.contains("nav-menu-trigger"));
       a.classList.toggle("active", active);
       if (active) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");

@@ -264,16 +264,16 @@
       {
         "title": "Fried Green Tomatoes",
         "summary": "A Safety Harbor staple — classic, fancy, or on the BLFGT. Worth the trip alone.",
-        "image": "assets/gallery/WSFood2.webp",
-        "alt": "Fried green tomatoes",
+        "image": "assets/menu-items/ws-fried-green-tomatoes.webp",
+        "alt": "Crispy Whistle Stop fried green tomatoes topped with diced red tomato, bacon, feta cheese, cilantro, and house ranch",
         "ctaLabel": "View menu",
         "ctaHref": "menu.html#small-plates"
       },
       {
         "title": "Burgers, Grouper & More",
         "summary": "Original Whistle Stop Burger, fresh Gulf grouper, mac & cheese, and rotating seasonal plates.",
-        "image": "assets/gallery/WSFood3.webp",
-        "alt": "Burgers and bar bites",
+        "image": "assets/menu-items/bbq-burger.webp",
+        "alt": "Whistle Stop burger stacked with crispy onion rings, melted cheddar, bacon, and seasoned fries on the patio",
         "ctaLabel": "Full menus",
         "ctaHref": "menu.html"
       }

@@ -59,7 +59,14 @@
         sig.innerHTML = sigItems
           .map((c, i) => {
             const cls = i % 2 === 0 ? "reveal-left" : "reveal-right";
-            const imgClass = c.title?.toLowerCase().includes("tomato") ? " card-img--food-plate" : "";
+            const imgSrc = String(c.resolvedImage || "");
+            const imgClass = imgSrc.includes("ws-fried-green-tomatoes")
+              ? " card-img--fgt"
+              : imgSrc.includes("bbq-burger")
+                ? " card-img--burger"
+                : imgSrc.includes("WSFood2")
+                  ? " card-img--food-plate"
+                  : "";
             return `
           <article class="card ${cls} visible">
             <div class="card-img${imgClass}"><img src="${escapeHtml(c.resolvedImage)}" alt="${escapeHtml(c.alt || c.title)}" loading="lazy" decoding="async" /></div>
