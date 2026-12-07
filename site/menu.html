@@ -11,11 +11,11 @@
   <link rel="apple-touch-icon" href="assets/logo-160.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" href="assets/gallery/WSDrinks3.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" href="assets/gallery/WSDrinks3-mobile.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
   <link rel="preload" href="assets/gallery/WSFood2.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" /></noscript>
-  <link rel="stylesheet" href="css/main.css?v=46" />
+  <link rel="stylesheet" href="css/main.css?v=49" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3874,7 +3874,7 @@
     <div class="page-hero menu-hero menu-hero--gallery" data-hero="menu">
       <div class="hero-bg hero-bg--grid menu-hero-bg menu-hero-bg--desktop" aria-hidden="true">
         <div class="hero-panel hero-panel--left" data-hero-panel="0">
-          <img loading="lazy" src="assets/gallery/WSFood2.webp" alt="" width="1200" height="1200" decoding="async" fetchpriority="high" />
+          <img src="assets/gallery/WSFood2.webp" alt="" width="1200" height="1200" decoding="sync" fetchpriority="high" />
         </div>
         <div class="hero-panel hero-panel--bottom" data-hero-panel="1">
           <img loading="lazy" src="assets/gallery/WSFood3.webp" alt="" width="1200" height="1600" decoding="async" />
@@ -3888,7 +3888,7 @@
       </div>
       <div class="hero-bg hero-bg--grid menu-hero-bg menu-hero-bg--mobile" aria-hidden="true">
         <div class="hero-panel hero-panel--left" data-hero-panel="0">
-          <img src="assets/gallery/WSDrinks3.webp" alt="" width="1200" height="1200" decoding="async" fetchpriority="high" />
+          <img src="assets/gallery/WSDrinks3-mobile.webp" alt="" width="560" height="560" decoding="sync" fetchpriority="high" />
         </div>
         <div class="hero-panel hero-panel--bottom" data-hero-panel="1">
           <img loading="lazy" src="assets/gallery/WSFood4.webp" alt="" width="1200" height="1200" decoding="async" />
@@ -3899,6 +3899,7 @@
         <h1>Whistle Stop Grill &amp; Bar Menus</h1>
         <p class="script menu-hero-tagline">Real. Good. Food.</p>
         <p>Choose your menu below — same easy selectors as our live site, built for mobile and search engines.</p>
+        <p class="hero-trust-cue" data-gbp-trust>★ 4.4 · 2,191 Google reviews · Safety Harbor landmark since 1995</p>
       </div>
     </div>
 
@@ -3928,10 +3929,10 @@
 
   <footer class="site-footer" data-include="partials/footer.html"></footer>
   <nav class="mobile-cta" data-include="partials/mobile-cta.html"></nav>
-  <script src="js/config-store.js?v=32"></script>
-  <script src="js/site-apply.js?v=11"></script>
-  <script src="js/includes.js"></script>
-  <script src="js/menu-render-core.js?v=24"></script>
+  <script src="js/config-store.js?v=32" defer></script>
+  <script src="js/site-apply.js?v=11" defer></script>
+  <script src="js/includes.js" defer></script>
+  <script src="js/menu-render-core.js?v=24" defer></script>
   <script src="js/pickup-order.js?v=12" defer></script>
   <script src="js/main.js?v=11" defer></script>
   <script src="js/menu.js?v=15" defer></script>

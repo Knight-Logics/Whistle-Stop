@@ -8,6 +8,13 @@
     if (type) el.classList.add(type === "success" ? "is-success" : "is-error");
   }
 
+  function trackEvent(name, params) {
+    if (typeof window.gtag !== "function") return;
+    try {
+      window.gtag("event", name, params || {});
+    } catch (_) {}
+  }
+
   function buildMailto(form, businessEmail) {
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
@@ -48,9 +55,15 @@
 
       if (!form.reportValidity()) return;
 
+      const formData = new FormData(form);
+      const topic = String(formData.get("topic") || "General question").trim();
+      const pagePath = location.pathname || "/contact.html";
+
       if (!endpoint) {
         window.location.href = buildMailto(form, businessEmail);
         setStatus(status, "Opening your email app…", "success");
+        trackEvent("form_submit", { event_category: "conversion", form_id: "contact-form", topic, page_path: pagePath });
+        trackEvent("generate_lead", { event_category: "conversion", form_id: "contact-form", lead_type: topic, page_path: pagePath });
         return;
       }
 
@@ -60,7 +73,7 @@
       try {
         const res = await fetch(endpoint, {
           method: "POST",
-          body: new FormData(form),
+          body: formData,
           headers: { Accept: "application/json" },
         });
         const payload = await res.json().catch(() => ({}));
@@ -68,6 +81,8 @@
         if (res.ok) {
           form.reset();
           setStatus(status, "Thanks — your message was sent. We'll reply soon.", "success");
+          trackEvent("form_submit", { event_category: "conversion", form_id: "contact-form", topic, page_path: pagePath });
+          trackEvent("generate_lead", { event_category: "conversion", form_id: "contact-form", lead_type: topic, page_path: pagePath });
         } else {
           throw new Error(payload.error || "Could not send message.");
         }

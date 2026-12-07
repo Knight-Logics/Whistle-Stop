@@ -212,8 +212,10 @@ h3,
 .ws-header-call {
   flex-direction: row;
   gap: 0;
-  width: 42px;
-  height: 42px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   justify-content: center;
   border-radius: 50%;
   border: 2px solid var(--lime);
@@ -824,10 +826,11 @@ html.ws-js .header-nav .nav-desktop a {
 
   .ws-header-call {
     width: auto;
-    height: 40px;
-    min-width: 0;
+    height: auto;
+    min-width: 44px;
+    min-height: 44px;
     gap: 0.35rem;
-    padding: 0.25rem 0.55rem;
+    padding: 0.35rem 0.65rem;
     border-radius: 999px;
   }
 
@@ -1095,7 +1098,8 @@ body.nav-open {
   border-left: 0;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   transform: translateX(100%);
-  transition: transform 0.4s var(--ease-out);
+  visibility: hidden;
+  transition: transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
   z-index: 1001;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -1103,6 +1107,8 @@ body.nav-open {
 
 .nav-mobile.open {
   transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.4s var(--ease-out), visibility 0s linear 0s;
 }
 
 .nav-mobile-inner {
@@ -1127,14 +1133,16 @@ body.nav-open {
 }
 
 .nav-mobile-links a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--chalk-light);
   line-height: 1.25;
 }
@@ -1153,8 +1161,9 @@ body.nav-open {
 
 .nav-mobile-ctas .btn {
   width: 100%;
+  min-height: 44px;
   font-size: 0.78rem;
-  padding: 0.55rem 0.75rem;
+  padding: 0.65rem 0.75rem;
 }
 
 .nav-mobile-socials {
@@ -1314,8 +1323,9 @@ body.nav-open {
 }
 
 .hero-panel--left {
-  transform: translateX(-105%);
-  animation: heroPanelFromLeft 0.95s var(--ease-out) 0.08s forwards;
+  opacity: 1;
+  transform: none;
+  animation: none;
 }
 
 .hero-panel--bottom {
@@ -1886,8 +1896,8 @@ section {
 }
 
 .tag.music {
-  background: rgba(199, 125, 255, 0.2);
-  color: var(--purple);
+  background: rgba(199, 125, 255, 0.18);
+  color: #dfb3ff;
 }
 
 /* Reviews */
@@ -3824,13 +3834,43 @@ body.admin-body #ws-install-banner.is-ios-top {
     gap: 2px;
   }
 
+  .page-hero-bg--mobile .hero-panel,
+  .menu-hero-bg--mobile .hero-panel,
+  .page-hero-bg--mobile .hero-panel--bottom,
+  .menu-hero-bg--mobile .hero-panel--bottom {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
   .page-hero-bg--mobile .hero-panel--bottom,
   .menu-hero-bg--mobile .hero-panel--bottom {
     grid-column: 2;
     grid-row: 1;
-    transform: translateX(105%);
-    animation: heroPanelFromRight 0.95s var(--ease-out) 0.2s forwards;
   }
+}
+
+.page-hero .reveal,
+.page-hero .reveal.stagger-1,
+.page-hero .reveal.stagger-2,
+.hero .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-trust-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(14, 18, 14, 0.72);
+  border: 1px solid rgba(198, 241, 53, 0.35);
+  color: #f7f3ea;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .page-hero-overlay,
@@ -4161,8 +4201,13 @@ body.admin-body #ws-install-banner.is-ios-top {
   }
 
   .menu-item-order-btn {
-    font-size: 0.58rem;
-    padding: 0.4rem 0.75rem;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    padding: 0.55rem 0.9rem;
   }
 }
 

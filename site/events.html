@@ -11,10 +11,11 @@
   <link rel="apple-touch-icon" href="assets/logo-160.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" href="assets/gallery/WSGirls.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="assets/gallery/WSGirls-mobile.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" href="assets/gallery/WSGirls.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" /></noscript>
-  <link rel="stylesheet" href="css/main.css?v=44" />
+  <link rel="stylesheet" href="css/main.css?v=49" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -277,7 +278,10 @@
     <div class="page-hero page-hero--gallery" data-hero="events" data-admin-section="hero-photos">
       <div class="hero-bg hero-bg--grid page-hero-bg--desktop" aria-hidden="true">
         <div class="hero-panel hero-panel--left" data-hero-panel="0">
-          <img loading="lazy" src="assets/gallery/WSGirls.webp" alt="" width="1200" height="1600" decoding="async" fetchpriority="high" />
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/gallery/WSGirls-mobile.webp" type="image/webp" />
+            <img src="assets/gallery/WSGirls.webp" alt="" width="1200" height="1600" decoding="sync" fetchpriority="high" />
+          </picture>
         </div>
         <div class="hero-panel hero-panel--bottom" data-hero-panel="1">
           <img loading="lazy" src="assets/gallery/WSCornHole.webp" alt="" width="1200" height="1200" decoding="async" />
@@ -339,9 +343,9 @@
 
   <footer class="site-footer" data-include="partials/footer.html"></footer>
   <nav class="mobile-cta" data-include="partials/mobile-cta.html"></nav>
-  <script src="js/config-store.js?v=32"></script>
-  <script src="js/site-apply.js?v=14"></script>
-  <script src="js/includes.js"></script>
+  <script src="js/config-store.js?v=32" defer></script>
+  <script src="js/site-apply.js?v=14" defer></script>
+  <script src="js/includes.js" defer></script>
   <script src="js/main.js?v=11" defer></script>
   <script src="js/promos.js?v=14" defer></script>
   <script src="js/events.js?v=22" defer></script>

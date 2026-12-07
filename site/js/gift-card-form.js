@@ -131,6 +131,7 @@
         window.location.href = buildMailto(form, "admin@whistlestopgrill.com");
         setStatus(status, "Opening your email app with your gift card request…", "success");
         trackEvent("form_submit", { event_category: "conversion", form_id: "gift-card-form", fulfillment: mode, value: amt * qty });
+        trackEvent("generate_lead", { event_category: "conversion", form_id: "gift-card-form", fulfillment: mode, value: amt * qty, currency: "USD" });
         return;
       }
 
@@ -159,6 +160,14 @@
             form_id: "gift-card-form",
             fulfillment: mode,
             value: amt * qty,
+            page_path: location.pathname || "/gift-cards.html",
+          });
+          trackEvent("generate_lead", {
+            event_category: "conversion",
+            form_id: "gift-card-form",
+            fulfillment: mode,
+            value: amt * qty,
+            currency: "USD",
             page_path: location.pathname || "/gift-cards.html",
           });
           trackEvent("gift_card_order_request", {

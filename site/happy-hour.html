@@ -19,11 +19,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" href="assets/gallery/WSBar.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="assets/gallery/WSBar-mobile.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" href="assets/gallery/WSBar.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Satisfy&family=Source+Sans+3:wght@400;600;700&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="css/main.css?v=44" />
+  <link rel="stylesheet" href="css/main.css?v=49" />
 
 <script type="application/ld+json">
 {
@@ -279,7 +280,10 @@
 
         <div class="hero-panel hero-panel--left" data-hero-panel="0">
 
-          <img loading="lazy" src="assets/gallery/WSBar.webp" alt="" width="1200" height="1200" decoding="async" fetchpriority="high" />
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/gallery/WSBar-mobile.webp" type="image/webp" />
+            <img src="assets/gallery/WSBar.webp" alt="" width="1000" height="1000" decoding="sync" fetchpriority="high" />
+          </picture>
 
         </div>
 
@@ -625,10 +629,10 @@
 
   <nav class="mobile-cta" data-include="partials/mobile-cta.html"></nav>
 
-  <script src="js/config-store.js?v=32"></script>
-  <script src="js/page-blocks.js?v=1"></script>
-  <script src="js/site-apply.js"></script>
-  <script src="js/includes.js"></script>
+  <script src="js/config-store.js?v=32" defer></script>
+  <script src="js/page-blocks.js?v=1" defer></script>
+  <script src="js/site-apply.js" defer></script>
+  <script src="js/includes.js" defer></script>
 
   <script src="js/main.js" defer></script>
   <script src="js/admin-preview-embed.js?v=3" defer></script>

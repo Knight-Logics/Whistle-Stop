@@ -121,3 +121,11 @@ export function googleStatHtml(data) {
   if (!Number.isFinite(rating) || rating <= 0 || !Number.isFinite(count) || count <= 0) return "";
   return `<strong>${esc(rating)}</strong><span>${esc(count.toLocaleString("en-US"))} Google reviews</span>`;
 }
+
+export function trustCueText(data) {
+  const g = data && data.google;
+  const rating = Number(g && g.rating);
+  const count = Number(g && g.count);
+  if (!Number.isFinite(rating) || rating <= 0 || !Number.isFinite(count) || count <= 0) return "";
+  return `★ ${rating} · ${count.toLocaleString("en-US")} Google reviews · Safety Harbor landmark since 1995`;
+}

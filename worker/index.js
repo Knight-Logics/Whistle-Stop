@@ -25,7 +25,7 @@ import {
   handleChangePassword,
 } from "./staff.js";
 import { handleFormSubmit, handleListLeads, handleDeleteLead, handleCampaignCount } from "./forms.js";
-import { menuHtml, categoryItemsHtml, upcomingEventsHtml, reviewScoreHtml, googleStatHtml } from "./prerender.js";
+import { menuHtml, categoryItemsHtml, upcomingEventsHtml, reviewScoreHtml, googleStatHtml, trustCueText } from "./prerender.js";
 import { handleToastStatus, handleToastSync, runToastSync, toastConfigured } from "./toast.js";
 import { handleGbpStatus, handleGbpSync, runGbpReviewSync, gbpReviewsConfigured } from "./gbp-reviews.js";
 
@@ -172,8 +172,17 @@ async function prerender(response, request, env, pathname) {
       if (scoreHtml) rewriter.on("#review-google-score", { element: (el) => el.setInnerContent(scoreHtml, { html: true }) });
       if (statHtml) rewriter.on("#google-stat", { element: (el) => el.setInnerContent(statHtml, { html: true }) });
     } else if (pathname === "/menu.html") {
-      const html = menuHtml(await readDataFile(env, request, "data/menus.json"));
+      const [menusData, reviewsData] = await Promise.all([
+        readDataFile(env, request, "data/menus.json"),
+        readDataFile(env, request, "data/reviews.json"),
+      ]);
+      const html = menuHtml(menusData);
+      const trust = trustCueText(reviewsData);
       if (html) rewriter.on("#menu-app", { element: (el) => el.setInnerContent(html, { html: true }) });
+      if (trust) rewriter.on("[data-gbp-trust]", { element: (el) => el.setInnerContent(trust) });
+    } else if (pathname === "/order.html" || pathname === "/contact.html") {
+      const trust = trustCueText(await readDataFile(env, request, "data/reviews.json"));
+      if (trust) rewriter.on("[data-gbp-trust]", { element: (el) => el.setInnerContent(trust) });
     } else if (pathname.startsWith("/menu-") && pathname.endsWith(".html")) {
       const catId = pathname.slice("/menu-".length, -".html".length);
       const html = categoryItemsHtml(await readDataFile(env, request, "data/menus.json"), catId);
