@@ -1990,6 +1990,12 @@ section {
   font-size: 0.95rem;
 }
 
+.card p a:not(.btn),
+.section-head p a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .card .tag {
   color: var(--lime);
 }
