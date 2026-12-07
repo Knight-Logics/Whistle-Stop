@@ -25,8 +25,9 @@ import {
   handleChangePassword,
 } from "./staff.js";
 import { handleFormSubmit, handleListLeads, handleDeleteLead, handleCampaignCount } from "./forms.js";
-import { menuHtml, categoryItemsHtml, upcomingEventsHtml } from "./prerender.js";
+import { menuHtml, categoryItemsHtml, upcomingEventsHtml, reviewScoreHtml, googleStatHtml } from "./prerender.js";
 import { handleToastStatus, handleToastSync, runToastSync, toastConfigured } from "./toast.js";
+import { handleGbpStatus, handleGbpSync, runGbpReviewSync, gbpReviewsConfigured } from "./gbp-reviews.js";
 
 const PAGES = [
   "index",
@@ -149,6 +150,11 @@ async function handleAdminApi(request, env, path) {
     if (!canPublish(user.role)) return errorJson("Toast sync needs an owner or editor account.", 403);
     return handleToastSync(request, env, user);
   }
+  if (path === "/api/admin/gbp-status" && method === "GET") return handleGbpStatus(env);
+  if (path === "/api/admin/gbp-sync" && method === "POST") {
+    if (!canPublish(user.role)) return errorJson("GBP sync needs an owner or editor account.", 403);
+    return handleGbpSync(request, env, user);
+  }
   return errorJson("Not found.", 404);
 }
 
@@ -159,7 +165,13 @@ async function prerender(response, request, env, pathname) {
     },
   });
   try {
-    if (pathname === "/menu.html") {
+    if (pathname === "/" || pathname === "/index.html") {
+      const reviews = await readDataFile(env, request, "data/reviews.json");
+      const scoreHtml = reviewScoreHtml(reviews);
+      const statHtml = googleStatHtml(reviews);
+      if (scoreHtml) rewriter.on("#review-google-score", { element: (el) => el.setInnerContent(scoreHtml, { html: true }) });
+      if (statHtml) rewriter.on("#google-stat", { element: (el) => el.setInnerContent(statHtml, { html: true }) });
+    } else if (pathname === "/menu.html") {
       const html = menuHtml(await readDataFile(env, request, "data/menus.json"));
       if (html) rewriter.on("#menu-app", { element: (el) => el.setInnerContent(html, { html: true }) });
     } else if (pathname.startsWith("/menu-") && pathname.endsWith(".html")) {
@@ -233,11 +245,19 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
-    if (!toastConfigured(env)) return;
-    ctx.waitUntil(
-      runToastSync(env, { apply: true, actor: "cron" }).catch((err) => {
-        console.error("toast cron sync failed", err && err.message ? err.message : err);
-      })
-    );
+    if (toastConfigured(env)) {
+      ctx.waitUntil(
+        runToastSync(env, { apply: true, actor: "cron" }).catch((err) => {
+          console.error("toast cron sync failed", err && err.message ? err.message : err);
+        })
+      );
+    }
+    if (gbpReviewsConfigured(env)) {
+      ctx.waitUntil(
+        runGbpReviewSync(env, { apply: true, actor: "cron" }).catch((err) => {
+          console.error("gbp cron sync failed", err && err.message ? err.message : err);
+        })
+      );
+    }
   },
 };

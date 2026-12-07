@@ -1,8 +1,14 @@
 {
   "google": {
     "rating": 4.4,
-    "count": 2036,
-    "label": "Google"
+    "count": 2191,
+    "label": "Google",
+    "fetchedAt": "2026-12-07T02:16:04.924Z",
+    "source": {
+      "account": "accounts/114830235101160247472",
+      "location": "locations/8946546805638446445",
+      "locationTitle": "Whistle Stop Grill and Bar"
+    }
   },
   "platforms": [
     {
@@ -10,12 +16,6 @@
       "rating": 4.6,
       "count": 541,
       "url": "https://www.facebook.com/Whistlestopgrillandbar915"
-    },
-    {
-      "name": "Grubhub",
-      "rating": 4.4,
-      "count": 16,
-      "url": "https://www.grubhub.com/"
     },
     {
       "name": "Uber Eats",
@@ -32,60 +32,52 @@
   ],
   "featured": [
     {
-      "author": "Greg Bell",
-      "badge": "Local Guide",
+      "author": "Darla Sinnard",
       "rating": 5,
-      "date": "6 days ago",
-      "meal": "Dinner · $40–50",
-      "text": "Great spot to relax and listen to local music. Food and service were amazing."
+      "date": "2026-11-29",
+      "text": "Great casual dining with amazing food and service! The Smash Burger and Cobb Salad with grilled chicken were delicious! I highly recommend!"
     },
     {
-      "author": "Karl Sauer",
+      "author": "Julio Pachero",
       "rating": 5,
-      "date": "3 weeks ago",
-      "meal": "Dinner · $30–40",
-      "text": "Excellent fried green tomatoes, great service with a hometown vibe. Played bandingo and enjoyed happy hour beers."
+      "date": "2026-11-22",
+      "text": "We had a fun party of 10 great meal and wonderful service. We required exceptional service for the exceptional young people with us and our waiter was exceptional!"
     },
     {
-      "author": "Shannon Schafer",
+      "author": "James Vanderbeck",
       "rating": 5,
-      "date": "3 weeks ago",
-      "meal": "Dinner · $40–50",
-      "text": "Neal our server was great. So was music bingo. Love the hometown atmosphere! Whistle Stop is one of our favorites!"
+      "date": "2026-11-09",
+      "text": "Kayla is awesome. Food is nice, fun easy going friendly place. Nice people go there."
     },
     {
-      "author": "Kenneth Miller",
+      "author": "Josh B.",
       "rating": 5,
-      "date": "3 weeks ago",
-      "text": "The burgers were great and Fridays have bandingo. Excellent happy hour."
+      "date": "2026-11-04",
+      "text": "Food was on point. Will definitely go again"
     },
     {
-      "author": "Daniel Spisak",
+      "author": "Jesse Castaneda",
       "rating": 5,
-      "date": "1 month ago",
-      "meal": "Lunch · $30–40",
-      "text": "Great drinks, good food, better spot to watch the Rays and Lightning game!!!"
+      "date": "2026-10-30",
+      "text": "Amazing food. Great portions. Lovely ambiance and a wonderful staff. I highly recommend!!"
     },
     {
-      "author": "Mike Oszust",
+      "author": "Cori Kawa",
       "rating": 5,
-      "date": "1 month ago",
-      "meal": "Lunch · $20–30",
-      "text": "Food was delicious, and Neal's service was excellent. Highly recommend!"
+      "date": "2026-10-29",
+      "text": "Been coming here for years! Never any complaints. Love the food, drinks, vibe, and the staff! Always a good time when I come here."
     },
     {
-      "author": "Eric Fenech",
+      "author": "Matt Post",
       "rating": 5,
-      "date": "2 weeks ago",
-      "text": "Amazing experience beginning at the hostess stand. The best food and vibes!"
+      "date": "2026-10-27",
+      "text": "Love this hole in the wall"
     },
     {
-      "author": "Terry Johnson",
-      "badge": "Local Guide",
-      "rating": 4,
-      "date": "2 weeks ago",
-      "meal": "Lunch · $10–20",
-      "text": "I had a business meeting here recently. The server was outstanding. I like the environment and will definitely come back again and try a different meal."
+      "author": "Jana White",
+      "rating": 5,
+      "date": "2026-10-27",
+      "text": "First time there tonight, had the best time! Everyone was so friendly and kind. Alissa was the best of the best! I look forward to coming back sometime soon. Thank for amazing hospitality! Shrimp tacos were awesome as well!"
     }
   ]
 }

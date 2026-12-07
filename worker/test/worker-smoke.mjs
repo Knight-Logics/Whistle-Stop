@@ -41,6 +41,8 @@ let r = await call("/");
 assert.equal(r.status, 200);
 assert.match(r.data, /<meta name="ws-host" content="cloudflare">/);
 assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+assert.match(r.data, /id="review-google-score"[\s\S]{0,220}2,191 reviews/, "homepage prerenders live GBP review-showcase-score");
+assert.match(r.data, /id="google-stat"[\s\S]{0,160}2,191 Google reviews/, "homepage prerenders live GBP google-stat");
 r = await call("/menus-1");
 assert.equal(r.status, 301);
 assert.equal(new URL(r.headers.get("location")).pathname, "/menu.html");
@@ -314,6 +316,12 @@ if (firstRun) {
   assert.match(r.data.overlayVersion || "", /^ov-[0-9a-f]{8}$/, "toast-status reports overlayVersion");
   assert.equal("lastError" in r.data, true, "toast-status exposes lastError telemetry field");
   assert.equal("deliveryReadiness" in r.data, true, "toast-status exposes deliveryReadiness audit field");
+
+  r = await call("/api/admin/gbp-status");
+  assert.equal(r.status, 200);
+  assert.equal(r.data.ok, true);
+  assert.equal("lastSync" in r.data, true, "gbp-status exposes lastSync telemetry field");
+  assert.equal("lastError" in r.data, true, "gbp-status exposes lastError telemetry field");
 
   r = await call("/api/admin/logout", { method: "POST", headers: { origin: BASE } });
   assert.equal(r.status, 200);

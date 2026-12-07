@@ -23,8 +23,14 @@ function escapeHtml(value) {
 /** Relative dates such as "3 weeks ago" go stale on a static site, so only show real dates. */
 function reviewDateLabel(r) {
   const raw = String(r.date || "").trim();
-  if (/^\d{4}-\d{2}(-\d{2})?/.test(raw)) {
-    const d = new Date(raw.length === 7 ? `${raw}-01T12:00:00` : `${raw.slice(0, 10)}T12:00:00`);
+  if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+    const d = new Date(`${raw.slice(0, 10)}T12:00:00`);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+  }
+  if (/^\d{4}-\d{2}$/.test(raw)) {
+    const d = new Date(`${raw}-01T12:00:00`);
     if (!Number.isNaN(d.getTime())) {
       return d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
     }
@@ -95,37 +101,63 @@ function initReviewCarousels() {
       if (nextButton) nextButton.disabled = currentIndex >= maxIndex;
     }
 
-    previousButton?.addEventListener("click", () => {
-      currentIndex -= visibleCount();
-      updateCarousel();
-    });
+    if (previousButton) {
+      previousButton.onclick = () => {
+        currentIndex -= visibleCount();
+        updateCarousel();
+      };
+    }
 
-    nextButton?.addEventListener("click", () => {
-      currentIndex += visibleCount();
-      updateCarousel();
-    });
+    if (nextButton) {
+      nextButton.onclick = () => {
+        currentIndex += visibleCount();
+        updateCarousel();
+      };
+    }
 
     buildDots();
     updateCarousel();
 
+    if (carousel._wsResizeHandler) {
+      window.removeEventListener("resize", carousel._wsResizeHandler);
+    }
     let resizeTimer;
-    window.addEventListener("resize", () => {
+    carousel._wsResizeHandler = () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         buildDots();
         updateCarousel();
       }, 120);
-    });
+    };
+    window.addEventListener("resize", carousel._wsResizeHandler);
   });
 }
 
 (async function () {
   const carouselRoot = document.querySelector("[data-review-carousel]");
   const trackEl = carouselRoot?.querySelector("[data-review-track]");
-  const scoreEl = document.getElementById("review-google-score");
-  const googleStatEl = document.getElementById("google-stat");
 
   if (!trackEl) return;
+
+  let latestData = null;
+
+  function applyReviewScores(data) {
+    const g = data && data.google;
+    if (!g) return;
+    const scoreEl = document.getElementById("review-google-score");
+    const googleStatEl = document.getElementById("google-stat");
+    const filled = Math.max(0, Math.min(5, Math.round(Number(g.rating) || 0)));
+    const stars = "★".repeat(filled) + "☆".repeat(5 - filled);
+    const countNum = Number(g.count) || 0;
+
+    if (scoreEl) {
+      scoreEl.innerHTML = `<span class="review-stars" aria-label="${escapeHtml(g.rating)} out of 5 stars">${stars}</span><span>${escapeHtml(g.rating)} · ${countNum.toLocaleString()} reviews</span>`;
+    }
+
+    if (googleStatEl) {
+      googleStatEl.innerHTML = `<strong>${escapeHtml(g.rating)}</strong><span>${countNum.toLocaleString()} Google reviews</span>`;
+    }
+  }
 
   async function renderReviews() {
     let data;
@@ -135,14 +167,8 @@ function initReviewCarousels() {
       return;
     }
 
-    const g = data.google;
-    if (scoreEl && g) {
-      scoreEl.innerHTML = `<span class="review-stars" aria-label="${g.rating} out of 5 stars">${"★".repeat(Math.round(g.rating))}</span><span>${g.rating} · ${g.count.toLocaleString()} reviews</span>`;
-    }
-
-    if (googleStatEl && g) {
-      googleStatEl.innerHTML = `<strong>${g.rating}</strong><span>${g.count.toLocaleString()}+ Google reviews</span>`;
-    }
+    latestData = data;
+    applyReviewScores(data);
 
     trackEl.innerHTML = (data.featured || [])
       .map((r, i) => {
@@ -175,6 +201,11 @@ function initReviewCarousels() {
   }
 
   await renderReviews();
+
+  document.addEventListener("ws-site-applied", () => {
+    if (latestData) applyReviewScores(latestData);
+    else renderReviews();
+  });
 
   document.addEventListener("ws-config-updated", (e) => {
     const section = e.detail?.section;

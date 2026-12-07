@@ -103,3 +103,21 @@ export function upcomingEventsHtml(data, now = new Date()) {
     .join("");
   return `<ul class="events-prerendered">${items}</ul>`;
 }
+
+export function reviewScoreHtml(data) {
+  const g = data && data.google;
+  const rating = Number(g && g.rating);
+  const count = Number(g && g.count);
+  if (!Number.isFinite(rating) || rating <= 0 || !Number.isFinite(count) || count <= 0) return "";
+  const filled = Math.max(0, Math.min(5, Math.round(rating)));
+  const stars = "★".repeat(filled) + "☆".repeat(5 - filled);
+  return `<span class="review-stars" aria-label="${esc(rating)} out of 5 stars">${stars}</span><span>${esc(rating)} &middot; ${esc(count.toLocaleString("en-US"))} reviews</span>`;
+}
+
+export function googleStatHtml(data) {
+  const g = data && data.google;
+  const rating = Number(g && g.rating);
+  const count = Number(g && g.count);
+  if (!Number.isFinite(rating) || rating <= 0 || !Number.isFinite(count) || count <= 0) return "";
+  return `<strong>${esc(rating)}</strong><span>${esc(count.toLocaleString("en-US"))} Google reviews</span>`;
+}
