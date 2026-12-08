@@ -64,4 +64,16 @@
   <url><loc>https://www.whistlestopgrill.com/menu-scotch.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.whistlestopgrill.com/menu-cordials.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <!-- menu-categories:end -->
+  <url>
+    <loc>https://www.whistlestopgrill.com/safety-harbor-main-street-dining-guide.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+  </url>
+  <url>
+    <loc>https://www.whistlestopgrill.com/best-gulf-grouper-and-burgers-safety-harbor.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+  </url>
 </urlset>
