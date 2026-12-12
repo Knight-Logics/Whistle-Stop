@@ -110,7 +110,7 @@ assert.match(r.data, /Fresh Gulf Grouper Dinner[\s\S]{0,420}\$26[\s\S]{0,180}Mar
 assert.match(r.data, /Harbor Fish Tacos[\s\S]{0,360}\$18/, "Large Plates shows polished Harbor Fish Tacos");
 r = await call("/menu-tacos.html");
 assert.equal(r.status, 200);
-assert.match(r.data, /<h3>Fish Tacos<\/h3>[\s\S]{0,160}\$6/, "Taco Monday Fish Tacos stays $6 without Main Menu collision");
+assert.match(r.data, /<h3>(?:Monday )?Fish Tacos<\/h3>[\s\S]{0,160}\$6/, "Taco Monday Fish Tacos stays $6 without Main Menu collision");
 r = await call("/menu-classic-cocktails.html");
 assert.equal(r.status, 200);
 assert.equal(/shake me a coffee/i.test(r.data), false, "POS-only shake me a coffee girllll is hidden");

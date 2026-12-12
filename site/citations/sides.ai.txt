@@ -21,7 +21,7 @@ Items:
 - Side Smoked Gouda Mac | $6 | Side portion of our creamy cavatappi smoked gouda mac.
 - Side Naked Potato Chips | $4.90 | Side order of fresh-fried house potato chips seasoned with salt and pepper.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

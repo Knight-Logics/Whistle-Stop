@@ -31,7 +31,7 @@ Items:
 - Mango Cart | $6 | Golden Road Brewing — crisp, light wheat ale brewed with fresh mango.
 - My Boy Blue | $6 | Florida Avenue Brewing Co. (Tampa Bay, FL) — light American wheat ale brewed with real blueberries.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

@@ -28,8 +28,22 @@
     );
   }
 
+  const NON_ORDERABLE_CAT_IDS = new Set([
+    "martini-monday",
+    "drinks",
+    "happy-hour-draft-beer",
+    "happy-hour-wells",
+    "happy-hour-wine",
+    "happy-hour-cocktails",
+  ]);
+
   function isCategoryOrderable(menu, cat) {
-    return menu?.orderable !== false && cat?.orderable !== false;
+    return (
+      menu?.id !== "bar" &&
+      menu?.orderable !== false &&
+      cat?.orderable !== false &&
+      !NON_ORDERABLE_CAT_IDS.has(cat?.id)
+    );
   }
 
   function renderItem(item, index, options = {}) {

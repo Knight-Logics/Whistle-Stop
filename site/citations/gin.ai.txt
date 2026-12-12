@@ -20,7 +20,7 @@ Items:
 - Hendrick's | $10 |
 - Spirit of Prohibition | $10 |
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

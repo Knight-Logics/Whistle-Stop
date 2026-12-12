@@ -116,7 +116,7 @@ export function buildSiteReviewsFromGbp(payload, existingReviews = null, meta = 
   };
 }
 
-async function getGbpAccessToken(env, { forceRefresh = false } = {}) {
+export async function getGbpAccessToken(env, { forceRefresh = false } = {}) {
   if (!forceRefresh && env.CONTENT) {
     try {
       const cachedRaw = await env.CONTENT.get(TOKEN_KV_KEY);

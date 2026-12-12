@@ -25,9 +25,18 @@ import {
   handleChangePassword,
 } from "./staff.js";
 import { handleFormSubmit, handleListLeads, handleDeleteLead, handleCampaignCount } from "./forms.js";
-import { menuHtml, categoryItemsHtml, upcomingEventsHtml, reviewScoreHtml, googleStatHtml, trustCueText } from "./prerender.js";
+import {
+  menuHtml,
+  categoryItemsHtml,
+  upcomingEventsHtml,
+  reviewScoreHtml,
+  googleStatHtml,
+  trustCueText,
+  patchPageJsonLd,
+} from "./prerender.js";
 import { handleToastStatus, handleToastSync, runToastSync, toastConfigured } from "./toast.js";
 import { handleGbpStatus, handleGbpSync, runGbpReviewSync, gbpReviewsConfigured } from "./gbp-reviews.js";
+import { handleGbpMenuStatus, handleGbpMenuSync, runGbpMenuSync } from "./gbp-menu.js";
 
 const PAGES = [
   "index",
@@ -155,7 +164,37 @@ async function handleAdminApi(request, env, path) {
     if (!canPublish(user.role)) return errorJson("GBP sync needs an owner or editor account.", 403);
     return handleGbpSync(request, env, user);
   }
+  if (path === "/api/admin/gbp-menu-status" && method === "GET") return handleGbpMenuStatus(env);
+  if (path === "/api/admin/gbp-menu-sync" && method === "POST") {
+    if (!canPublish(user.role)) return errorJson("GBP menu sync needs an owner or editor account.", 403);
+    return handleGbpMenuSync(request, env, user);
+  }
   return errorJson("Not found.", 404);
+}
+
+function attachJsonLdPatcher(rewriter, opts) {
+  let buf = "";
+  let patchedOnce = false;
+  rewriter.on('script[type="application/ld+json"]', {
+    element() {
+      buf = "";
+    },
+    text(chunk) {
+      if (patchedOnce) return;
+      buf += chunk.text;
+      if (chunk.lastInTextNode) {
+        if (buf.includes('"@graph"')) {
+          patchedOnce = true;
+          chunk.replace(patchPageJsonLd(buf, opts), { html: true });
+        } else {
+          chunk.replace(buf, { html: true });
+        }
+        buf = "";
+      } else {
+        chunk.remove();
+      }
+    },
+  });
 }
 
 async function prerender(response, request, env, pathname) {
@@ -166,11 +205,15 @@ async function prerender(response, request, env, pathname) {
   });
   try {
     if (pathname === "/" || pathname === "/index.html") {
-      const reviews = await readDataFile(env, request, "data/reviews.json");
+      const [menusData, reviews] = await Promise.all([
+        readDataFile(env, request, "data/menus.json"),
+        readDataFile(env, request, "data/reviews.json"),
+      ]);
       const scoreHtml = reviewScoreHtml(reviews);
       const statHtml = googleStatHtml(reviews);
       if (scoreHtml) rewriter.on("#review-google-score", { element: (el) => el.setInnerContent(scoreHtml, { html: true }) });
       if (statHtml) rewriter.on("#google-stat", { element: (el) => el.setInnerContent(statHtml, { html: true }) });
+      attachJsonLdPatcher(rewriter, { menusData, reviewsData: reviews, pageType: "home" });
     } else if (pathname === "/menu.html") {
       const [menusData, reviewsData] = await Promise.all([
         readDataFile(env, request, "data/menus.json"),
@@ -180,13 +223,19 @@ async function prerender(response, request, env, pathname) {
       const trust = trustCueText(reviewsData);
       if (html) rewriter.on("#menu-app", { element: (el) => el.setInnerContent(html, { html: true }) });
       if (trust) rewriter.on("[data-gbp-trust]", { element: (el) => el.setInnerContent(trust) });
+      attachJsonLdPatcher(rewriter, { menusData, reviewsData, pageType: "menu" });
     } else if (pathname === "/order.html" || pathname === "/contact.html") {
       const trust = trustCueText(await readDataFile(env, request, "data/reviews.json"));
       if (trust) rewriter.on("[data-gbp-trust]", { element: (el) => el.setInnerContent(trust) });
     } else if (pathname.startsWith("/menu-") && pathname.endsWith(".html")) {
       const catId = pathname.slice("/menu-".length, -".html".length);
-      const html = categoryItemsHtml(await readDataFile(env, request, "data/menus.json"), catId);
+      const [menusData, reviewsData] = await Promise.all([
+        readDataFile(env, request, "data/menus.json"),
+        readDataFile(env, request, "data/reviews.json"),
+      ]);
+      const html = categoryItemsHtml(menusData, catId);
       if (html) rewriter.on(".menu-items", { element: (el) => el.setInnerContent(html, { html: true }) });
+      attachJsonLdPatcher(rewriter, { menusData, reviewsData, pageType: "category", categoryId: catId });
     } else if (pathname === "/events.html") {
       const html = upcomingEventsHtml(await readDataFile(env, request, "data/events.json"));
       if (html) rewriter.on("#events-one-off", { element: (el) => el.setInnerContent(html, { html: true }) });
@@ -254,13 +303,23 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
-    if (toastConfigured(env)) {
-      ctx.waitUntil(
-        runToastSync(env, { apply: true, actor: "cron" }).catch((err) => {
+    const syncToastThenGbpMenu = async () => {
+      if (toastConfigured(env)) {
+        try {
+          await runToastSync(env, { apply: true, actor: "cron" });
+        } catch (err) {
           console.error("toast cron sync failed", err && err.message ? err.message : err);
-        })
-      );
-    }
+        }
+      }
+      if (gbpReviewsConfigured(env)) {
+        try {
+          await runGbpMenuSync(env, { apply: true, actor: "cron" });
+        } catch (err) {
+          console.error("gbp menu cron sync failed", err && err.message ? err.message : err);
+        }
+      }
+    };
+    ctx.waitUntil(syncToastThenGbpMenu());
     if (gbpReviewsConfigured(env)) {
       ctx.waitUntil(
         runGbpReviewSync(env, { apply: true, actor: "cron" }).catch((err) => {

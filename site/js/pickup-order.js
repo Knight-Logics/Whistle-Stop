@@ -228,8 +228,9 @@ window.WSPickupOrder = (function () {
           <p>Online pickup ordering is launching soon! Use your list below and call <strong>(727) 726-1956</strong> to place your takeout order directly with the kitchen at 915 Main Street.</p>
           <div id="fulfillment-pickup-totals"></div>
           <div id="fulfillment-pickup-items"></div>
-          <div class="toast-handoff-actions">
+          <div class="toast-handoff-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
             <a href="tel:+17277261956" class="btn btn-primary" id="fulfillment-pickup-call">Call (727) 726-1956 to Order</a>
+            <button type="button" class="btn btn-outline" id="fulfillment-pickup-copy">Copy Order List</button>
           </div>
         </div>
         <div id="fulfillment-step-delivery" class="fulfillment-step" hidden>
@@ -253,6 +254,7 @@ window.WSPickupOrder = (function () {
     });
     modal.querySelector("[data-fulfillment-pick]")?.addEventListener("click", () => showFulfillmentStep(modal, "pickup"));
     modal.querySelector("[data-fulfillment-deliver]")?.addEventListener("click", () => showFulfillmentStep(modal, "delivery"));
+    modal.querySelector("#fulfillment-pickup-copy")?.addEventListener("click", () => copyOrderList());
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !modal.hidden) closeFulfillmentModal();
     });
@@ -586,8 +588,50 @@ window.WSPickupOrder = (function () {
     }
   });
 
+  function formatOrderPlainText(items) {
+    const totals = computeTotals(items);
+    const lines = ["Whistle Stop Grill & Bar — Takeout Order:"];
+    items.forEach((it) => {
+      lines.push(it.price ? `- ${it.name} (${it.price})` : `- ${it.name}`);
+    });
+    if (totals.subtotal > 0) {
+      lines.push(`Est. Subtotal: ${formatMoney(totals.subtotal)}`);
+      lines.push(`Est. Total (incl. ~${Math.round(totals.taxRate * 100)}% tax): ${formatMoney(totals.total)}`);
+    }
+    return lines.join("\n");
+  }
+
+  async function copyOrderList() {
+    const items = readItems();
+    if (!items.length) return;
+    const text = formatOrderPlainText(items);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast("Order list copied — ready to call in");
+    } catch {
+      showToast("Could not copy automatically — read your list above");
+    }
+  }
+
+  function bindAllRoots() {
+    document.querySelectorAll("[data-pickup-root]").forEach(bindMenu);
+  }
+
   async function boot() {
     await loadSiteOrderingConfig();
+    bindAllRoots();
     initOrderPage();
     updateBar();
     bindHeaderOrderShortcut();
@@ -605,6 +649,7 @@ window.WSPickupOrder = (function () {
     addItem,
     getCount,
     bindMenu,
+    bindAllRoots,
     updateBar,
     updateHeaderOrder,
     getCheckoutUrl,

@@ -16,7 +16,7 @@ Items:
 - WS Spicy Chicken Wrap | $16 | Grilled chicken, goat cheese, cucumber, red onion, garbanzo beans, roasted red peppers, and buffalo sauce.
 - Buffalo Style Chicken Wrap | $16 | Breaded chicken tenders, cabbage, tomato, buffalo sauce, and shredded cheese.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

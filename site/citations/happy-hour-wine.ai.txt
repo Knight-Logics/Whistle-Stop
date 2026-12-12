@@ -15,9 +15,8 @@ Items:
 - House Cabernet | $4 | Full-bodied house Cabernet Sauvignon — $4 during daily Happy Hour.
 - House Merlot | $4 | Smooth, fruit-forward house Merlot — $4 during daily Happy Hour.
 - House Chardonnay | $4 | Crisp, balanced house Chardonnay — $4 during daily Happy Hour.
-- House White Zinfandel | $3 | Light, slightly sweet blush wine — $3 during daily Happy Hour.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

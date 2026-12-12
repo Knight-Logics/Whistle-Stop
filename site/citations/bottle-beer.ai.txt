@@ -29,11 +29,9 @@ Items:
 - NÜTRL | $6 | Clean, light vodka seltzer made with real fruit juice.
 - Surf Side | $6 | Refreshing non-carbonated iced tea and vodka canned cocktail.
 - Athletic | $8 | Athletic Brewing Co. — craft non-alcoholic beer brewed for full flavor.
-- THC Seltzer (5 mg) | $9 | Hemp-derived 5 mg THC zero-proof seltzer — alcohol-free patio sipper.
-- THC Seltzer (10 mg) | $12 | Hemp-derived 10 mg THC zero-proof seltzer — alcohol-free patio sipper.
 - SpikedAid | $6 | Chilled spiked fruit refresher in a can — ask your bartender for today's flavors.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

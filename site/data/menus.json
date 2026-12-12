@@ -1,5 +1,5 @@
 {
-  "syncedFromToast": "2026-12-04T19:08:50.691+0000",
+  "syncedFromToast": "2026-12-11T22:45:01.944+0000",
   "overlayVersion": "ov-92eb7804",
   "menus": [
     {
@@ -626,28 +626,28 @@
           "name": "Tacos",
           "items": [
             {
-              "name": "Chicken Tacos",
+              "name": "Monday Chicken Tacos",
               "price": "$6",
               "desc": "Seasoned chicken tacos — $6 Taco Monday special starting at 4 PM.",
               "image": "assets/menu-items/taco-monday-thumb.webp",
               "fullImage": "assets/menu-items/taco-monday.webp"
             },
             {
-              "name": "Beef Tacos",
+              "name": "Monday Beef Tacos",
               "price": "$6",
               "desc": "Seasoned beef tacos — $6 Taco Monday special starting at 4 PM.",
               "image": "assets/menu-items/taco-monday-thumb.webp",
               "fullImage": "assets/menu-items/taco-monday.webp"
             },
             {
-              "name": "Shrimp Tacos",
+              "name": "Monday Shrimp Tacos",
               "price": "$6",
               "desc": "Shrimp tacos — $6 Taco Monday special starting at 4 PM.",
               "image": "assets/menu-items/taco-monday-thumb.webp",
               "fullImage": "assets/menu-items/taco-monday.webp"
             },
             {
-              "name": "Fish Tacos",
+              "name": "Monday Fish Tacos",
               "price": "$6",
               "desc": "Fish tacos — $6 Taco Monday special starting at 4 PM.",
               "image": "assets/menu-items/taco-monday-thumb.webp",
@@ -681,7 +681,9 @@
               "price": "$5",
               "desc": "Classic tequila, orange liqueur, and fresh lime — $5 during daily Happy Hour and Taco Monday."
             }
-          ]
+          ],
+          "orderable": false,
+          "orderNote": "Alcohol specials are served dine-in only on our Main Street patio."
         },
         {
           "id": "martini-monday",
@@ -758,7 +760,9 @@
               "fullImage": "assets/menu-items/pear-monday-martini.webp"
             }
           ],
-          "note": "$5 house martinis every Monday starting at 4 PM."
+          "note": "$5 house martinis every Monday starting at 4 PM.",
+          "orderable": false,
+          "orderNote": "Alcohol specials are served dine-in only on our Main Street patio."
         },
         {
           "id": "happy-hour-draft-beer",
@@ -854,7 +858,9 @@
               "price": "$6",
               "desc": "Florida Avenue Brewing Co. (Tampa Bay, FL) — light American wheat ale brewed with real blueberries."
             }
-          ]
+          ],
+          "orderable": false,
+          "orderNote": "Alcohol specials are served dine-in only on our Main Street patio."
         },
         {
           "id": "happy-hour-wells",
@@ -884,7 +890,9 @@
               "name": "Scotch",
               "price": "$3"
             }
-          ]
+          ],
+          "orderable": false,
+          "orderNote": "Alcohol specials are served dine-in only on our Main Street patio."
         },
         {
           "id": "happy-hour-wine",
@@ -904,13 +912,10 @@
               "name": "House Chardonnay",
               "price": "$4",
               "desc": "Crisp, balanced house Chardonnay — $4 during daily Happy Hour."
-            },
-            {
-              "name": "House White Zinfandel",
-              "price": "$3",
-              "desc": "Light, slightly sweet blush wine — $3 during daily Happy Hour."
             }
-          ]
+          ],
+          "orderable": false,
+          "orderNote": "Alcohol specials are served dine-in only on our Main Street patio."
         },
         {
           "id": "happy-hour-cocktails",
@@ -921,7 +926,9 @@
               "price": "$5",
               "desc": "Classic tequila, orange liqueur, and fresh lime — $5 during daily Happy Hour and Taco Monday."
             }
-          ]
+          ],
+          "orderable": false,
+          "orderNote": "Alcohol specials are served dine-in only on our Main Street patio."
         }
       ]
     },
@@ -1416,16 +1423,6 @@
               "desc": "Athletic Brewing Co. — craft non-alcoholic beer brewed for full flavor."
             },
             {
-              "name": "THC Seltzer (5 mg)",
-              "price": "$9",
-              "desc": "Hemp-derived 5 mg THC zero-proof seltzer — alcohol-free patio sipper."
-            },
-            {
-              "name": "THC Seltzer (10 mg)",
-              "price": "$12",
-              "desc": "Hemp-derived 10 mg THC zero-proof seltzer — alcohol-free patio sipper."
-            },
-            {
               "name": "SpikedAid",
               "price": "$6",
               "desc": "Chilled spiked fruit refresher in a can — ask your bartender for today's flavors."
@@ -1462,11 +1459,6 @@
               "desc": "California coastal Pinot Noir with bright cherry and silky spice (glass)."
             },
             {
-              "name": "Firestone Red Blend",
-              "price": "$10",
-              "desc": "Santa Ynez Valley red blend with smooth dark fruit and balanced oak (glass)."
-            },
-            {
               "name": "Carmel Road Cabernet",
               "price": "$10",
               "desc": "Monterey County Cabernet Sauvignon with blackcurrant and toasted oak."
@@ -1475,16 +1467,6 @@
               "name": "Siduri Pinot Noir (Bottle)",
               "price": "$46",
               "desc": "Full bottle of California coastal Pinot Noir with bright cherry and silky finish."
-            },
-            {
-              "name": "Finca Nuevo Rioja (Bottle)",
-              "price": "$32",
-              "desc": "Full bottle of Spanish Rioja Tempranillo — medium-bodied with red fruit and savory spice."
-            },
-            {
-              "name": "Firestone Red Blend (Bottle)",
-              "price": "$34",
-              "desc": "Full bottle of Santa Ynez Valley smooth red blend."
             },
             {
               "name": "Quest Cabernet",
@@ -1518,11 +1500,6 @@
               "desc": "Zesty Marlborough, New Zealand Sauvignon Blanc with bright grapefruit and tropical citrus."
             },
             {
-              "name": "La Crema Chardonnay",
-              "price": "$12",
-              "desc": "Sonoma Coast Chardonnay with lush citrus, pear, and subtle toasted oak (glass)."
-            },
-            {
               "name": "Bieler Rosé",
               "price": "$8",
               "desc": "Provence-style crisp dry rosé with bright strawberry and citrus notes (glass)."
@@ -1546,11 +1523,6 @@
               "name": "J. Lohr",
               "price": "$8",
               "desc": "California winery pour — ask your server for today's J. Lohr white selection."
-            },
-            {
-              "name": "Riesling",
-              "price": "$9",
-              "desc": "Crisp, lightly sweet aromatic white wine with stone fruit and bright acidity."
             }
           ]
         },
@@ -1952,7 +1924,9 @@
             }
           ]
         }
-      ]
+      ],
+      "orderable": false,
+      "orderNote": "Bar drinks are shown for dine-in service only — ask your server or bartender on the patio."
     }
   ]
 }

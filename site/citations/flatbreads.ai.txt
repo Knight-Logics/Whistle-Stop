@@ -17,7 +17,7 @@ Items:
 - Veggie Garden Flatbread | $15 | Grilled zucchini and yellow squash, red pepper, mushrooms, feta cheese, arugula, and balsamic glaze.
 - Faroe Island Grilled Salmon Flatbread | $20 | Blackened salmon, kale slaw, feta, chopped cucumber, tomato, pepperoncini, and tzatziki sauce.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

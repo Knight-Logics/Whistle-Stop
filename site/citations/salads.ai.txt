@@ -18,7 +18,7 @@ Items:
 - Seared Ahi Tuna Salad | $18 | Sesame-encrusted ahi tuna seared rare over fresh mixed greens with cucumber, avocado, frizzled onions, wasabi, pickled ginger, and cusabi dressing.
 - Kale Caesar Salad with Grilled Chicken | $16 | Kale mix, romaine, Caesar dressing, freshly grated parmesan cheese, and croutons. Upgrade to grilled shrimp or grilled salmon available.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

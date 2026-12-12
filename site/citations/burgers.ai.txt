@@ -19,7 +19,7 @@ Items:
 - Black Bean Hemp Burger | $16 | Made in house, served on a brioche bun with avocado, cucumber, tomato, and cusabi dressing.
 - Classic Cheeseburger | $17 | Angus beef burger cooked to order with your choice of cheese and toppings.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

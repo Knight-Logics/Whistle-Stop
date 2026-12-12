@@ -18,7 +18,7 @@ Items:
 - Regular Cheesecake | $10 | Classic creamy cheesecake slice.
 - Oreo Cheesecake | $13 | Creamy cheesecake topped with Oreo cookie crumbles.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

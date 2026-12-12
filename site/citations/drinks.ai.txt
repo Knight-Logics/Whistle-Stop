@@ -16,7 +16,7 @@ Items:
 - Michelada | $5.50 | Cold beer with spiced tomato mix, fresh lime, and a seasoned rim — Taco Monday pairing.
 - Margarita | $5 | Classic tequila, orange liqueur, and fresh lime — $5 during daily Happy Hour and Taco Monday.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

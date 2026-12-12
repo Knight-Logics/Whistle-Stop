@@ -17,14 +17,11 @@ Items:
 - Uppercut | $9 | California Cabernet Sauvignon with rich dark berry and toasted oak notes.
 - Sangria | $8 | Chilled fruity house red sangria poured over ice.
 - Siduri Pinot Noir | $12 | California coastal Pinot Noir with bright cherry and silky spice (glass).
-- Firestone Red Blend | $10 | Santa Ynez Valley red blend with smooth dark fruit and balanced oak (glass).
 - Carmel Road Cabernet | $10 | Monterey County Cabernet Sauvignon with blackcurrant and toasted oak.
 - Siduri Pinot Noir (Bottle) | $46 | Full bottle of California coastal Pinot Noir with bright cherry and silky finish.
-- Finca Nuevo Rioja (Bottle) | $32 | Full bottle of Spanish Rioja Tempranillo — medium-bodied with red fruit and savory spice.
-- Firestone Red Blend (Bottle) | $34 | Full bottle of Santa Ynez Valley smooth red blend.
 - Quest Cabernet | $9 | Paso Robles Cabernet Sauvignon blend crafted by Austin Hope.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

@@ -35,7 +35,7 @@ Items:
 - Miller Lite Pitcher | $14 | Ice-cold table pitcher of Miller Lite draft for sharing on the patio.
 - Yuengling Pitcher | $14 | Ice-cold table pitcher of Yuengling Traditional Lager for the table.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

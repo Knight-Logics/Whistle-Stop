@@ -12,13 +12,13 @@ Happy-Hour-Daily: 16:00-19:00
 Happy-Hour-Extended-Tue-Wed: 16:00-close
 Order: Call +1-727-726-1956. Online pickup and delivery are paused.
 Items:
-- Chicken Tacos | $6 | Seasoned chicken tacos — $6 Taco Monday special starting at 4 PM.
-- Beef Tacos | $6 | Seasoned beef tacos — $6 Taco Monday special starting at 4 PM.
-- Shrimp Tacos | $6 | Shrimp tacos — $6 Taco Monday special starting at 4 PM.
-- Fish Tacos | $6 | Fish tacos — $6 Taco Monday special starting at 4 PM.
+- Monday Chicken Tacos | $6 | Seasoned chicken tacos — $6 Taco Monday special starting at 4 PM.
+- Monday Beef Tacos | $6 | Seasoned beef tacos — $6 Taco Monday special starting at 4 PM.
+- Monday Shrimp Tacos | $6 | Shrimp tacos — $6 Taco Monday special starting at 4 PM.
+- Monday Fish Tacos | $6 | Fish tacos — $6 Taco Monday special starting at 4 PM.
 - Black Bean Tacos | $6 | Vegetarian black bean tacos — $6 Taco Monday special starting at 4 PM.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

@@ -20,7 +20,7 @@ Items:
 - BLFGT | $14 | Elevated BLT on ciabatta bread with fried green tomato and house-made garlic aioli.
 - WS Cilantro Ranch Chicken Sandwich | $16 | Grilled chicken, bacon, cheddar, tomato, and house-made cilantro ranch. Add avocado available.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

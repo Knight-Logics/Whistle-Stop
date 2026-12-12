@@ -138,7 +138,7 @@ Page: [Happy Hour Food](https://www.whistlestopgrill.com/menu-happy-hour-food.ht
 
 ### Tacos
 
-Page: [Tacos](https://www.whistlestopgrill.com/menu-tacos.html). AI citation: [tacos.ai.txt](https://www.whistlestopgrill.com/citations/tacos.ai.txt). LLM citation: [tacos.llms.txt](https://www.whistlestopgrill.com/citations/tacos.llms.txt). Menu: Seasonal & Specials. Current items and prices: Chicken Tacos $6, Beef Tacos $6, Shrimp Tacos $6, Fish Tacos $6, Black Bean Tacos $6. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+Page: [Tacos](https://www.whistlestopgrill.com/menu-tacos.html). AI citation: [tacos.ai.txt](https://www.whistlestopgrill.com/citations/tacos.ai.txt). LLM citation: [tacos.llms.txt](https://www.whistlestopgrill.com/citations/tacos.llms.txt). Menu: Seasonal & Specials. Current items and prices: Monday Chicken Tacos $6, Monday Beef Tacos $6, Monday Shrimp Tacos $6, Monday Fish Tacos $6, Black Bean Tacos $6. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### Drinks
 
@@ -158,7 +158,7 @@ Page: [Happy Hour Wells](https://www.whistlestopgrill.com/menu-happy-hour-wells.
 
 ### Happy Hour Wine
 
-Page: [Happy Hour Wine](https://www.whistlestopgrill.com/menu-happy-hour-wine.html). AI citation: [happy-hour-wine.ai.txt](https://www.whistlestopgrill.com/citations/happy-hour-wine.ai.txt). LLM citation: [happy-hour-wine.llms.txt](https://www.whistlestopgrill.com/citations/happy-hour-wine.llms.txt). Menu: Seasonal & Specials. Current items and prices: House Cabernet $4, House Merlot $4, House Chardonnay $4, House White Zinfandel $3. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+Page: [Happy Hour Wine](https://www.whistlestopgrill.com/menu-happy-hour-wine.html). AI citation: [happy-hour-wine.ai.txt](https://www.whistlestopgrill.com/citations/happy-hour-wine.ai.txt). LLM citation: [happy-hour-wine.llms.txt](https://www.whistlestopgrill.com/citations/happy-hour-wine.llms.txt). Menu: Seasonal & Specials. Current items and prices: House Cabernet $4, House Merlot $4, House Chardonnay $4. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### Happy Hour Cocktails
 
@@ -186,15 +186,15 @@ Page: [Draft Beer](https://www.whistlestopgrill.com/menu-draft-beer.html). AI ci
 
 ### Bottle Beer
 
-Page: [Bottle Beer](https://www.whistlestopgrill.com/menu-bottle-beer.html). AI citation: [bottle-beer.ai.txt](https://www.whistlestopgrill.com/citations/bottle-beer.ai.txt). LLM citation: [bottle-beer.llms.txt](https://www.whistlestopgrill.com/citations/bottle-beer.llms.txt). Menu: The Bar. Current items and prices: Angry Orchard $5.50, Corona Extra $5, Miller Lite $5, Blue Moon $5.50, Michelob Ultra $5, Budweiser $4, Corona Premier $5, O'Doul's $4, Bud Light $4, Guinness $6, Jai Alai $7, Coors Light $4, Heineken $5, Heineken 0.0 $5, NÜTRL $6, Surf Side $6, Athletic $8, THC Seltzer (5 mg) $9, THC Seltzer (10 mg) $12, SpikedAid $6. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+Page: [Bottle Beer](https://www.whistlestopgrill.com/menu-bottle-beer.html). AI citation: [bottle-beer.ai.txt](https://www.whistlestopgrill.com/citations/bottle-beer.ai.txt). LLM citation: [bottle-beer.llms.txt](https://www.whistlestopgrill.com/citations/bottle-beer.llms.txt). Menu: The Bar. Current items and prices: Angry Orchard $5.50, Corona Extra $5, Miller Lite $5, Blue Moon $5.50, Michelob Ultra $5, Budweiser $4, Corona Premier $5, O'Doul's $4, Bud Light $4, Guinness $6, Jai Alai $7, Coors Light $4, Heineken $5, Heineken 0.0 $5, NÜTRL $6, Surf Side $6, Athletic $8, SpikedAid $6. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### Red Wine
 
-Page: [Red Wine](https://www.whistlestopgrill.com/menu-red-wine.html). AI citation: [red-wine.ai.txt](https://www.whistlestopgrill.com/citations/red-wine.ai.txt). LLM citation: [red-wine.llms.txt](https://www.whistlestopgrill.com/citations/red-wine.llms.txt). Menu: The Bar. Current items and prices: House Cabernet $8, House Merlot $8, Uppercut $9, Sangria $8, Siduri Pinot Noir $12, Firestone Red Blend $10, Carmel Road Cabernet $10, Siduri Pinot Noir (Bottle) $46, Finca Nuevo Rioja (Bottle) $32, Firestone Red Blend (Bottle) $34, Quest Cabernet $9. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+Page: [Red Wine](https://www.whistlestopgrill.com/menu-red-wine.html). AI citation: [red-wine.ai.txt](https://www.whistlestopgrill.com/citations/red-wine.ai.txt). LLM citation: [red-wine.llms.txt](https://www.whistlestopgrill.com/citations/red-wine.llms.txt). Menu: The Bar. Current items and prices: House Cabernet $8, House Merlot $8, Uppercut $9, Sangria $8, Siduri Pinot Noir $12, Carmel Road Cabernet $10, Siduri Pinot Noir (Bottle) $46, Quest Cabernet $9. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### White Wine
 
-Page: [White Wine](https://www.whistlestopgrill.com/menu-white-wine.html). AI citation: [white-wine.ai.txt](https://www.whistlestopgrill.com/citations/white-wine.ai.txt). LLM citation: [white-wine.llms.txt](https://www.whistlestopgrill.com/citations/white-wine.llms.txt). Menu: The Bar. Current items and prices: House Chardonnay $8, Prosecco Split $8, Mezzacorona $8, Matua $9, La Crema Chardonnay $12, Bieler Rosé $8, La Crema Chardonnay (Bottle) $46, Diatom Chardonnay (Bottle) $45, Bieler Rosé (Bottle) $34, J. Lohr $8, Riesling $9. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
+Page: [White Wine](https://www.whistlestopgrill.com/menu-white-wine.html). AI citation: [white-wine.ai.txt](https://www.whistlestopgrill.com/citations/white-wine.ai.txt). LLM citation: [white-wine.llms.txt](https://www.whistlestopgrill.com/citations/white-wine.llms.txt). Menu: The Bar. Current items and prices: House Chardonnay $8, Prosecco Split $8, Mezzacorona $8, Matua $9, Bieler Rosé $8, La Crema Chardonnay (Bottle) $46, Diatom Chardonnay (Bottle) $45, Bieler Rosé (Bottle) $34, J. Lohr $8. Order by phone at (727) 726-1956. Online pickup and delivery are paused.
 
 ### Vodka
 

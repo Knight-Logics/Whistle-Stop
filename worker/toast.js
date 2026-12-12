@@ -70,7 +70,15 @@ function fnv1aHex(str) {
   return (h >>> 0).toString(16).padStart(8, "0");
 }
 
-export const OVERLAY_VERSION = `ov-${fnv1aHex(JSON.stringify(defaultMenuOverrides))}`;
+const NON_ORDERABLE_SEASONAL_CATS = new Set([
+  "martini-monday",
+  "drinks",
+  "happy-hour-draft-beer",
+  "happy-hour-wells",
+  "happy-hour-wine",
+  "happy-hour-cocktails",
+]);
+export const OVERLAY_VERSION = `ov-${fnv1aHex(JSON.stringify(defaultMenuOverrides) + ":orderable-v2")}`;
 export const AUDIT_SCHEMA_VERSION = "v2-partner-markup";
 export const DEFAULT_TARGET_COMMISSION_PCT = 30;
 export const DEFAULT_PARTNER_MARKUP_PCT = 32.5;
@@ -358,6 +366,13 @@ export function buildSiteMenusFromToast(
     ...convertGroups(byName("Happy Hour"), descMap, outOfStockGuids, {}, itemOverrides, "seasonal"),
   ];
 
+  for (const cat of seasonalCats) {
+    if (NON_ORDERABLE_SEASONAL_CATS.has(cat.id)) {
+      cat.orderable = false;
+      cat.orderNote = "Alcohol specials are served dine-in only on our Main Street patio.";
+    }
+  }
+
   const barCats = [
     ...convertGroups(byName("Cocktails"), descMap, outOfStockGuids, {}, itemOverrides, "bar"),
     ...convertGroups(byName("Beer"), descMap, outOfStockGuids, {}, itemOverrides, "bar"),
@@ -384,6 +399,8 @@ export function buildSiteMenusFromToast(
       {
         id: "bar",
         label: "The Bar",
+        orderable: false,
+        orderNote: "Bar drinks are shown for dine-in service only — ask your server or bartender on the patio.",
         intro: "Handcrafted Whistle Stop cocktails, 18 taps & rotating craft drafts, bottle beers, wines, $5 Martini Mondays, and full liquor bar.",
         categories: barCats,
       },

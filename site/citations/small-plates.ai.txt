@@ -25,7 +25,7 @@ Items:
 - WS Potato Chips | $14 | Topped with feta, tomato, scallions, tzatziki, and balsamic drizzle.
 - Naked WS Potato Chips | $8 | Fresh-fried house potato chips seasoned with salt and pepper.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

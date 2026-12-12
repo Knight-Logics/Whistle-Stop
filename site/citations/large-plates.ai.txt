@@ -28,7 +28,7 @@ Items:
 - Harbor Shrimp Taco Bowl | $17 | Shrimp over black beans and rice with marinated cabbage, shredded cheese, house-made remoulade sauce, cilantro, and tortilla chips.
 - Harbor Shrimp Tacos | $17 | Shrimp with marinated cabbage, shredded cheese, and house-made remoulade sauce, served with black beans and rice.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

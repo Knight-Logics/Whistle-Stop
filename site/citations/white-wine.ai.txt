@@ -16,15 +16,13 @@ Items:
 - Prosecco Split | $8 | Individual chilled bottle of crisp Italian sparkling Prosecco.
 - Mezzacorona | $8 | Crisp northern Italian Pinot Grigio from the Dolomites with green apple and citrus.
 - Matua | $9 | Zesty Marlborough, New Zealand Sauvignon Blanc with bright grapefruit and tropical citrus.
-- La Crema Chardonnay | $12 | Sonoma Coast Chardonnay with lush citrus, pear, and subtle toasted oak (glass).
 - Bieler Rosé | $8 | Provence-style crisp dry rosé with bright strawberry and citrus notes (glass).
 - La Crema Chardonnay (Bottle) | $46 | Full bottle of Sonoma Coast Chardonnay.
 - Diatom Chardonnay (Bottle) | $45 | Full bottle of Santa Barbara County unoaked Chardonnay — crisp, bright, and mineral-driven.
 - Bieler Rosé (Bottle) | $34 | Full bottle of Provence-style crisp dry rosé.
 - J. Lohr | $8 | California winery pour — ask your server for today's J. Lohr white selection.
-- Riesling | $9 | Crisp, lightly sweet aromatic white wine with stone fruit and bright acidity.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

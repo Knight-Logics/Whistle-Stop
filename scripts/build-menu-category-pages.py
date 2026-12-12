@@ -41,7 +41,7 @@ ANALYTICS = """
 """
 
 CORE_LINKS = [
-    ("Home", "index.html"),
+    ("Home", "/"),
     ("Full menu", "menu.html"),
     ("Happy hour", "happy-hour.html"),
     ("Order by phone", "order.html"),
@@ -352,6 +352,16 @@ def schema(menu: dict, cat: dict, items: list, url: str, title: str, desc: str) 
     return json.dumps(graph, ensure_ascii=False, indent=2)
 
 
+NON_ORDERABLE_CATS = {
+    "martini-monday",
+    "drinks",
+    "happy-hour-draft-beer",
+    "happy-hour-wells",
+    "happy-hour-wine",
+    "happy-hour-cocktails",
+}
+
+
 def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[dict]) -> str:
     items = cat.get("items") or []
     name = cat["name"]
@@ -359,6 +369,12 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
     url = f"{BASE}/{file_name}"
     title = f"{name} | Whistle Stop Grill & Bar, Safety Harbor"
     desc = description(menu["label"], name, items)
+    cat_orderable = (
+        menu.get("id") != "bar"
+        and menu.get("orderable") is not False
+        and cat.get("orderable") is not False
+        and cat.get("id") not in NON_ORDERABLE_CATS
+    )
     rows = []
     first_img = None
     for item in items:
@@ -383,13 +399,21 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
         price_val = f"<span class=\"price\">{esc(item.get('price'))}</span>" if item.get("price") else ""
         price_note = f"<span class=\"price-note\">{esc(item.get('priceNote'))}</span>" if item.get("priceNote") else ""
         price_html = f"<div class=\"menu-item-price-wrap\">{price_val}{price_note}</div>" if (price_val or price_note) else ""
+        can_order = cat_orderable and item.get("orderable") is not False
+        order_btn = (
+            f"<button type=\"button\" class=\"btn btn-outline menu-item-order-btn\" "
+            f"data-pickup-add data-item-name=\"{esc(item.get('name'))}\" "
+            f"data-item-price=\"{esc(item.get('price') or '')}\">Add to order</button>"
+            if can_order
+            else ""
+        )
         rows.append(
             f"<article class=\"menu-item visible{has_thumb_cls}\">"
             f"{thumb_html}"
             "<div class=\"menu-item-body\">"
             f"<h3>{esc(item.get('name'))}</h3>{detail}"
             "</div>"
-            f"<div class=\"menu-item-actions\">{price_html}</div>"
+            f"<div class=\"menu-item-actions\">{price_html}{order_btn}</div>"
             "</article>"
         )
     og_img_rel = first_img or ("assets/gallery/WSBar.webp" if menu["id"] == "bar" else "assets/gallery/WSFood.webp")
@@ -449,7 +473,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
   <meta name="twitter:image" content="{og_img_url}" />
   <link rel="icon" href="assets/logo.webp" type="image/webp" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=48" />
+  <link rel="stylesheet" href="css/main.css?v=50" />
   <script type="application/ld+json">
   {ld}
   </script>
@@ -475,7 +499,7 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
     <section class="section-cream section-compact">
       <div class="container">
         <h2>Current {esc(name)}</h2>{cat_intro_html}{cat_note_html}
-        <div class="{items_grid_cls}">
+        <div class="{items_grid_cls}"{' data-pickup-root' if cat_orderable else ''}>
           {''.join(rows)}
         </div>
       </div>
@@ -504,7 +528,8 @@ def render_page(menu: dict, cat: dict, siblings: list[dict], other_menus: list[d
   <script src="js/config-store.js?v=32"></script>
   <script src="js/site-apply.js?v=11"></script>
   <script src="js/includes.js" defer></script>
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/pickup-order.js?v=14" defer></script>
+  <script src="js/main.js?v=13" defer></script>
   <script src="js/menu-lightbox.js?v=1" defer></script>
 </body>
 </html>

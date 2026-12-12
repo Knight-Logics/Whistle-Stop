@@ -19,7 +19,7 @@ Items:
 - Key Lime Shot | $9 | Sweet and tart Key lime cream shot inspired by our Key Lime Martini.
 - Pickleback | $9 | Whiskey shot chased with crisp pickle brine.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html

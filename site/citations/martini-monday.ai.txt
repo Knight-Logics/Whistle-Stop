@@ -25,7 +25,7 @@ Items:
 - Sugar Cookie Martini | $5 | Sweet dessert martini inspired by a frosted sugar cookie — $5 on Martini Mondays.
 - Pear Monday Martini | $5 | Crisp pear vodka martini — $5 every Monday starting at 4 PM.
 Related-Pages:
-- Home: https://www.whistlestopgrill.com/index.html
+- Home: https://www.whistlestopgrill.com//
 - Full menu: https://www.whistlestopgrill.com/menu.html
 - Happy hour: https://www.whistlestopgrill.com/happy-hour.html
 - Order by phone: https://www.whistlestopgrill.com/order.html
