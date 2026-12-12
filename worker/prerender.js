@@ -264,14 +264,15 @@ export function patchPageJsonLd(
   if (!parsed || !Array.isArray(parsed["@graph"])) return rawJson;
 
   const graph = parsed["@graph"];
-  const agg = buildAggregateRatingNode(reviewsData);
   const menuNode = buildMenuSchemaNode(menusData, { baseUrl, pageType, categoryId });
 
+  // Omit self-serving aggregateRating on Restaurant/LocalBusiness per Google Search Central guidelines;
+  // live 4.4 / 2,191+ GBP reviews remain displayed visibly via #review-google-score, #google-stat, and [data-gbp-trust].
   for (const node of graph) {
     const t = node && node["@type"];
     const isRest = t === "Restaurant" || (Array.isArray(t) && t.includes("Restaurant"));
-    if (isRest && agg) {
-      node.aggregateRating = agg;
+    if (isRest && "aggregateRating" in node) {
+      delete node.aggregateRating;
     }
   }
 
