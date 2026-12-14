@@ -32,29 +32,38 @@
     images: null,
   };
 
-  const NAV_SECTIONS = [
-    {
-      title: "Website Updates",
-      tabs: [
-        { id: "events", label: "Events & Calendar", hint: "Shows, weekly nights & dates" },
-        { id: "pictures", label: "Pictures & Galleries", hint: "Homepage & events photos" },
-      ],
-    },
-  ];
-
   const CLOUD = Boolean(window.WSConfig?.isCloud?.());
-  const CLOUD_TABS = new Set(["publish-history", "staff-logins"]);
-  if (CLOUD) {
-    NAV_SECTIONS.push({
-      title: "Site Admin",
-      tabs: [
+  const CLOUD_TABS = new Set(["messages", "publish-history", "staff-logins"]);
+
+  function getNavSections(role) {
+    const sections = [
+      {
+        title: "Website Updates",
+        tabs: [
+          { id: "events", label: "Events & Calendar", hint: "Shows, weekly nights & dates" },
+          { id: "pictures", label: "Pictures & Galleries", hint: "Homepage & events photos" },
+        ],
+      },
+    ];
+    if (CLOUD) {
+      const adminTabs = [];
+      if (role === "owner") {
+        adminTabs.push({
+          id: "messages",
+          label: "Messages & Gift Cards",
+          hint: "Physical card orders & guest notes",
+        });
+      }
+      adminTabs.push(
         { id: "publish-history", label: "Publish History", hint: "See past updates & undo" },
-        { id: "staff-logins", label: "Account & Logins", hint: "Password & editor logins" },
-      ],
-    });
+        { id: "staff-logins", label: "Account & Logins", hint: "Password & editor logins" }
+      );
+      sections.push({ title: "Site Admin", tabs: adminTabs });
+    }
+    return sections;
   }
 
-  const TABS = NAV_SECTIONS.flatMap((s) => s.tabs);
+  let visibleTabs = getNavSections("staff").flatMap((s) => s.tabs);
   const DRAFT_MANAGER_TABS = new Set(["events", "pictures"]);
   const PREVIEW_SECTIONS = { events: "events", pictures: "site" };
 
@@ -273,7 +282,11 @@
       setMobileNavOpen(!sidebar?.classList.contains("is-mobile-open"));
     });
 
-    NAV_SECTIONS.forEach((section) => {
+    const navSections = getNavSections(user.role);
+    visibleTabs = navSections.flatMap((s) => s.tabs);
+    if (!visibleTabs.some((t) => t.id === state.tab)) state.tab = "events";
+
+    navSections.forEach((section) => {
       const head = document.createElement("div");
       head.className = "admin-nav-section-title";
       head.textContent = section.title;
@@ -300,7 +313,7 @@
 
     try {
       const tabParam = new URLSearchParams(window.location.search).get("tab");
-      if (tabParam && TABS.some((t) => t.id === tabParam)) {
+      if (tabParam && visibleTabs.some((t) => t.id === tabParam)) {
         state.tab = tabParam;
         nav.querySelectorAll("button[data-tab]").forEach((b) => {
           b.classList.toggle("is-active", b.dataset.tab === tabParam);
@@ -312,7 +325,7 @@
   }
 
   window.addEventListener("ws-admin-switch-tab", (e) => {
-    if (!e.detail?.tab || !TABS.some((t) => t.id === e.detail.tab)) return;
+    if (!e.detail?.tab || !visibleTabs.some((t) => t.id === e.detail.tab)) return;
     if (e.detail.toast) toast(e.detail.toast);
     switchTab(e.detail.tab);
   });
@@ -335,7 +348,7 @@
   }
 
   async function renderTab() {
-    const tab = TABS.find((t) => t.id === state.tab) || TABS[0];
+    const tab = visibleTabs.find((t) => t.id === state.tab) || visibleTabs[0];
     state.tab = tab.id;
     const main = $("#admin-main");
     const isCloudTab = CLOUD_TABS.has(state.tab);
@@ -381,6 +394,9 @@
           WSConfig.invalidateCache("site");
           state.site = await WSConfig.get("site");
           g.renderPictures(panel, state.site, state.images);
+          break;
+        case "messages":
+          await window.WSAdminCloud?.renderMessages(panel);
           break;
         case "publish-history":
           await window.WSAdminCloud?.renderHistory(panel);

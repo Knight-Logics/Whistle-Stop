@@ -37,19 +37,26 @@
       box.innerHTML = `<h3>${leads.length} message${leads.length === 1 ? "" : "s"}</h3>
         <div class="ws-message-list">${leads
           .map(
-            (l) => `
-          <article class="ws-message" data-id="${esc(l.id)}">
+            (l) => {
+              const isGift = l.kind === "gift-card";
+              const badge = isGift
+                ? `<span style="display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#b8e04a;color:#141414;font-size:0.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;">Gift Card Order</span>`
+                : "";
+              const cardStyle = isGift ? ` style="border-left:4px solid #b8e04a;"` : "";
+              return `
+          <article class="ws-message" data-id="${esc(l.id)}"${cardStyle}>
             <header>
-              <strong>${esc(l.name)}</strong>
-              <span>${esc(l.topic || (l.kind === "gift-card" ? "Physical gift card order" : l.kind === "private-event" ? "Private event" : "General question"))} · ${esc(when(l.receivedAt))}</span>
+              <strong>${badge}${esc(l.name)}</strong>
+              <span>${esc(l.topic || (isGift ? "Physical gift card order" : l.kind === "private-event" ? "Private event" : "General question"))} · ${esc(when(l.receivedAt))}</span>
             </header>
             <p>${esc(l.message).replace(/\n/g, "<br>")}</p>
             <footer>
-              ${l.email ? `<a class="btn btn-outline admin-btn-sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent("Re: your message to Whistle Stop")}">Email ${esc(l.email)}</a>` : ""}
+              ${l.email ? `<a class="btn btn-outline admin-btn-sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent(isGift ? "Re: your Whistle Stop Gift Card request" : "Re: your message to Whistle Stop")}">Email ${esc(l.email)}</a>` : ""}
               ${l.phone ? `<a class="btn btn-outline admin-btn-sm" href="tel:${esc(l.phone.replace(/[^0-9+]/g, ""))}">Call ${esc(l.phone)}</a>` : ""}
               <button type="button" class="btn btn-outline admin-btn-sm" data-clear>Clear</button>
             </footer>
-          </article>`
+          </article>`;
+            }
           )
           .join("")}</div>`;
       box.querySelectorAll("[data-clear]").forEach((btn) =>

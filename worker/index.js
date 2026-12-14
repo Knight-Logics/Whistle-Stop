@@ -271,7 +271,7 @@ async function servePage(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
 
@@ -281,7 +281,7 @@ export default {
         return await handleCampaignCount(url, env);
       }
       if (path.startsWith("/api/forms/") && request.method === "POST") {
-        return await handleFormSubmit(request, env, path.slice("/api/forms/".length));
+        return await handleFormSubmit(request, env, path.slice("/api/forms/".length), ctx);
       }
       if (path === "/api/health") return json({ ok: true, host: "cloudflare" });
       if (path.startsWith("/api/")) return errorJson("Not found.", 404);

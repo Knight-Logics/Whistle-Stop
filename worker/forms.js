@@ -29,16 +29,129 @@ async function overLimit(env, ip) {
   return false;
 }
 
-async function saveLead(env, kind, lead) {
+function escHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function buildLeadAlertPayload(lead) {
+  const isGiftCard = lead?.kind === "gift-card";
+  const prefix = isGiftCard ? "[GIFT CARD ORDER]" : "[WEBSITE MESSAGE]";
+  const subject = `${prefix} ${lead?.topic || lead?.name || "New submission"} — Whistle Stop`;
+  const adminUrl = "https://www.whistlestopgrill.com/admin.html?tab=messages";
+  const textLines = [
+    subject,
+    "",
+    `From: ${lead?.name || "Guest"}`,
+    lead?.phone ? `Phone: ${lead.phone}` : null,
+    lead?.email ? `Email: ${lead.email}` : null,
+    lead?.receivedAt ? `Submitted: ${lead.receivedAt}` : null,
+    "",
+    lead?.message || "",
+    "",
+    `View & manage in Owner Admin: ${adminUrl}`,
+  ].filter((v) => v !== null);
+
+  const phoneClean = String(lead?.phone || "").replace(/[^0-9+]/g, "");
+  const html = `
+    <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#141414;color:#f4efe4;border-radius:12px;">
+      <p style="margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b8e04a;font-weight:700;">${escHtml(isGiftCard ? "Physical Gift Card Request" : "Whistle Stop Website Message")}</p>
+      <h2 style="margin:0 0 14px;color:#ffffff;font-size:20px;">${escHtml(lead?.topic || lead?.name || "New website submission")}</h2>
+      <p style="margin:0 0 12px;line-height:1.5;color:#f4efe4;">
+        <strong>Name:</strong> ${escHtml(lead?.name || "Guest")}<br />
+        ${lead?.phone ? `<strong>Phone:</strong> <a href="tel:${escHtml(phoneClean)}" style="color:#b8e04a;">${escHtml(lead.phone)}</a><br />` : ""}
+        ${lead?.email ? `<strong>Email:</strong> <a href="mailto:${escHtml(lead.email)}" style="color:#b8e04a;">${escHtml(lead.email)}</a>` : ""}
+      </p>
+      <div style="padding:14px;background:#1f1f1f;border-left:4px solid #b8e04a;border-radius:8px;white-space:pre-wrap;line-height:1.55;color:#f4efe4;">${escHtml(lead?.message || "")}</div>
+      <p style="margin:16px 0 0;">
+        <a href="${adminUrl}" style="display:inline-block;padding:10px 16px;background:#b8e04a;color:#141414;font-weight:700;text-decoration:none;border-radius:999px;">Open Messages &amp; Gift Cards</a>
+      </p>
+    </div>`;
+  return { subject, text: textLines.join("\n"), html };
+}
+
+export async function notifyNewLead(env, lead) {
+  if (!env || !lead) return { sent: false };
+  const payload = buildLeadAlertPayload(lead);
+  const results = { resend: false, webhook: false };
+
+  const resendKey = String(env.RESEND_API_KEY || "").trim();
+  const toList = String(env.ALERT_TO_EMAIL || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (resendKey && toList.length) {
+    try {
+      const from = String(env.ALERT_FROM_EMAIL || "Whistle Stop Website <alerts@knightlogics.com>").trim();
+      const body = {
+        from,
+        to: toList,
+        subject: payload.subject,
+        text: payload.text,
+        html: payload.html,
+      };
+      if (lead.email) body.reply_to = lead.email;
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+      if (res.ok) results.resend = true;
+      else console.error("lead alert resend failed", res.status);
+    } catch (err) {
+      console.error("lead alert resend error", err && err.message ? err.message : err);
+    }
+  }
+
+  const webhookUrl = String(env.ALERT_WEBHOOK_URL || "").trim();
+  if (webhookUrl) {
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (env.ALERT_WEBHOOK_SECRET) headers["X-Webhook-Secret"] = String(env.ALERT_WEBHOOK_SECRET);
+      const res = await fetch(webhookUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          source: "whistle-stop-worker",
+          kind: lead.kind,
+          subject: payload.subject,
+          lead,
+        }),
+      });
+      if (res.ok) results.webhook = true;
+      else console.error("lead alert webhook failed", res.status);
+    } catch (err) {
+      console.error("lead alert webhook error", err && err.message ? err.message : err);
+    }
+  }
+
+  return { sent: results.resend || results.webhook, ...results };
+}
+
+async function saveLead(env, kind, lead, ctx) {
   const id = `${String(Date.now()).padStart(14, "0")}-${crypto.randomUUID().slice(0, 8)}`;
   await env.CONTENT.put(`lead:${id}`, JSON.stringify(lead), {
     expirationTtl: LEAD_TTL_SECONDS,
     metadata: { kind, name: lead.name, receivedAt: lead.receivedAt, topic: lead.topic },
   });
+  const notifyTask = notifyNewLead(env, lead).catch((err) => {
+    console.error("lead alert failed", err && err.message ? err.message : err);
+  });
+  if (ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(notifyTask);
+  } else {
+    await notifyTask;
+  }
 }
 
 /** POST /api/forms/campaign-signup — JSON { signup } from campaign.html; lands in Messages. */
-async function handleCampaignSignup(request, env) {
+async function handleCampaignSignup(request, env, ctx) {
   let body;
   try {
     body = await request.json();
@@ -50,6 +163,14 @@ async function handleCampaignSignup(request, env) {
   if (text(s._gotcha, 200)) return json({ ok: true });
   const ip = request.headers.get("cf-connecting-ip") || "local";
   if (await overLimit(env, ip)) return errorJson("Too many signups from this connection. Please call us instead.", 429);
+  if (env.TURNSTILE_SECRET) {
+    const turnstileToken = text(
+      body?.turnstileToken || body?.["cf-turnstile-response"] || s.turnstileToken || s["cf-turnstile-response"],
+      4096
+    );
+    const ok = await verifyTurnstile(env, turnstileToken, ip);
+    if (!ok) return errorJson("Please complete the verification and try again.", 400);
+  }
 
   const name = text(s.name, 120);
   const email = text(s.email, 160).toLowerCase();
@@ -75,7 +196,7 @@ async function handleCampaignSignup(request, env) {
     receivedAt: new Date().toISOString(),
     country: request.cf?.country || "",
     page: (request.headers.get("referer") || "").slice(0, 200),
-  });
+  }, ctx);
   const count = await bumpCampaignCount(env, text(s.campaignId, 80));
   return json({ ok: true, count, signup: { ...s, name, email } });
 }
@@ -85,7 +206,7 @@ const countKey = (campaignId) => `count:campaign:${campaignId}`;
 async function bumpCampaignCount(env, campaignId) {
   if (!campaignId) return null;
   const next = (Number(await env.CONTENT.get(countKey(campaignId))) || 0) + 1;
-  await env.CONTENT.put(countKey(campaignId), String(next));
+  await env.CONTENT.put(countKey(campaignId), String(next), { expirationTtl: LEAD_TTL_SECONDS });
   return next;
 }
 
@@ -98,7 +219,7 @@ export async function handleCampaignCount(url, env) {
 }
 
 /** POST /api/forms/gift-card — physical gift card mail-out or host-stand pickup request. */
-async function handleGiftCardOrder(request, env) {
+async function handleGiftCardOrder(request, env, ctx) {
   let form;
   try {
     form = await request.formData();
@@ -178,14 +299,14 @@ async function handleGiftCardOrder(request, env) {
     receivedAt: new Date().toISOString(),
     country: request.cf?.country || "",
     page: (request.headers.get("referer") || "").slice(0, 200),
-  });
+  }, ctx);
   return json({ ok: true, topic });
 }
 
 /** POST /api/forms/:kind (multipart or urlencoded form) */
-export async function handleFormSubmit(request, env, kind) {
-  if (kind === "campaign-signup") return handleCampaignSignup(request, env);
-  if (kind === "gift-card") return handleGiftCardOrder(request, env);
+export async function handleFormSubmit(request, env, kind, ctx) {
+  if (kind === "campaign-signup") return handleCampaignSignup(request, env, ctx);
+  if (kind === "gift-card") return handleGiftCardOrder(request, env, ctx);
   if (!["contact", "private-event"].includes(kind)) return errorJson("Unknown form.", 404);
   let form;
   try {
@@ -220,7 +341,7 @@ export async function handleFormSubmit(request, env, kind) {
   }
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return errorJson("That email address doesn't look right.");
 
-  await saveLead(env, kind, lead);
+  await saveLead(env, kind, lead, ctx);
   return json({ ok: true });
 }
 
