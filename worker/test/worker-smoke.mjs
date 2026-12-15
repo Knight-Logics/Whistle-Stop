@@ -45,6 +45,7 @@ assert.match(r.headers.get("strict-transport-security") || "", /max-age=31536000
 assert.match(r.headers.get("content-security-policy") || "", /default-src 'self'/, "enforcing CSP header is set");
 assert.match(r.data, /id="review-google-score"[\s\S]{0,220}2,191 reviews/, "homepage prerenders live GBP review-showcase-score");
 assert.match(r.data, /id="google-stat"[\s\S]{0,160}2,191 Google reviews/, "homepage prerenders live GBP google-stat");
+assert.equal(/#mail-a-card/i.test(r.data), false, "homepage has no mail-a-card links while paused");
 r = await call("/menus-1");
 assert.equal(r.status, 301);
 assert.equal(new URL(r.headers.get("location")).pathname, "/menu.html");
@@ -55,7 +56,8 @@ assert.equal(r.status, 301);
 assert.equal(new URL(r.headers.get("location")).pathname, "/gift-cards.html");
 r = await call("/gift-cards.html");
 assert.equal(r.status, 200);
-assert.match(r.data, /id="gift-card-form"/);
+assert.match(r.data, /https:\/\/order\.toasttab\.com\/egiftcards\/whistle-stop-grill-bar-915-main-street/, "gift-cards.html keeps Toast eGift checkout active");
+assert.equal(/id="gift-card-form"|#mail-a-card|\bUSPS\b/i.test(r.data), false, "physical mail-in gift card form is paused on gift-cards.html");
 r = await call("/menu.html");
 assert.equal(r.status, 200);
 assert.match(r.data, /menu-layout--prerendered/, "menu is written into the HTML");
@@ -129,6 +131,7 @@ assert.equal(/ubereats\.com|doordash\.com|grubhub\.com/i.test(r.data), false, "N
 assert.match(r.data, /data-delivery-soon="Uber Eats"[\s\S]{0,160}Coming Soon/, "order.html renders paused Uber Eats Coming Soon button");
 assert.match(r.data, /data-delivery-soon="DoorDash"[\s\S]{0,160}Coming Soon/, "order.html renders paused DoorDash Coming Soon button");
 assert.match(r.data, /https:\/\/order\.toasttab\.com\/egiftcards\/whistle-stop-grill-bar-915-main-street/, "eGift card link remains active on order.html");
+assert.equal(/#mail-a-card|\bUSPS\b/i.test(r.data), false, "order.html has no mail-a-card links while paused");
 r = await call("/does-not-exist.html");
 assert.equal(r.status, 404);
 r = await call("/tests/visibility-smoke.mjs");
